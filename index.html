@@ -91,6 +91,7 @@ ul{margin:0;padding:0;list-style:none}
 .statement__text .br{display:block}
 
 .sec{max-width:var(--maxw);margin:0 auto;padding:clamp(64px,7vw,96px) var(--pad);border-top:1px solid var(--line)}
+.sec,.contact{scroll-margin-top:92px}
 .sec__head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:16px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
 .sec__no{grid-column:1/2;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);padding-bottom:6px}
 .sec__title{word-break:keep-all;grid-column:2/8;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.9vw,40px);line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
@@ -230,6 +231,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#margin">마진</a>
     <a href="#weekly">주간</a>
     <a href="#december">12월</a>
+    <a href="#review">리뷰</a>
     <a href="#price">가격</a>
     <a href="#process">과정</a>
   </nav>
@@ -540,9 +542,44 @@ ul{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
-  <section class="sec" id="price">
+  <section class="sec" id="review">
     <header class="sec__head">
       <span class="sec__no">09</span>
+      <h2 class="sec__title">리뷰 답글은 세 개를 놓고 고르세요.</h2>
+      <p class="sec__desc">업종·상황·톤을 고르면 사장님 말투로 답글 3안이 나옵니다. 지역 키워드는 인사말에 한 번, 손님이 쓴 표현은 본문에 한 번. 복사 버튼과 붙여넣기 전 체크리스트까지 한 페이지에 담았습니다.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="09-review-reply/">
+          <div class="shot__fig"><img src="09-review-reply/assets/img/owner-reply-dusk.jpg" alt="문 닫기 전 카운터에서 휴대폰으로 리뷰를 읽는 사장님" loading="lazy"></div>
+          <span>REVIEW REPLY</span>
+        </a>
+        <a class="shot" href="09-review-reply/#desk">
+          <div class="shot__fig"><img src="09-review-reply/assets/img/counter-receipts.jpg" alt="영업이 끝난 카운터 위 영수증 프린터와 수북이 쌓인 영수증" loading="lazy"></div>
+          <span>AFTER HOURS</span>
+        </a>
+        <a class="shot" href="09-review-reply/?sit=low&amp;ind=cafe">
+          <div class="shot__fig"><img src="09-review-reply/assets/img/sheet-3an.jpg" alt="컴플레인 리뷰에 대한 답글 3안과 체크리스트" loading="lazy"></div>
+          <span>3 ANSWERS</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>리뷰·CS 답글 생성기 &amp; 붙여넣기 전 체크</h3>
+        <p>별점 1~3점 리뷰, 예약 변경, 견적 문의까지 상황 네 가지를 골라 답글 세 개를 만듭니다. 사과가 필요한 상황은 사과를 먼저 두고, 확인한 사실과 다음에 할 일을 차례로 넣습니다. 업종을 고르면 메뉴·시술·수업·시공이 문장 안에서 바뀌고, 손님이 쓴 표현을 넣으면 복붙 티가 사라집니다. 복사한 뒤에는 금액·일정·개인정보·리뷰 삭제 요청 여부를 체크리스트로 확인합니다. 서버 없이 브라우저에서만 동작하고, 입력값은 어디로도 전송되지 않습니다.</p>
+        <div class="work__links">
+          <a href="09-review-reply/"><span>09</span>생성기 열기</a>
+          <a href="09-review-reply/?sit=five&amp;ind=cafe"><span>01</span>감사·단골</a>
+          <a href="09-review-reply/?sit=low&amp;ind=cafe"><span>02</span>컴플레인</a>
+          <a href="09-review-reply/?sit=booking&amp;ind=beauty"><span>03</span>노쇼·지각</a>
+          <a href="09-review-reply/?sit=quote&amp;ind=field"><span>04</span>견적 문의</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="price">
+    <header class="sec__head">
+      <span class="sec__no">10</span>
       <h2 class="sec__title">가격은 네 가지로 받습니다.</h2>
       <p class="sec__desc">부가세 포함 금액입니다. 도메인과 호스팅은 별도이고, 연 2만 원대면 충분합니다. 견적 전에 추가 비용을 먼저 알려 드립니다.</p>
     </header>
@@ -581,7 +618,7 @@ ul{margin:0;padding:0;list-style:none}
 
   <section class="sec" id="process">
     <header class="sec__head">
-      <span class="sec__no">10</span>
+      <span class="sec__no">11</span>
       <h2 class="sec__title">사흘 안에 끝나는 순서.</h2>
       <p class="sec__desc">상담은 <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>이나 메일로 하고, 초안은 링크로 보내 드립니다. 직접 만나지 않아도 됩니다.</p>
     </header>

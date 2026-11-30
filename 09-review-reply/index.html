@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리뷰·CS 답글 생성기 — 사장님 말투로 3안, 복사해서 끝 — 롱스네이크</title>
+<meta name="description" content="업종 4종과 상황 4종, 톤 3종을 고르면 네이버 플레이스 리뷰·문의에 바로 붙일 답글 3안이 나옵니다. 상호와 지역 키워드는 인사말에 한 번, 손님이 쓴 표현은 본문에 한 번. 복사 버튼과 붙여넣기 전 체크포인트까지.">
+<meta name="theme-color" content="#F2EFE9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="리뷰·CS 답글 생성기 — 사장님 말투로 3안">
+<meta property="og:description" content="별점 1점 답글에 저녁 준비가 밀리지 않게. 업종·상황·톤만 고르면 답글 3안과 체크포인트가 바로 나옵니다.">
+<meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/09-review-reply/assets/img/owner-reply-dusk.jpg">
+<link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사장님 리뷰·CS 답글 생성기",
+  "url": "https://jackdinealkim.github.io/jd-portfolio/09-review-reply/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "업종·상황·톤을 고르면 네이버 플레이스 리뷰와 CS 문의에 붙일 답글 3안을 만들어 주는 무료 도구.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "provider": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<style>
+@font-face{font-family:"Editorial Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-regular.woff2") format("woff2")}
+@font-face{font-family:"UI Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/sans-regular.woff2") format("woff2")}
+@font-face{font-family:"UI Sans";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/sans-medium.woff2") format("woff2")}
+@font-face{font-family:"UI Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/sans-semibold.woff2") format("woff2")}
+@font-face{font-family:"Index Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/mono-regular.woff2") format("woff2")}
+
+:root{
+  --paper:#F2EFE9;
+  --paper-soft:#E8E4DA;
+  --card:#FCFAF5;
+  --ink:#17140F;
+  --ink-2:#3C372F;
+  --muted:#6D6456;
+  --line:rgba(23,20,15,.18);
+  --line-soft:rgba(23,20,15,.10);
+  --accent:#9A4E2B;
+  --accent-soft:#B97A54;
+  --night:#14110D;
+  --paper-on-night:#EFEAE0;
+  --muted-on-night:#A69C8B;
+  --line-night:rgba(239,234,224,.17);
+  --accent-night:#D08A5A;
+  --serif:"Editorial Serif","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"UI Sans","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"Index Mono","UI Sans","IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,4.4vw,64px);
+  --gut:clamp(16px,2.2vw,32px);
+  --maxw:1408px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,dl,dd,dt{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+input,textarea,button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:100}
+.skip:focus{left:16px;top:16px}
+
+/* bar */
+.bar{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(var(--maxw),calc(100% - 28px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px 14px;border:1px solid var(--line-soft);background:rgba(242,239,233,.9);-webkit-backdrop-filter:blur(18px) saturate(1.05);backdrop-filter:blur(18px) saturate(1.05)}
+.mark{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.mark b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.02em}
+.mark span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted)}
+.nav{display:flex;justify-self:center;gap:2px}
+.nav a{position:relative;padding:8px 11px;font-size:13px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .3s var(--ease)}
+.nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.bar__cta{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap}
+.bar__cta:hover{border-color:var(--ink)}
+
+main{max-width:var(--maxw);margin:0 auto}
+
+/* hero */
+.hero{padding:clamp(96px,11vw,142px) var(--pad) 0}
+.hero__grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
+.kicker{grid-column:1/7;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.hero__text{grid-column:1/8}
+.display{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.7vw,66px);line-height:1.12;letter-spacing:-.035em;margin-top:24px;text-wrap:balance}
+.display span{display:block}
+.display em{font-style:normal;color:var(--accent)}
+.lede{margin-top:26px;max-width:53ch;font-size:15px;line-height:1.85;color:var(--ink-2);text-wrap:pretty}
+.lede b{font-weight:600;color:var(--ink)}
+.acts{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:14px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);background:var(--accent);border-color:var(--accent);color:#F7F3EA}
+.btn__arw{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.75}
+.link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);padding:2px 0;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.link:hover{color:var(--accent);border-color:var(--accent)}
+.hero__facts{margin-top:34px;padding-top:13px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;line-height:1.9;color:var(--muted)}
+.hero__facts b{font-weight:400;color:var(--accent)}
+.hero__pull{margin-top:clamp(30px,4vw,50px);padding-top:14px;border-top:1px solid var(--line);max-width:44ch}
+.hero__pull-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted)}
+.hero__pull-txt{margin-top:12px;font-family:var(--serif);font-size:clamp(17px,1.65vw,21px);line-height:1.58;letter-spacing:-.02em;color:var(--ink-2)}
+
+.hero__media{grid-column:9/13;margin-top:14px}
+.hero__fig{aspect-ratio:4/5;overflow:hidden;background:var(--paper-soft)}
+.hero__fig img{width:100%;height:100%;object-fit:cover;object-position:58% 42%}
+.hero__cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);line-height:1.7}
+.hero__cap span:last-child{text-align:right}
+
+/* section shell */
+.sec,.contact{scroll-margin-top:88px}
+.order{scroll-margin-top:96px}
+.sec{padding:clamp(62px,7vw,100px) var(--pad) 0;border-top:1px solid var(--line);margin-top:clamp(52px,6.4vw,88px)}
+.sec__head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:14px;align-items:end;margin-bottom:clamp(28px,3.6vw,46px)}
+.sec__no{grid-column:1/2;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);padding-bottom:6px}
+.sec__title{grid-column:2/8;font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,42px);line-height:1.2;letter-spacing:-.028em;text-wrap:balance}
+.sec__desc{grid-column:8/13;color:var(--muted);font-size:13.5px;line-height:1.8;max-width:46ch;text-wrap:pretty}
+.sec__desc b{font-weight:600;color:var(--ink-2)}
+
+/* workbench */
+.desk{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,3.2vw,52px);align-items:start}
+
+.order{background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.2vw,30px)}
+.order__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:11px;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+.order__tools{display:flex;gap:12px}
+.order__tools button{padding:0;background:none;border:0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--ink-2);cursor:pointer}
+.order__tools button:hover{color:var(--accent);border-color:var(--accent)}
+.order__hint{margin-top:11px;font-size:11.5px;line-height:1.7;color:var(--muted)}
+
+.field{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.field__head{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+.field__no{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent)}
+.field__lbl{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.field__opt{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--muted)}
+.field input,.field textarea{display:block;width:100%;margin-top:4px;padding:7px 0 9px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14.5px;line-height:1.5;transition:border-color .3s var(--ease)}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.field input::placeholder,.field textarea::placeholder{color:#A79C8B}
+.field textarea{resize:vertical;min-height:44px}
+.field__note{margin-top:6px;font-size:10.5px;line-height:1.65;color:var(--muted)}
+
+.group{margin:20px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--line-soft)}
+.group__lbl{display:flex;align-items:baseline;gap:9px;padding:0;margin-bottom:2px;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.group__lbl span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent);font-weight:400}
+.opts{display:grid;row-gap:0}
+.opts--2{grid-template-columns:1fr 1fr;column-gap:16px}
+.opt{display:grid;grid-template-columns:14px 1fr;column-gap:11px;align-items:start;padding:11px 0 10px;border-bottom:1px solid var(--line-soft);cursor:pointer;position:relative}
+.opts--2 .opt:nth-child(1),.opts--2 .opt:nth-child(2){border-top:1px solid var(--line-soft)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt__mark{width:12px;height:12px;margin-top:5px;border:1px solid var(--muted);position:relative;flex:none;transition:border-color .2s var(--ease)}
+.opt input:checked + .opt__mark{border-color:var(--accent)}
+.opt input:checked + .opt__mark::after{content:"";position:absolute;inset:3px;background:var(--accent)}
+.opt input:focus-visible + .opt__mark{outline:1px solid var(--accent);outline-offset:3px}
+.opt__name{font-size:14.5px;line-height:1.4;letter-spacing:-.01em;transition:color .2s var(--ease)}
+.opt__name small{display:block;margin-top:2px;font-size:11px;line-height:1.55;color:var(--muted);letter-spacing:0}
+.opt input:checked ~ .opt__name{font-weight:600}
+.opt:has(input:checked){border-bottom-color:var(--accent-soft)}
+
+.order__foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.75;color:var(--muted)}
+.order__foot b{font-weight:600;color:var(--ink-2)}
+
+/* sheet */
+.sheetcol{min-width:0}
+.sheet{background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.4vw,34px);box-shadow:0 26px 70px -44px rgba(23,20,15,.45)}
+.sheet__top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:11px;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.sheet__top b{color:var(--ink);font-weight:400}
+.sheet__top button{padding:0;background:none;border:0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-2);cursor:pointer}
+.sheet__top button:hover{color:var(--accent);border-color:var(--accent)}
+.sheet__meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:13px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.sheet__meta b{font-weight:600;color:var(--ink)}
+.sheet__meta span{font-family:var(--mono);font-size:9px;letter-spacing:.1em}
+
+.reply{padding-top:20px;margin-top:20px;border-top:1px solid var(--line)}
+.reply:first-of-type{margin-top:18px}
+.reply__head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.reply__no{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--accent)}
+.reply__label{font-family:var(--serif);font-size:17px;letter-spacing:-.015em}
+.reply__chars{margin-left:2px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted)}
+.reply__acts{margin-left:auto;display:flex;gap:10px}
+.reply__acts button{padding:3px 0;background:none;border:0;border-bottom:1px solid var(--line);font-size:11px;font-weight:500;color:var(--ink-2);cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.reply__acts button:hover{color:var(--accent);border-color:var(--accent)}
+.reply__text{margin-top:11px;font-size:14px;line-height:1.9;color:var(--ink-2);white-space:pre-line}
+.reply__text b{font-weight:600;color:var(--ink)}
+.sheet__note{margin-top:20px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:11px;line-height:1.75;color:var(--muted)}
+.sheet__jump{display:none}
+@media (max-width:980px){
+  .sheet__jump{display:inline-block;margin-top:14px;font-size:11.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+}
+.sheet__status{min-height:1.3em;margin-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--accent)}
+
+.check{margin-top:20px;background:var(--paper-soft);border-left:2px solid var(--accent);padding:16px 18px 15px}
+.check__top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.check__top b{color:var(--ink);font-weight:400}
+.check li{display:grid;grid-template-columns:16px 1fr;column-gap:8px;margin-top:8px;font-size:11.5px;line-height:1.72;color:var(--ink-2)}
+.check li span{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--accent);padding-top:3px}
+.check__foot{margin-top:11px;padding-top:9px;border-top:1px solid rgba(23,20,15,.14);font-size:10.5px;line-height:1.7;color:var(--muted)}
+
+/* structure */
+.struct{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:clamp(26px,4vw,44px);align-items:start}
+.struct__left{grid-column:1/7}
+.struct__right{grid-column:7/13}
+.struct__lbl{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.struct__quote{margin-top:12px;padding:clamp(18px,2.2vw,26px);background:var(--paper-soft);border:1px solid rgba(23,20,15,.07)}
+.struct__quote p{font-size:13.5px;line-height:1.9;color:var(--muted)}
+.struct__quote p + p{margin-top:10px}
+.struct__quote em{font-style:normal;color:var(--accent)}
+.struct__why{margin-top:18px;font-size:12.5px;line-height:1.85;color:var(--ink-2);max-width:44ch}
+.struct__why b{font-weight:600}
+.struct__fig{margin-top:clamp(20px,3vw,30px)}
+.struct__fig img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 56%}
+.struct__fig figcaption{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+
+.good{border-top:1.5px solid var(--ink)}
+.good__row{display:grid;grid-template-columns:22px 1fr;column-gap:14px;padding:14px 0 13px;border-bottom:1px solid var(--line-soft)}
+.good__no{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--accent);padding-top:4px}
+.good__txt{font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.good__tag{display:block;margin-top:4px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+.good__note{margin-top:14px;font-size:11.5px;line-height:1.8;color:var(--muted)}
+.good__note b{font-weight:600;color:var(--ink-2)}
+
+/* voices */
+.voices{border-top:1.5px solid var(--ink)}
+.voice{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:clamp(18px,3vw,40px);padding:18px 0 17px;border-bottom:1px solid var(--line-soft);align-items:start}
+.voice__ind{font-family:var(--serif);font-size:clamp(17px,1.8vw,21px);letter-spacing:-.02em;line-height:1.35}
+.voice__ind small{display:block;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.voice__sent{font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.voices__note{margin-top:16px;font-size:11.5px;line-height:1.8;color:var(--muted);max-width:80ch}
+.voices__note b{font-weight:600;color:var(--ink-2)}
+
+/* contact */
+.contact{padding:clamp(62px,8vw,108px) var(--pad) clamp(54px,7vw,86px);border-top:1px solid var(--line);margin-top:clamp(52px,6.4vw,88px)}
+.contact__kick{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.9vw,52px);line-height:1.18;letter-spacing:-.032em;margin-top:18px;max-width:24ch;text-wrap:balance}
+.contact__grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:clamp(26px,4vw,44px);align-items:start;margin-top:26px}
+.contact__body{grid-column:1/8}
+.contact__body p{font-size:14px;line-height:1.85;color:var(--ink-2);max-width:52ch}
+.contact__body p + p{margin-top:10px}
+.contact__body b{font-weight:600;color:var(--ink)}
+.contact__ways{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+.kbtn{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;background:#FEE500;color:#191600;border:1px solid #FEE500;font-size:14px;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
+.kbtn:hover{transform:translateY(-2px);background:#FFEA5C;border-color:#FFEA5C}
+.kbtn__arw{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.6}
+.contact__mail{display:inline-flex;align-items:baseline;gap:12px;margin-top:20px;font-family:var(--serif);font-size:clamp(17px,2vw,25px);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:5px;transition:color .3s var(--ease),border-color .3s var(--ease);overflow-wrap:anywhere}
+.contact__mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact__mail span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.contact__note{margin-top:16px;font-size:12.5px;line-height:1.8;color:var(--muted);max-width:50ch}
+.qrcard{grid-column:9/13;justify-self:end;width:clamp(170px,18vw,208px);padding:14px 14px 12px;background:#fff;border:1px solid var(--line)}
+.qrcard img{width:100%;height:auto}
+.qrcard__cap{margin-top:11px;padding-top:9px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:9px;line-height:1.75;letter-spacing:.1em;color:var(--muted);word-break:break-all}
+
+.foot{max-width:var(--maxw);margin:0 auto;padding:40px var(--pad) 36px;border-top:1px solid var(--line)}
+.foot__base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.9}
+.foot__base a{text-decoration:none;border-bottom:1px solid var(--line-soft)}
+
+[data-rv]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-rv].on{opacity:1;transform:none}
+.noscript{margin:20px var(--pad) 0;padding:14px 18px;border:1px solid var(--accent);font-size:13px;color:var(--accent)}
+
+@media (max-width:1120px){
+  .hero__text{grid-column:1/8}
+  .hero__media{grid-column:8/13}
+  .struct__left{grid-column:1/6}
+  .struct__right{grid-column:6/13}
+}
+@media (max-width:980px){
+  .desk{grid-template-columns:1fr;gap:26px}
+  .sheetcol{order:1}
+  .order{order:2}
+}
+@media (max-width:820px){
+  .bar{grid-template-columns:auto 1fr;gap:8px;padding:8px 10px;top:8px}
+  .bar__cta{display:none}
+  .nav{justify-self:end;gap:0}
+  .nav a{padding:7px 8px;font-size:12px}
+  .hero{padding-top:98px}
+  .hero__grid{grid-template-columns:1fr}
+  .kicker,.hero__text,.hero__media{grid-column:1/-1}
+  .display{font-size:clamp(33px,8.6vw,50px);margin-top:20px}
+  .hero__media{margin-top:30px}
+  .hero__fig{aspect-ratio:4/3}
+  .hero__fig img{object-position:56% 40%}
+  .sec__head{grid-template-columns:1fr;row-gap:10px}
+  .sec__no,.sec__title,.sec__desc{grid-column:1/-1}
+  .struct{grid-template-columns:1fr;row-gap:34px}
+  .struct__left,.struct__right{grid-column:1/-1}
+  .voice{grid-template-columns:1fr;row-gap:7px}
+  .contact__grid{grid-template-columns:1fr;row-gap:24px}
+  .contact__body,.qrcard{grid-column:1/-1}
+  .qrcard{justify-self:stretch;width:100%;display:flex;align-items:center;gap:14px;padding:12px}
+  .qrcard img{width:84px;flex:none}
+  .qrcard__cap{margin-top:0;padding-top:0;border-top:0;flex:1;font-size:9.5px}
+  .kbtn{width:100%;justify-content:space-between;padding:15px 18px}
+}
+@media (max-width:560px){
+  .mark span{display:none}
+  .nav a{padding:7px 5px;font-size:10.5px}
+  .display{font-size:clamp(30px,9vw,44px)}
+  .opts--2{grid-template-columns:1fr;column-gap:0}
+  .opts--2 .opt:nth-child(2){border-top:0}
+  .order{padding:16px 14px}
+  .sheet{padding:16px 14px}
+  .reply__acts button{padding:8px 0;min-height:34px}
+  .reply__head{row-gap:4px}
+  .good__row{grid-template-columns:18px 1fr;column-gap:10px}
+  .check{padding:14px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-rv]{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>LONGSNAKE</span></a>
+  <nav class="nav" aria-label="페이지 안내">
+    <a href="#desk">생성기</a>
+    <a href="#structure">문장 구조</a>
+    <a href="#voices">업종별 말투</a>
+    <a href="#contact">문의</a>
+  </nav>
+  <a class="bar__cta" href="#desk">답글 만들기 →</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero__grid">
+      <p class="kicker">REVIEW &amp; CS REPLY · 사장님용 · 2026.11.30</p>
+      <div class="hero__text">
+        <h1 class="display"><span>리뷰 답글에</span><span>저녁 장사</span><span><em>밀리지 않게.</em></span></h1>
+        <p class="lede">업종과 상황, 톤만 고르면 <b>사장님 말투로 답글 세 개</b>가 나옵니다. 상호와 지역 키워드는 인사말에 한 번, 손님이 쓴 그 표현은 본문에 한 번. 플레이스에 붙일 문장은 공개 글이고, 다음 손님이 읽습니다.</p>
+        <div class="acts">
+          <a class="btn" href="#desk">답글 만들기<span class="btn__arw" aria-hidden="true">→</span></a>
+          <a class="link" href="#structure">왜 이렇게 쓰는지</a>
+        </div>
+        <p class="hero__facts">업종 <b>4</b> · 상황 <b>4</b> · 톤 <b>3</b> · 답글 <b>3안</b> · 글자수 표시 · 입력값 서버 전송 없음</p>
+        <div class="hero__pull">
+          <p class="hero__pull-lbl">답글을 미루면 생기는 일</p>
+          <p class="hero__pull-txt">별점 2점 리뷰에 답이 없으면,<br>그 리뷰만 남는 게 아니라 <em>답하지 않은 가게</em>가 남습니다.</p>
+        </div>
+      </div>
+      <figure class="hero__media" data-rv>
+        <div class="hero__fig"><img src="assets/img/owner-reply-dusk.jpg" alt="문 닫기 전 카운터에서 휴대폰으로 리뷰를 읽는 식당 사장님" width="1400" height="933" fetchpriority="high"></div>
+        <figcaption class="hero__cap"><span>영업 끝나고, 답글 쓰는 시간</span><span>사진은 생성 이미지</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="desk">
+    <header class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="sec__title">가게 이름과 리뷰 한 줄만<br>넣으세요.</h2>
+      <p class="sec__desc">조건을 고치면 답글이 바로 다시 써집니다. 아래는 <b>예시 값</b>이니 지우고 가게 것을 넣으세요. 답글은 3안이고, 각각 복사 버튼이 있습니다.</p>
+    </header>
+
+    <div class="desk">
+      <form class="order" id="order" autocomplete="off" onsubmit="return false">
+        <div class="order__top">
+          <span>ORDER · 답글 조건</span>
+          <div class="order__tools">
+            <button type="button" id="fill-example">예시 값</button>
+            <button type="button" id="clear-all">비우기</button>
+          </div>
+        </div>
+        <p class="order__hint">상호와 키워드만 채워도 답글이 나옵니다. 포인트와 강점은 비워 두어도 됩니다.</p>
+
+        <div class="field">
+          <div class="field__head"><span class="field__no">01</span><label class="field__lbl" for="shop">상호명</label></div>
+          <input id="shop" type="text" placeholder="온기커피" maxlength="40">
+        </div>
+
+        <div class="field">
+          <div class="field__head"><span class="field__no">02</span><label class="field__lbl" for="kw">지역 + 핵심 키워드</label><span class="field__opt">인사말에 한 번</span></div>
+          <input id="kw" type="text" placeholder="구리 인창동 파스타, 춘천 줄눈시공" maxlength="50">
+          <p class="field__note">플레이스에서 찾는 말 그대로. 답글 인사말에 자연스럽게 한 번만 들어갑니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field__head"><span class="field__no">03</span><label class="field__lbl" for="point">손님이 쓴 표현</label><span class="field__opt">선택</span></div>
+          <input id="point" type="text" placeholder="창가 자리가 조용해서 좋았다 / 면이 조금 불었다" maxlength="90">
+          <p class="field__note">리뷰에서 한 줄만 그대로 옮겨 보세요. 답글이 템플릿이 아니게 되는 지점입니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field__head"><span class="field__no">04</span><label class="field__lbl" for="boost">강조할 강점이나 보상</label><span class="field__opt">선택</span></div>
+          <input id="boost" type="text" placeholder="직접 로스팅한 원두 / 다음 방문 시 음료 1잔" maxlength="70">
+          <p class="field__note">강점이면 본문에, 쿠폰·서비스면 재방문 안내에 붙습니다. 실제로 줄 수 있는 것만 적으세요.</p>
+        </div>
+
+        <fieldset class="group">
+          <legend class="group__lbl"><span>05</span>업종</legend>
+          <div class="opts opts--2">
+            <label class="opt"><input type="radio" name="ind" value="cafe" checked><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">식당·카페<small>파스타 · 커피 · 한식</small></span></label>
+            <label class="opt"><input type="radio" name="ind" value="beauty"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">미용·네일·뷰티<small>헤어 · 네일 · 피부</small></span></label>
+            <label class="opt"><input type="radio" name="ind" value="class"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">공방·원데이클래스<small>도자기 · 가죽 · 플라워</small></span></label>
+            <label class="opt"><input type="radio" name="ind" value="field"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">현장 설비·인테리어<small>줄눈 · 수리 · 도장</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__lbl"><span>06</span>상황</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="sit" value="five" checked><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">별점 4~5점 후기<small>감사 인사와 단골 맺기</small></span></label>
+            <label class="opt"><input type="radio" name="sit" value="low"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">별점 1~3점 컴플레인<small>사과, 확인, 재발 방지</small></span></label>
+            <label class="opt"><input type="radio" name="sit" value="booking"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">예약 변경·노쇼·지각<small>가능한 것과 안 되는 것</small></span></label>
+            <label class="opt"><input type="radio" name="sit" value="quote"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">견적 문의·재방문<small>범위 확인과 일정 우선</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__lbl"><span>07</span>톤</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="tone" value="polite" checked><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">정중한 사장님<small>감사와 사과를 먼저, 과하지 않게</small></span></label>
+            <label class="opt"><input type="radio" name="tone" value="warm"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">따뜻한 동네 가게<small>단골에게 말 걸듯, 사장 인사말</small></span></label>
+            <label class="opt"><input type="radio" name="tone" value="firm"><span class="opt__mark" aria-hidden="true"></span><span class="opt__name">단호·명확한 기준<small>감정 없이 기준과 절차만</small></span></label>
+          </div>
+        </fieldset>
+
+        <p class="order__foot"><b>이 페이지는 서버가 없습니다.</b> 입력한 내용은 브라우저 안에서만 쓰이고 어디로도 전송되지 않습니다. 새로고침하면 사라집니다.</p>
+      </form>
+
+      <div class="sheetcol">
+        <article class="sheet" aria-live="off">
+          <div class="sheet__top">
+            <span>REPLY SHEET · <b>3안</b></span>
+            <button type="button" id="rewrite">다른 문장으로 ↻</button>
+          </div>
+          <div class="sheet__meta">
+            <p><b id="meta-shop">온기커피</b> · <span id="meta-sit">별점 4~5점 후기</span> · <span id="meta-tone">정중한 사장님</span></p>
+            <span id="meta-count">3안</span>
+          </div>
+          <a class="sheet__jump" href="#order">조건 바꾸기 ↓</a>
+          <div id="replies"></div>
+          <div class="check">
+            <div class="check__top"><span>붙여넣기 전 체크</span><b id="check-count">5개</b></div>
+            <ol id="checks"></ol>
+            <p class="check__foot">답글은 사장님 계정으로 공개됩니다. 보내기 전에 소리 내어 한 번 읽어 보세요. 어색한 곳은 거의 거기서 걸립니다.</p>
+          </div>
+          <p class="sheet__status" id="status" role="status" aria-live="polite"></p>
+          <p class="sheet__note">짧은 버전은 세 문장 이내, 정성 버전은 네 문장 남짓입니다. 플레이스 답글은 길수록 좋은 글이 아니라, 읽히는 글이 남습니다.</p>
+        </article>
+      </div>
+    </div>
+    <noscript><p class="noscript">이 생성기는 브라우저에서 바로 동작합니다. 자바스크립트를 켜 주세요.</p></noscript>
+  </section>
+
+  <section class="sec" id="structure">
+    <header class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="sec__title">‘감사합니다’만 남기면,<br>다음 손님에게는 아무 정보가 없습니다.</h2>
+      <p class="sec__desc">리뷰 답글은 손님 한 명에게 하는 말이 아니라, 그 페이지를 열어 보는 다음 손님에게 하는 말입니다. 그래서 순서가 있습니다. <b>인사 → 손님이 쓴 그 부분 → 확인한 기준 → 다음에 할 일.</b></p>
+    </header>
+
+    <div class="struct">
+      <div class="struct__left">
+        <p class="struct__lbl">BEFORE · 흔한 답글</p>
+        <div class="struct__quote">
+          <p>안녕하세요. 소중한 후기 감사합니다. 앞으로도 더 좋은 모습 보여드리겠습니다. 또 방문해 주세요.</p>
+          <p><em>손님은 이 글에서 자기 이야기를 찾지 못합니다.</em> 다른 가게에도 그대로 붙일 수 있는 문장이기 때문입니다.</p>
+        </div>
+        <p class="struct__why">별점이 낮을 때도 같습니다. <b>사과부터, 확인한 사실, 다음 행동</b> 순서로 쓰면 방어처럼 읽히지 않습니다. 반대로 “오해입니다”로 시작하면, 맞는 말이어도 싸움으로 읽힙니다.</p>
+        <figure class="struct__fig" data-rv>
+          <img src="assets/img/reply-desk.jpg" alt="영수증이 쌓인 나무 카운터에서 휴대폰으로 리뷰 답글을 쓰는 손" width="900" height="600" loading="lazy">
+          <figcaption>영업이 끝난 뒤, 남은 영수증 옆에서 답글 세 개를 쓰는 시간 &nbsp;· 사진은 생성 이미지</figcaption>
+        </figure>
+      </div>
+
+      <div class="struct__right">
+        <p class="struct__lbl">AFTER · 같은 리뷰에 단 답글</p>
+        <div class="good">
+          <div class="good__row">
+            <span class="good__no">01</span>
+            <div class="good__txt">안녕하세요, 구리 인창동 파스타 온기커피입니다.
+              <span class="good__tag">인사 · 지역 키워드는 여기서 한 번</span>
+            </div>
+          </div>
+          <div class="good__row">
+            <span class="good__no">02</span>
+            <div class="good__txt">창가 자리가 조용하다고 적어 주신 부분, 저희도 가장 아끼는 자리라 반갑습니다.
+              <span class="good__tag">손님이 쓴 표현을 그대로 인용</span>
+            </div>
+          </div>
+          <div class="good__row">
+            <span class="good__no">03</span>
+            <div class="good__txt">그날 나간 파스타의 면 익힘과 간은 주방에서 같은 기준으로 맞추고 있습니다.
+              <span class="good__tag">확인한 사실과 기준</span>
+            </div>
+          </div>
+          <div class="good__row">
+            <span class="good__no">04</span>
+            <div class="good__txt">다음에 오시면 그 자리로 안내해 드리고, 새로 내는 메뉴도 먼저 권해 드리겠습니다.
+              <span class="good__tag">다음에 할 구체적인 일</span>
+            </div>
+          </div>
+          <div class="good__row">
+            <span class="good__no">05</span>
+            <div class="good__txt">감사합니다. 온기커피 드림
+              <span class="good__tag">서명 · 상호만, 개인 연락처는 넣지 않음</span>
+            </div>
+          </div>
+        </div>
+        <p class="good__note"><b>왼쪽과 오른쪽의 차이는 문장력이 아닙니다.</b> 손님이 쓴 말을 한 번 되받고, 확인한 사실을 한 줄 넣고, 다음에 할 일을 하나 약속했을 뿐입니다. 생성기의 세 번째 안이 이 순서를 상황별로 바꿔 씁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="voices">
+    <header class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="sec__title">같은 사과라도,<br>업종마다 확인하는 게 다릅니다.</h2>
+      <p class="sec__desc">식당이 “시술 기록을 확인했습니다”라고 쓰면 어색하고, 네일샵이 “주방 기록”을 말하면 더 어색합니다. 그래서 업종을 고르면 <b>메뉴·시술·수업·시공</b>이 문장 안에서 바뀝니다.</p>
+    </header>
+
+    <div class="voices">
+      <div class="voice">
+        <p class="voice__ind">식당·카페<small>MENU</small></p>
+        <p class="voice__sent">“그날 나간 파스타의 면 익힘과 간을 주방 기록으로 확인했습니다.”</p>
+      </div>
+      <div class="voice">
+        <p class="voice__ind">미용·네일·뷰티<small>TREATMENT</small></p>
+        <p class="voice__sent">“시술 전 상담한 내용과 시술 기록을 확인했습니다.”</p>
+      </div>
+      <div class="voice">
+        <p class="voice__ind">공방·원데이클래스<small>CLASS</small></p>
+        <p class="voice__sent">“수업 중 사용한 재료와 작품 마감 상태를 확인했습니다.”</p>
+      </div>
+      <div class="voice">
+        <p class="voice__ind">현장 설비·인테리어<small>ON SITE</small></p>
+        <p class="voice__sent">“시공 당일 마감 상태와 현장 사진을 확인했습니다.”</p>
+      </div>
+    </div>
+    <p class="voices__note">반대로 <b>업종에 맞지 않는 단어를 그대로 두면</b> 답글이 복붙 티를 냅니다. 생성기에서 업종을 고르는 이유가 이것 하나입니다. 손님이 쓴 표현까지 넣으면, 같은 상황에서도 문장이 거의 겹치지 않습니다.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="contact__kick">CONTACT</p>
+    <div class="contact__grid">
+      <div class="contact__body">
+        <h2>이 생성기는 샘플입니다.<br>가게 값으로 세팅해 드립니다.</h2>
+        <p>상호, 메뉴·시술 이름, 실제 예약 기준, 자주 쓰는 말투를 넣은 <b>가게 전용 버전</b>을 만들어 드립니다. 답글 3안과 체크리스트까지 실제 운영에 맞춰 고칩니다.</p>
+        <p>원페이지 홈페이지 99,000원부터, 업무 자동화 미니 툴 149,000원부터. 도메인·호스팅은 별도이고, 금액과 납기는 상담에서 달라지지 않습니다.</p>
+        <div class="contact__ways">
+          <a class="kbtn" href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅 열기<span class="kbtn__arw" aria-hidden="true">→</span></a>
+        </div>
+        <a class="contact__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com<span>MAIL</span></a>
+        <p class="contact__note">오픈채팅에 업종과 가게 이름만 남겨 주세요. 지금 쓰는 답글이나 견적서가 있으면 사진으로 보내 주셔도 됩니다.</p>
+      </div>
+      <figure class="qrcard">
+        <img src="../assets/kakao-openchat-qr.jpg" alt="카카오톡 오픈채팅으로 연결되는 QR 코드" width="800" height="800" loading="lazy">
+        <figcaption class="qrcard__cap">휴대폰 카메라로 스캔<br>open.kakao.com/o/sjAtvLKh</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__base">
+    <span>LONGSNAKE · 구리 / 서울 · 2026</span>
+    <span>샘플 페이지입니다 · 상호와 리뷰는 예시, 사진은 생성 이미지</span>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var IND = {
+    cafe:   {label:"식당·카페",        unit:"메뉴",  service:"음식과 서비스", same:"그날 그대로", news:"새 메뉴",     scope:"인원과 메뉴 구성",   before:"오시기 하루 전"},
+    beauty: {label:"미용·네일·뷰티",    unit:"시술",  service:"시술과 응대",   same:"그날 그대로", news:"새 시술",     scope:"시술 종류와 소요 시간", before:"예약 하루 전"},
+    class:  {label:"공방·원데이클래스",  unit:"수업",  service:"수업과 작품",   same:"그날 그대로", news:"새 수업",     scope:"수업 종류와 인원",   before:"수업 하루 전"},
+    field:  {label:"현장 설비·인테리어", unit:"시공",  service:"시공과 마감",   same:"그날 그대로", news:"새 시공 사례", scope:"현장 상태와 면적",   before:"시공 하루 전"}
+  };
+
+  var SIT = {
+    five:    {label:"별점 4~5점 후기",      c:"단골·재방문 한 줄"},
+    low:     {label:"별점 1~3점 컴플레인",  c:"다시 방문 안내"},
+    booking: {label:"예약 변경·노쇼·지각",  c:"기준을 분명하게"},
+    quote:   {label:"견적 문의·재방문",     c:"예약·우선 배정 안내"}
+  };
+
+  var TONE = {
+    polite: {label:"정중한 사장님"},
+    warm:   {label:"따뜻한 동네 가게"},
+    firm:   {label:"단호·명확한 기준"}
+  };
+
+  var SAMPLE = {
+    cafe:   {shop:"온기커피",  kw:"구리 인창동 파스타",      p5:"창가 자리가 조용해서 좋았다",     pLow:"면이 조금 불었고 간이 셌다",     pBook:"예약 시간보다 20분 늦게 도착했다", pQuote:"단체 예약",       boost:"직접 로스팅한 원두"},
+    beauty: {shop:"살롱 오후", kw:"구리 네일",               p5:"손톱 모양이 마음에 들었다",       pLow:"손톱 끝이 조금 울퉁불퉁했다",     pBook:"예약 시간을 놓쳤다",             pQuote:"웨딩 네일",       boost:"예약제로 한 분씩"},
+    class:  {shop:"흙공방",    kw:"구리 도자기 원데이클래스", p5:"선생님이 천천히 알려 주셨다",     pLow:"재료가 부족해서 아쉬웠다",       pBook:"수업 시작에 늦었다",             pQuote:"단체 원데이 수업",     boost:"재료비 포함"},
+    field:  {shop:"노블줄눈",  kw:"춘천 줄눈시공",            p5:"줄눈 마감이 깔끔했다",           pLow:"줄눈 마감이 조금 들떴다",         pBook:"시공 날짜를 바꿨다",             pQuote:"아파트 32평 줄눈", boost:"3년 A/S"}
+  };
+  function sampleFor(ind, sit){
+    var b = SAMPLE[ind] || SAMPLE.cafe;
+    var point = sit === "low" ? b.pLow : sit === "booking" ? b.pBook : sit === "quote" ? b.pQuote : b.p5;
+    return {shop:b.shop, kw:b.kw, point:point, boost:b.boost};
+  }
+  var DEF = sampleFor("cafe", "five");
+  var lastInd = "cafe";
+  var lastSit = "five";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var repliesEl = $("replies");
+  var checksEl = $("checks");
+  var statusEl = $("status");
+  var state = { v: 0 };
+  var lastTexts = [];
+
+  function el(name){ return document.querySelector('input[name="' + name + '"]:checked'); }
+  function val(id){ return $(id).value.trim(); }
+  function clean(s){
+    return String(s || "").replace(/^[\s"'\u201c\u201d\u2018\u2019]+/, "").replace(/[\s"'\u201c\u201d\u2018\u2019.,!?~\u3002]+$/, "");
+  }
+  function sentence(){ return Array.prototype.filter.call(arguments, Boolean).join(" "); }
+
+  function greet(tone, shop, kw, hasShop){
+    var head = (hasShop && kw) ? kw + " " : "";
+    return tone === "warm"
+      ? "안녕하세요, " + head + shop + " 사장입니다."
+      : "안녕하세요, " + head + shop + "입니다.";
+  }
+
+  function pointLine(sit, tone, point){
+    if (!point) return "";
+    var q = "\u2018" + point + "\u2019";
+    if (sit === "five"){
+      if (tone === "warm") return q + "라고 적어 주셔서 고맙습니다. 그 부분은 저희도 꼭 챙기는 부분입니다.";
+      if (tone === "firm") return "남겨 주신 " + q + " 부분은 확인했습니다.";
+      return "말씀하신 " + q + " 부분, 저희가 특히 신경 쓰는 부분이라 기억에 남습니다.";
+    }
+    if (sit === "low"){
+      if (tone === "warm") return q + "라고 하신 부분, 읽고 마음이 무거웠습니다.";
+      if (tone === "firm") return q + " 부분은 확인했습니다.";
+      return "말씀하신 " + q + " 부분은 바로 확인했습니다.";
+    }
+    if (sit === "booking"){
+      if (tone === "warm") return q + "라고 알려 주셔서 고맙습니다.";
+      if (tone === "firm") return q + " 건은 확인했습니다.";
+      return "말씀하신 " + q + " 건은 확인했습니다.";
+    }
+    if (tone === "warm") return q + " 문의 주셔서 고맙습니다.";
+    if (tone === "firm") return "문의 중 " + q + " 부분은 확인이 필요합니다.";
+    return "문의하신 " + q + " 내용은 확인했습니다.";
+  }
+
+  function isReward(t){
+    return /쿠폰|할인|서비스|증정|무료|한 잔|1잔|사은|적립|제공|드림/.test(t);
+  }
+  function strengthLine(boost){
+    if (!boost || isReward(boost)) return "";
+    return "저희가 지키는 건 " + boost + "입니다.";
+  }
+  function rewardLine(tone, boost){
+    if (!boost || !isReward(boost)) return "";
+    var r = boost.replace(/^(다음 방문 시|다음에 오시면|다음에 오면|재방문 시|재방문하면|다음 방문 때)\s*/, "");
+    if (!r) return "";
+    return tone === "warm"
+      ? "다음에 오시면 " + r + " 챙겨 드릴게요."
+      : "다음에 오시면 " + r + " 챙겨 드리겠습니다.";
+  }
+
+  /* 문장 묶음 만들기 */
+  function build(sit, tone, ind, shop, kw, point, boost, v, hasShop){
+    var g = greet(tone, shop, kw, hasShop);
+    var p = pointLine(sit, tone, point);
+    var b = strengthLine(boost);
+    var r = rewardLine(tone, boost);
+    var same = ind.same, unit = ind.unit, service = ind.service, news = ind.news, scope = ind.scope, before = ind.before;
+    var out = [];
+
+    if (sit === "five"){
+      var a1 = tone === "warm"
+        ? sentence(g, "이렇게 남겨 주시니 오늘 하루가 다 풀립니다.", p, v ? "다음에 오시면 더 반갑게 맞이하겠습니다." : "다음에 오시면 아는 얼굴로 먼저 인사드리겠습니다.")
+        : tone === "firm"
+          ? sentence(g, "후기 남겨 주셔서 감사합니다.", p, v ? "말씀하신 부분은 같은 기준으로 계속 유지하겠습니다." : "다음 방문 때도 같은 기준으로 응대하겠습니다.")
+          : sentence(g, "좋은 별점과 후기 남겨 주셔서 감사합니다.", p, v ? "다음에 오실 때도 " + same + " 준비해 두겠습니다." : "다음에 오시면 그 자리부터 챙겨 두겠습니다.");
+      var b1 = tone === "warm"
+        ? sentence(g, p, b, "매일 같은 자리에서 같은 일을 하는 편이라, 이런 말씀 한 줄이 제일 큰 힘이 됩니다.", v ? "다음에 오시면 새로 나온 것부터 권해 드리겠습니다. 고맙습니다." : "다음에 오시면 인사부터 먼저 드리겠습니다. 고맙습니다.")
+        : tone === "firm"
+          ? sentence(g, p, b, "남겨 주신 후기는 매주 확인하고, 같은 부분을 계속 유지하겠습니다.", v ? "말씀하신 부분은 " + service + " 기준에 그대로 두고, 다음 방문 때도 같게 응대하겠습니다. 감사합니다." : "다음 방문 때도 같은 기준으로 응대하겠습니다. 감사합니다.")
+          : sentence(g, p, b, "손님 한 분 한 분 남겨 주시는 후기가 다음 장사를 준비하는 기준이 됩니다.", v ? "다음에 오실 때는 더 세심하게 챙겨 보겠습니다. 감사합니다." : "다음에 오셔도 처음 오신 것처럼 챙기겠습니다. 감사합니다.");
+      var c1 = tone === "warm"
+        ? sentence(g, p, "혹시 아직 안 하셨다면, 플레이스에서 \u2018단골\u2019 맺어 두세요.", news + "랑 쉬는 날 소식을 제일 먼저 보내 드립니다.", v ? "다음에 오실 때 \u2018후기 보고 왔다\u2019고 한마디만 해 주세요." : "", r)
+        : tone === "firm"
+          ? sentence(g, p, "플레이스 \u2018단골\u2019로 맺어 두시면 " + news + "와 휴무 일정을 먼저 안내드립니다.", v ? "문의는 플레이스 매장 번호로 받습니다." : "", r)
+          : sentence(g, p, "플레이스에서 \u2018단골\u2019로 맺어 두시면 " + news + "와 휴무 일정을 먼저 알려 드립니다.", v ? "다음에 오실 때 \u2018후기 보고 왔다\u2019고 한마디만 해 주세요." : "", r);
+      out = [
+        {label:"짧은 버전", text:a1},
+        {label:"정성 버전", text:b1},
+        {label:SIT.five.c, text:c1}
+      ];
+    }
+
+    if (sit === "low"){
+      var a2 = tone === "warm"
+        ? sentence(g, "기대하고 오셨을 텐데 불편하게 해 드려 죄송합니다.", p, "그 부분은 제가 직접 확인하고 있습니다.", v ? "플레이스에 번호를 올려 두었으니 편하실 때 알려 주세요." : "확인되는 대로 말씀드리겠습니다. 플레이스 번호로 연락 주셔도 됩니다.")
+        : tone === "firm"
+          ? sentence(g, "불편을 드린 점 사과드립니다.", p, "말씀하신 건은 확인 절차를 진행하고 있습니다.", v ? "확인 결과는 플레이스 매장 번호로 문의 주시면 안내드리겠습니다." : "확인한 뒤 처리 기준과 함께 안내드리겠습니다.")
+          : sentence(g, "먼저 불편을 드려 죄송합니다.", p, "말씀하신 부분은 " + unit + " 기록과 함께 확인하고 있습니다.", v ? "확인한 내용은 플레이스 매장 번호로 문의 주시면 안내드리겠습니다." : "플레이스에 있는 매장 번호로 연락 주시면 확인한 내용을 안내드리겠습니다.");
+      var b2 = tone === "warm"
+        ? sentence(g, "먼저 기분 상하게 해 드려 정말 죄송합니다.", p, "그날 " + unit + " 기록을 하나씩 보고 있고, 같은 실수가 다시 나오지 않게 " + service + "부터 다시 잡고 있습니다.", "자세한 상황은 플레이스에 있는 번호로 편하게 알려 주세요. 제가 직접 받겠습니다.")
+        : tone === "firm"
+          ? sentence(g, "불편을 드린 점 분명히 사과드립니다.", p, "말씀하신 건은 " + unit + " 기록을 확인했고, 원인과 재발 방지 조치를 정리하고 있습니다.", v ? "확인 결과와 처리 기준은 플레이스 매장 번호로 안내드리며, 적용 기준을 함께 말씀드리겠습니다." : "확인 결과는 플레이스 매장 번호로 안내드리며, 그 자리에서 처리 방향을 함께 정하겠습니다.")
+          : sentence(g, "저희가 챙기지 못한 부분이 있었다면 사과드립니다.", p, "말씀하신 건은 그날 " + unit + " 기록과 함께 확인하고 있고, 같은 일이 반복되지 않도록 " + service + " 점검을 다시 하고 있습니다.", v ? "남겨 주신 글은 " + service + " 점검에 그대로 반영하겠습니다. 구체적인 상황은 플레이스 매장 번호로 알려 주세요." : "구체적인 상황을 플레이스 매장 번호로 알려 주시면 확인한 뒤 처리 방향을 말씀드리겠습니다. 공개된 자리에 남겨 주셔서 감사합니다.");
+      var c2 = tone === "warm"
+        ? sentence(g, "다음에 한 번만 더 기회를 주신다면, 그날은 제가 옆에서 직접 챙기겠습니다.", "오시기 전에 플레이스 번호로 알려 주세요.", r)
+        : tone === "firm"
+          ? sentence(g, "재방문하실 경우 " + unit + " 상태를 사전에 확인하고 응대하겠습니다.", "방문 전 매장 번호로 알려 주시면 준비하겠습니다.", r)
+          : sentence(g, "다음에 다시 오실 기회가 있다면 그때는 제가 직접 응대하고, " + unit + " 상태부터 확인해 드리겠습니다.", v ? "오시기 전에 알려 주시면 그 자리를 비워 두겠습니다." : "방문 전에 플레이스 매장 번호로 알려 주시면 준비해 두겠습니다.", r);
+      out = [
+        {label:"짧은 버전", text:a2},
+        {label:"정성 버전", text:b2},
+        {label:SIT.low.c, text:c2}
+      ];
+    }
+
+    if (sit === "booking"){
+      var a3 = tone === "warm"
+        ? sentence(g, p, "시간 바꾸시는 건 " + before + "까지만 말씀 주시면 편하게 옮겨 드리겠습니다.", v ? "당일은 예약이 겹쳐 있어 어려울 때가 있습니다. 미리 한마디만 주세요." : "당일 변경은 다른 예약 때문에 어려울 수 있습니다. 미리 알려 주세요.")
+        : tone === "firm"
+          ? sentence(g, p, "예약 변경은 " + before + "까지 받고 있습니다.", v ? "당일 변경·취소는 다른 예약에 영향을 주어 순서대로 안내드립니다." : "당일 변경은 예약 순서에 따라 조정됩니다.")
+          : sentence(g, p, "예약 변경은 " + before + "까지 알려 주시면 그대로 옮겨 드립니다.", v ? "당일 변경은 다른 예약 때문에 어려울 수 있어 미리 연락 주시면 감사하겠습니다." : "당일 변경은 예약 순서에 따라 조정되니 미리 알려 주세요.");
+      var b3 = tone === "warm"
+        ? sentence(g, p, "한 타임을 통째로 비워 두고 기다리는 자리라, 연락 없이 못 오시면 다음 손님이 그 시간을 못 쓰게 됩니다.", "사정이 생기시면 " + before + "까지 카톡이나 전화 한 통만 주세요.", v ? "다음 예약 때는 시간을 넉넉히 잡아 드리겠습니다." : "다음 예약 때는 편한 시간대로 다시 잡아 드리겠습니다.")
+        : tone === "firm"
+          ? sentence(g, p, "일정 한 건마다 시간을 비워 두기 때문에, 연락 없는 노쇼와 10분 이상 지각은 다음 손님의 일정에 영향을 줍니다.", "변경·취소는 " + before + "까지, 당일 사정은 시작 전까지 연락 주시면 가능한 범위에서 조정하겠습니다.")
+          : sentence(g, p, "저희는 일정 한 건마다 시간을 비워 두고 준비합니다. 그래서 연락 없는 노쇼나 10분 이상 지각은 다음 손님의 시간을 그대로 가져가게 됩니다.", v ? "부득이하게 못 오시면 시작 전까지 연락 주세요. 다음 예약을 잡아 드리겠습니다." : "부득이하게 못 오시면 " + before + "까지 연락 주시면 시간을 옮겨 드리겠습니다.");
+      var c3 = tone === "warm"
+        ? sentence(g, "저희 기준은 간단합니다. " + before + "까지 바꾸시면 언제든 괜찮고, 당일 취소는 한 번까지 봐 드립니다.", "연락 없이 두 번 못 오시면 다음 예약은 어렵습니다. 모든 손님께 똑같이 적용하는 규칙입니다.")
+        : tone === "firm"
+          ? sentence(g, "변경·취소는 " + before + "까지, 당일 취소는 1회까지 받습니다.", v ? "연락 없는 노쇼가 두 번 반복되면 다음 예약은 받지 않습니다. 기준은 손님마다 다르게 적용하지 않습니다." : "연락 없는 노쇼가 2회 반복되면 다음 예약은 받지 않습니다. 예외는 두지 않습니다.")
+          : sentence(g, "기준을 분명히 두고 있습니다. 변경·취소는 " + before + "까지, 당일 취소는 1회까지 양해하고, 연락 없는 노쇼가 반복되면 다음 예약을 받지 않습니다.", v ? "기준을 미리 알려 드리는 쪽이 서로 편합니다. 모든 손님께 같은 기준으로 안내드립니다." : "모든 손님께 같은 기준으로 안내드립니다.");
+      out = [
+        {label:"짧은 버전", text:a3},
+        {label:"정성 버전", text:b3},
+        {label:SIT.booking.c, text:c3}
+      ];
+    }
+
+    if (sit === "quote"){
+      var a4 = tone === "warm"
+        ? sentence(g, p, "금액은 " + scope + "에 따라 달라서요.", v ? "사진 몇 장만 보내 주시거나 편한 시간 알려 주시면 바로 계산해서 드리겠습니다." : "사진 몇 장만 보내 주셔도 대략은 알려 드릴 수 있습니다.")
+        : tone === "firm"
+          ? sentence(g, p, "견적은 " + scope + "에 따라 달라집니다.", v ? "사진과 희망 일정을 주시면 금액·기간을 서면으로 안내드립니다." : "현장 확인 후 금액과 기간을 확정해 안내드립니다.")
+          : sentence(g, p, "견적은 " + scope + "에 따라 달라집니다.", v ? "사진 몇 장이나 방문 가능한 시간을 알려 주시면 금액과 일정을 함께 안내드리겠습니다." : "사진과 희망 일정을 알려 주시면 금액과 기간을 함께 안내드리겠습니다.");
+      var b4 = tone === "warm"
+        ? sentence(g, p, "견적 낼 때 범위랑 자재, 기간을 다 적어서 드리고 있습니다.", "나중에 금액이 붙는 일이 없게, 현장 보고 확인받은 다음에 시작합니다.", v ? "사진 몇 장만 보내 주셔도 대략은 바로 알려 드릴 수 있습니다." : "궁금한 점은 편하게 물어보세요. 하나씩 짚어 드리겠습니다.")
+        : tone === "firm"
+          ? sentence(g, p, "견적서에는 작업 범위·자재·기간·추가 비용 조건을 명시합니다.", "현장 확인 후 금액을 확정하고, 확인받은 범위 밖의 작업은 별도 견적으로 안내합니다.", v ? "사진과 희망 일정을 주시면 1차 견적을 서면으로 회신드립니다." : "금액이 확정되기 전에는 작업을 시작하지 않습니다.")
+          : sentence(g, p, "저희는 견적서에 작업 범위, 사용할 자재, 기간, 추가 비용이 생길 수 있는 조건을 함께 적어 드립니다.", "나중에 금액이 달라지지 않도록 현장에서 확인한 내용을 기준으로 적고, 확인받은 뒤 시작합니다.", v ? "사진만으로도 1차 견적은 드릴 수 있으니 플레이스 매장 번호로 연락 주세요." : "플레이스 매장 번호로 연락 주시면 사진만으로도 1차 견적을 드릴 수 있습니다.");
+      var c4 = tone === "warm"
+        ? sentence(g, "견적만 받아 보셔도 괜찮습니다. 마음이 정해지면 일주일 안에 말씀 주세요.", v ? "그 안에 예약하시면 원하시는 시간대로 먼저 잡아 드립니다." : "급하지 않으시면 다음 달 일정으로 잡아 드려도 됩니다.", r)
+        : tone === "firm"
+          ? sentence(g, "견적 확인 후 일주일 이내 예약 시 희망 일정을 우선 배정합니다.", v ? "이후에는 현장 일정에 따라 조정됩니다." : "예약 가능한 날짜는 문의 순서대로 안내드립니다.", r)
+          : sentence(g, "견적을 받아 보시고 진행하지 않으셔도 괜찮습니다.", v ? "범위가 바뀌면 금액도 다시 안내드리고, 확인 전에는 시작하지 않습니다." : "진행하실 경우 견적 확인 후 일주일 안에 예약해 주시면 희망 일정을 먼저 잡아 드립니다.", r);
+      out = [
+        {label:"짧은 버전", text:a4},
+        {label:"정성 버전", text:b4},
+        {label:SIT.quote.c, text:c4}
+      ];
+    }
+
+    return out;
+  }
+
+  function checkList(sit){
+    var common = [
+      "금액·일정·환불처럼 확정되지 않은 약속은 지웠는지. 답글은 공개된 약속입니다.",
+      "손님 실명·연락처·주문 내역 같은 개인정보가 들어가지 않았는지.",
+      "별점 변경이나 리뷰 삭제를 요청하는 문장이 없는지. 플랫폼 정책에 걸릴 수 있고, 읽는 사람이 더 많습니다.",
+      "지역·키워드는 인사말 한 번만. 문장마다 반복하면 광고처럼 읽힙니다.",
+      "손님이 쓴 표현을 그대로 한 번 인용했는지. 그 한 줄이 복붙 티를 지웁니다."
+    ];
+    var extra = {
+      five: "쿠폰·서비스 약속은 실제로 줄 수 있는 것만. 직원에게도 같은 내용을 공유했는지.",
+      low: "원인을 단정하지 않았는지. 확인 전에는 ‘확인하고 있습니다’까지만. ‘매일 점검합니다’ 같은 문장이 실제 운영과 맞는지.",
+      booking: "노쇼·지각 기준(몇 분부터, 몇 회부터)이 실제로 쓰는 기준과 같은지. 답글에 쓴 기준은 다음 손님에게도 적용됩니다.",
+      quote: "페이지에 없는 금액을 쓰지 않았는지. 견적은 ‘확인 후 안내’로 남겼는지."
+    };
+    return common.concat([extra[sit]]);
+  }
+
+  function render(){
+    var shopRaw = val("shop");
+    var shop = shopRaw || "저희 가게";
+    var kw = val("kw");
+    var point = clean(val("point"));
+    var boost = clean(val("boost"));
+    var indKey = el("ind") ? el("ind").value : "cafe";
+    var sit = el("sit") ? el("sit").value : "five";
+    var tone = el("tone") ? el("tone").value : "polite";
+
+    var blocks = build(sit, tone, IND[indKey], shop, kw, point, boost, state.v, !!shopRaw);
+    lastTexts = [];
+
+    var html = "";
+    blocks.forEach(function(block, i){
+      var text = block.text;
+      lastTexts.push(text);
+      var no = ("0" + (i + 1)).slice(-2);
+      html += '<article class="reply">'
+        + '<div class="reply__head">'
+        + '<span class="reply__no">' + no + '</span>'
+        + '<h3 class="reply__label">' + block.label + '</h3>'
+        + '<span class="reply__chars" data-chars="' + i + '">' + text.length + '자</span>'
+        + '<div class="reply__acts"><button type="button" data-copy="' + i + '">복사</button></div>'
+        + '</div>'
+        + '<p class="reply__text" data-text="' + i + '"></p>'
+        + '</article>';
+    });
+    repliesEl.innerHTML = html;
+    blocks.forEach(function(block, i){
+      repliesEl.querySelector('[data-text="' + i + '"]').textContent = block.text;
+    });
+
+    $("meta-shop").textContent = shop;
+    $("meta-sit").textContent = SIT[sit].label;
+    $("meta-tone").textContent = TONE[tone].label;
+
+    var checks = checkList(sit);
+    var ch = "";
+    checks.forEach(function(text, i){
+      ch += '<li><span>' + ("0" + (i + 1)).slice(-2) + '</span><p>' + text + '</p></li>';
+    });
+    checksEl.innerHTML = ch;
+    $("check-count").textContent = checks.length + "개";
+    statusEl.textContent = "";
+  }
+
+  function setStatus(text){
+    statusEl.textContent = text;
+    if (text){
+      setTimeout(function(){
+        if (statusEl.textContent === text) statusEl.textContent = "";
+      }, 5000);
+    }
+  }
+
+  function copyText(text){
+    function legacy(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done(ok){
+      setStatus(ok ? "복사했습니다. 플레이스 답글창에 붙여넣으세요." : "복사가 막혔습니다. 답글을 길게 눌러 직접 복사해 주세요.");
+    }
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacy()); });
+    } else {
+      done(legacy());
+    }
+  }
+
+  repliesEl.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    var i = Number(btn.getAttribute("data-copy"));
+    copyText(lastTexts[i] || "");
+  });
+
+  $("rewrite").addEventListener("click", function(){
+    state.v = state.v ? 0 : 1;
+    render();
+    setStatus(state.v ? "문장을 바꿨습니다. 같은 상황, 다른 표현입니다." : "처음 문장으로 돌아왔습니다.");
+  });
+
+  $("fill-example").addEventListener("click", function(){
+    var sitNow = el("sit") ? el("sit").value : "five";
+    var sm = sampleFor(lastInd, sitNow);
+    $("shop").value = sm.shop;
+    $("kw").value = sm.kw;
+    $("point").value = sm.point;
+    $("boost").value = sm.boost;
+    var r = document.querySelector('input[name="ind"][value="' + lastInd + '"]');
+    if (r) r.checked = true;
+    var s = document.querySelector('input[name="sit"][value="five"]');
+    if (s) s.checked = true;
+    render();
+    setStatus("예시 값을 넣었습니다. 하나씩 가게 값으로 바꿔 보세요.");
+  });
+
+  $("clear-all").addEventListener("click", function(){
+    ["shop","kw","point","boost"].forEach(function(id){ $(id).value = ""; });
+    render();
+    $("shop").focus();
+  });
+
+  $("order").addEventListener("input", render);
+  $("order").addEventListener("change", render);
+
+  /* 업종을 바꾸면, 예시 값이 그대로인 칸만 새 업종 예시로 바꿔 준다 */
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="ind"]'), function(radio){
+    radio.addEventListener("change", function(){
+      var next = this.value;
+      if (!next || next === lastInd) return;
+      var sitNow = el("sit") ? el("sit").value : "five";
+      var prev = sampleFor(lastInd, sitNow);
+      var nxt = sampleFor(next, sitNow);
+      ["shop","kw","point","boost"].forEach(function(k){
+        var cur = $(k).value.trim();
+        if (!cur || cur === prev[k]) $(k).value = nxt[k];
+      });
+      lastInd = next;
+      render();
+    });
+  });
+
+  /* 상황을 바꾸면, 예시 문장이 그대로인 칸만 그 상황의 예시로 */
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="sit"]'), function(radio){
+    radio.addEventListener("change", function(){
+      var next = this.value;
+      if (!next || next === lastSit) return;
+      var prev = sampleFor(lastInd, lastSit);
+      var nxt = sampleFor(lastInd, next);
+      var cur = $("point").value.trim();
+      if (!cur || cur === prev.point) $("point").value = nxt.point;
+      lastSit = next;
+      render();
+    });
+  });
+
+  /* URL 프리셋: ?ind=cafe&sit=low&tone=warm&shop=...&kw=... */
+  (function preset(){
+    var p = new URLSearchParams(window.location.search);
+    var map = {ind:"ind", sit:"sit", tone:"tone"};
+    Object.keys(map).forEach(function(k){
+      var v = p.get(k);
+      if (!v) return;
+      var node = document.querySelector('input[name="' + map[k] + '"][value="' + v + '"]');
+      if (node) node.checked = true;
+    });
+    if (p.get("shop")) $("shop").value = p.get("shop");
+    if (p.get("kw")) $("kw").value = p.get("kw");
+    if (p.get("point")) $("point").value = p.get("point");
+    if (p.get("boost")) $("boost").value = p.get("boost");
+  })();
+
+  /* 처음 방문자도 결과를 바로 보게. 프리셋 링크면 고른 업종의 예시로 채운다 */
+  var hasQuery = window.location.search.length > 1;
+  var ind0 = el("ind") ? el("ind").value : "cafe";
+  var sit0 = el("sit") ? el("sit").value : "five";
+  var fill = hasQuery ? sampleFor(ind0, sit0) : DEF;
+  lastInd = ind0;
+  lastSit = sit0;
+  ["shop","kw","point","boost"].forEach(function(k){
+    if (!$(k).value) $(k).value = fill[k];
+  });
+
+  render();
+
+  /* reveal */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll("[data-rv]");
+  if (reduce || !("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(items, function(e){ e.classList.add("on"); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0.08});
+    Array.prototype.forEach.call(items, function(e){ io.observe(e); });
+  }
+})();
+</script>
+</body>
+</html>
