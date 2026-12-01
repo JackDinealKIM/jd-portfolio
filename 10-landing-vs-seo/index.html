@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플레이스만 있는 가게 vs 9.9만 원 원페이지 vs 24.9만 원 SEO — 300만 원짜리와 진짜 다른 점 — 롱스네이크</title>
+<meta name="description" content="네이버 플레이스만으로 충분한 가게와 아닌 가게를 구분하고, 9.9만 원 원페이지(48시간)와 24.9만 원 SEO 웹블로그가 각각 무엇을 하고 무엇을 하지 않는지 비교표로 정리했습니다. 30초 진단기로 우리 가게 단계와 예상 납기·비용, 문의 문구까지.">
+<meta name="theme-color" content="#F2EFE9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="플레이스 vs 9.9만 원 vs 24.9만 원 — 300만 원짜리와 진짜 다른 점">
+<meta property="og:description" content="가게는 같은데 홈페이지 값이 30배인 이유. 기능 목록으로 비교하고, 30초 진단기로 우리 가게가 어디에 서야 하는지 확인하세요.">
+<meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/10-landing-vs-seo/assets/img/hero-street-search.jpg">
+<link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "플레이스 vs 원페이지 vs SEO 웹블로그 — 300만 원짜리와 진짜 다른 점",
+  "url": "https://jackdinealkim.github.io/jd-portfolio/10-landing-vs-seo/",
+  "inLanguage": "ko",
+  "description": "네이버 플레이스 단독, 9.9만 원 원페이지, 24.9만 원 SEO 웹블로그 세 단계의 기능·기간·유지비를 비교하고 30초 진단기로 가게에 맞는 단계를 알려 주는 페이지.",
+  "isPartOf": {"@type": "WebSite", "name": "LONGSNAKE", "url": "https://jackdinealkim.github.io/jd-portfolio/"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<style>
+@font-face{font-family:"Editorial Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-regular.woff2") format("woff2")}
+@font-face{font-family:"UI Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/sans-regular.woff2") format("woff2")}
+@font-face{font-family:"UI Sans";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/sans-medium.woff2") format("woff2")}
+@font-face{font-family:"UI Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/sans-semibold.woff2") format("woff2")}
+@font-face{font-family:"Index Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/mono-regular.woff2") format("woff2")}
+
+:root{
+  --paper:#F2EFE9;
+  --paper-soft:#E8E4DA;
+  --card:#FCFAF5;
+  --ink:#17140F;
+  --ink-2:#3C372F;
+  --muted:#6D6456;
+  --line:rgba(23,20,15,.18);
+  --line-soft:rgba(23,20,15,.10);
+  --accent:#9A4E2B;
+  --accent-soft:#B97A54;
+  --serif:"Editorial Serif","Noto Serif KR",serif;
+  --sans:"UI Sans","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"Index Mono","UI Sans",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,4.4vw,64px);
+  --gut:clamp(16px,2.2vw,32px);
+  --maxw:1408px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,dl,dd,dt{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:100}
+.skip:focus{left:16px;top:16px}
+
+/* bar */
+.bar{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(var(--maxw),calc(100% - 28px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px 14px;border:1px solid var(--line-soft);background:rgba(242,239,233,.9);-webkit-backdrop-filter:blur(18px) saturate(1.05);backdrop-filter:blur(18px) saturate(1.05)}
+.mark{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.mark b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.02em}
+.mark span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted)}
+.nav{display:flex;justify-self:center;gap:2px}
+.nav a{position:relative;padding:8px 11px;font-size:13px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .3s var(--ease)}
+.nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.bar__cta{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap}
+.bar__cta:hover{border-color:var(--ink)}
+
+main{max-width:var(--maxw);margin:0 auto}
+
+/* hero */
+.hero{padding:clamp(96px,11vw,142px) var(--pad) 0}
+.hero__grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
+.kicker{grid-column:1/8;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
+.hero__text{grid-column:1/8}
+.display{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,62px);line-height:1.14;letter-spacing:-.035em;margin-top:24px;text-wrap:balance}
+.display span{display:block}
+.display em{font-style:normal;color:var(--accent)}
+.lede{margin-top:26px;max-width:54ch;font-size:15px;line-height:1.88;color:var(--ink-2);text-wrap:pretty}
+.lede b{font-weight:600;color:var(--ink)}
+.acts{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:14px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);background:var(--accent);border-color:var(--accent);color:#F7F3EA}
+.btn__arw{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.75}
+.link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);padding:2px 0;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.link:hover{color:var(--accent);border-color:var(--accent)}
+.hero__facts{margin-top:32px;padding-top:13px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.hero__facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--accent);margin-bottom:3px}
+.hero__facts dd{margin:0;color:var(--ink-2)}
+.hero__facts b{font-weight:600;color:var(--ink)}
+
+.hero__media{grid-column:9/13;margin-top:14px}
+.hero__fig{aspect-ratio:4/5;overflow:hidden;background:var(--paper-soft)}
+.hero__fig img{width:100%;height:100%;object-fit:cover;object-position:52% 46%}
+.hero__cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);line-height:1.7}
+.hero__cap span:last-child{text-align:right}
+
+/* pull quote */
+.pull{margin-top:clamp(48px,6vw,76px);padding:clamp(24px,3vw,38px) var(--pad);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,42px);align-items:baseline}
+.pull__lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);white-space:nowrap}
+.pull p{font-family:var(--serif);font-size:clamp(19px,2.5vw,33px);line-height:1.45;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.pull em{font-style:normal;color:var(--accent)}
+
+/* section shell */
+.sec,.contact{scroll-margin-top:88px}
+.sec{padding:clamp(58px,6.6vw,94px) var(--pad) 0;border-top:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
+.sec__head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:14px;align-items:end;margin-bottom:clamp(26px,3.4vw,44px)}
+.sec__no{grid-column:1/2;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);padding-bottom:6px}
+.sec__title{grid-column:2/8;font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,42px);line-height:1.2;letter-spacing:-.028em;text-wrap:balance}
+.sec__desc{grid-column:8/13;color:var(--muted);font-size:13.5px;line-height:1.8;max-width:48ch;text-wrap:pretty}
+.sec__desc b{font-weight:600;color:var(--ink-2)}
+
+/* comparison */
+.cmp{border-top:1.5px solid var(--ink)}
+.cmp__row{display:grid;grid-template-columns:minmax(112px,.58fr) repeat(3,minmax(0,1fr));column-gap:clamp(12px,2vw,30px);padding:15px 0 14px;border-bottom:1px solid var(--line-soft);align-items:start}
+.cmp__row--head{padding:14px 0 12px;border-bottom:1px solid var(--ink)}
+.cmp__lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);line-height:1.7;padding-top:4px}
+.cmp__h{font-size:13.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+.cmp__h small{display:block;margin-top:3px;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.08em;color:var(--muted)}
+.cmp__h--b small{color:var(--accent)}
+.cmp__cell{font-size:13px;line-height:1.78;color:var(--ink-2)}
+.cmp__cell b{font-weight:600;color:var(--ink)}
+.cmp__cell i{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--muted);display:none}
+.cmp__note{margin-top:16px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:10px;font-size:12px;line-height:1.8;color:var(--muted)}
+.cmp__note p:first-child{grid-column:1/8;color:var(--ink-2)}
+.cmp__note p:last-child{grid-column:8/13}
+.cmp__note b{font-weight:600;color:var(--ink)}
+
+/* diagnosis */
+.diag{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(24px,3.2vw,50px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.2vw,30px)}
+.panel__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:11px;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+.panel__top b{font-weight:400;color:var(--ink)}
+.panel__top button{padding:0;background:none;border:0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--ink-2);cursor:pointer}
+.panel__top button:hover{color:var(--accent);border-color:var(--accent)}
+
+.q{margin-top:20px;padding-top:15px;border-top:1px solid var(--line-soft)}
+.q:first-of-type{margin-top:16px;border-top:0;padding-top:0}
+.q__head{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+.q__no{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent)}
+.q__lbl{font-size:13.5px;font-weight:600;letter-spacing:-.012em}
+.q__hint{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--muted)}
+.choices{display:grid;row-gap:0}
+.choice{display:grid;grid-template-columns:12px 1fr;column-gap:11px;align-items:start;width:100%;text-align:left;padding:11px 0 10px;border:0;border-bottom:1px solid var(--line-soft);background:none;cursor:pointer;transition:color .2s var(--ease)}
+.choice__m{width:11px;height:11px;margin-top:5px;border:1px solid var(--muted);position:relative;transition:border-color .2s var(--ease)}
+.choice[aria-pressed="true"] .choice__m{border-color:var(--accent)}
+.choice[aria-pressed="true"] .choice__m::after{content:"";position:absolute;inset:2.5px;background:var(--accent)}
+.choice__t{font-size:14px;line-height:1.45;letter-spacing:-.012em;color:var(--ink-2)}
+.choice__t small{display:block;margin-top:2px;font-size:11px;line-height:1.55;color:var(--muted);letter-spacing:0}
+.choice[aria-pressed="true"] .choice__t{font-weight:600;color:var(--ink)}
+.choice:hover .choice__t{color:var(--ink)}
+.q__note{margin-top:9px;font-size:10.5px;line-height:1.65;color:var(--muted)}
+.panel__foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.75;color:var(--muted)}
+.panel__foot b{font-weight:600;color:var(--ink-2)}
+.panel__jump{display:none}
+
+/* result */
+.result{background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.4vw,32px);box-shadow:0 26px 70px -44px rgba(23,20,15,.45)}
+.result__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:11px;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.result__top b{font-weight:400;color:var(--ink)}
+.result__top span:last-child{color:var(--accent)}
+.result__name{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.6vw,33px);line-height:1.25;letter-spacing:-.03em;margin-top:18px}
+.result__name small{display:block;margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.result__meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.result__meta dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:3px}
+.result__meta dd{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:600}
+.result__why{margin-top:18px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.result__why b{font-weight:600;color:var(--ink)}
+.result__next{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.result__next li{display:grid;grid-template-columns:15px 1fr;column-gap:8px;margin-top:7px;font-size:12px;line-height:1.72;color:var(--ink-2)}
+.result__next li span{font-family:var(--mono);font-size:9px;color:var(--accent);padding-top:3px}
+.result__excl{margin-top:14px;background:var(--paper-soft);border-left:2px solid var(--accent);padding:13px 15px;font-size:11.5px;line-height:1.75;color:var(--ink-2)}
+.result__excl b{font-weight:600}
+.result__msg{margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}
+.result__msg-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.result__msg-h button{padding:0;background:none;border:0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-2);cursor:pointer}
+.result__msg-h button:hover{color:var(--accent);border-color:var(--accent)}
+.result__msg pre{margin:10px 0 0;padding:14px 15px;background:var(--paper);border:1px solid var(--line-soft);font-family:var(--sans);font-size:11.5px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.result__status{min-height:1.2em;margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--accent)}
+
+/* behind */
+.behind{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:clamp(26px,4vw,44px);align-items:start}
+.behind__list{grid-column:1/8}
+.behind__side{grid-column:8/13}
+.bh{border-top:1.5px solid var(--ink)}
+.bh__row{display:grid;grid-template-columns:26px 1fr;column-gap:16px;padding:17px 0 16px;border-bottom:1px solid var(--line-soft)}
+.bh__no{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--accent);padding-top:5px}
+.bh__t{font-family:var(--serif);font-size:clamp(17px,1.9vw,22px);line-height:1.35;letter-spacing:-.02em}
+.bh__t small{display:block;margin-top:4px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+.bh__p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.bh__p b{font-weight:600;color:var(--ink)}
+.bh__p em{font-style:normal;color:var(--accent)}
+
+.cut{border-top:1.5px solid var(--ink)}
+.cut__h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.cut li{display:grid;grid-template-columns:14px 1fr;column-gap:9px;padding:9px 0 8px;border-bottom:1px solid var(--line-soft);font-size:12px;line-height:1.7;color:var(--ink-2)}
+.cut li span{font-family:var(--mono);font-size:9px;color:var(--muted);padding-top:3px}
+.cut__note{margin-top:12px;font-size:11.5px;line-height:1.8;color:var(--muted)}
+.cut__note b{font-weight:600;color:var(--ink-2)}
+.refs{margin-top:clamp(22px,3vw,32px);border-top:1.5px solid var(--ink)}
+.refs__h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.refs a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:10px 0 9px;border-bottom:1px solid var(--line-soft);text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink-2);transition:color .25s var(--ease)}
+.refs a:hover{color:var(--accent)}
+.refs a span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.refs a:hover span{color:var(--accent)}
+.behind__fig{margin-top:clamp(18px,2.6vw,26px)}
+.behind__fig img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 52%}
+.behind__fig figcaption{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+
+/* expensive */
+.what{border-top:1.5px solid var(--ink)}
+.what__row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:clamp(16px,3vw,40px);padding:14px 0 13px;border-bottom:1px solid var(--line-soft);align-items:start}
+.what__t{font-size:14px;font-weight:600;line-height:1.5;letter-spacing:-.012em}
+.what__t small{display:block;margin-top:3px;font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.12em;color:var(--muted)}
+.what__p{font-size:13px;line-height:1.8;color:var(--ink-2)}
+.what__p b{font-weight:600;color:var(--ink)}
+.verdict{margin-top:clamp(26px,3.4vw,40px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:16px;padding-top:clamp(20px,2.6vw,28px);border-top:1px solid var(--line)}
+.verdict__q{grid-column:1/6;font-family:var(--serif);font-size:clamp(19px,2.2vw,27px);line-height:1.4;letter-spacing:-.025em}
+.verdict__q em{font-style:normal;color:var(--accent)}
+.verdict__a{grid-column:6/13;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.verdict__a p+p{margin-top:10px}
+.verdict__a b{font-weight:600;color:var(--ink)}
+
+/* compare 300 */
+.scale{margin-top:clamp(26px,3vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.scale__i{padding-top:13px;border-top:1px solid var(--line)}
+.scale__k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.scale__v{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.2;letter-spacing:-.03em;margin-top:7px}
+.scale__v small{display:block;margin-top:4px;font-family:var(--sans);font-size:11.5px;letter-spacing:0;color:var(--muted);font-weight:400}
+.scale__i--hi .scale__v{color:var(--accent)}
+
+/* contact */
+.contact{padding:clamp(62px,8vw,108px) var(--pad) clamp(54px,7vw,86px);border-top:1px solid var(--line);margin-top:clamp(52px,6.4vw,88px)}
+.contact__kick{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.9vw,52px);line-height:1.18;letter-spacing:-.032em;margin-top:18px;max-width:25ch;text-wrap:balance}
+.contact__grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:clamp(26px,4vw,44px);align-items:start;margin-top:26px}
+.contact__body{grid-column:1/8}
+.contact__body h2 + p{margin-top:22px}
+.contact__body p{font-size:14px;line-height:1.85;color:var(--ink-2);max-width:52ch}
+.contact__body p+p{margin-top:10px}
+.contact__body b{font-weight:600;color:var(--ink)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:24px;max-width:520px}
+.ways div{padding-top:10px;border-top:1px solid var(--line)}
+.ways dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+.ways dd{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.contact__ways{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+.kbtn{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;background:#FEE500;color:#191600;border:1px solid #FEE500;font-size:14px;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
+.kbtn:hover{transform:translateY(-2px);background:#FFEA5C;border-color:#FFEA5C}
+.kbtn__arw{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.6}
+.contact__mail{display:inline-flex;align-items:baseline;gap:12px;margin-top:20px;font-family:var(--serif);font-size:clamp(17px,2vw,25px);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:5px;transition:color .3s var(--ease),border-color .3s var(--ease);overflow-wrap:anywhere}
+.contact__mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact__mail span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.contact__note{margin-top:16px;font-size:12.5px;line-height:1.8;color:var(--muted);max-width:50ch}
+.qrcard{grid-column:9/13;justify-self:end;width:clamp(170px,18vw,208px);padding:14px 14px 12px;background:#fff;border:1px solid var(--line)}
+.qrcard img{width:100%;height:auto}
+.qrcard__cap{margin-top:11px;padding-top:9px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:9px;line-height:1.75;letter-spacing:.1em;color:var(--muted);word-break:break-all}
+
+.foot{max-width:var(--maxw);margin:0 auto;padding:40px var(--pad) 36px;border-top:1px solid var(--line)}
+.foot__base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.9}
+.foot__base a{text-decoration:none;border-bottom:1px solid var(--line-soft)}
+
+[data-rv]{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-rv].on{opacity:1;transform:none}
+.noscript{margin:20px var(--pad) 0;padding:14px 18px;border:1px solid var(--accent);font-size:13px;color:var(--accent)}
+
+@media (max-width:1120px){
+  .behind__list{grid-column:1/7}
+  .behind__side{grid-column:7/13}
+  .hero__text{grid-column:1/8}
+  .hero__media{grid-column:8/13}
+  .kicker{grid-column:1/8}
+}
+@media (max-width:980px){
+  .diag{grid-template-columns:1fr;gap:24px}
+  .panel__jump{display:inline-block;margin-top:9px;font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+}
+@media (max-width:820px){
+  .bar{grid-template-columns:auto 1fr;gap:8px;padding:8px 10px;top:8px}
+  .bar__cta{display:none}
+  .nav{justify-self:end;gap:0}
+  .nav a{padding:7px 8px;font-size:12px}
+  .hero{padding-top:96px}
+  .hero__grid{grid-template-columns:1fr}
+  .kicker,.hero__text,.hero__media{grid-column:1/-1}
+  .display{font-size:clamp(31px,8.4vw,48px);margin-top:20px}
+  .hero__media{margin-top:28px}
+  .hero__fig{aspect-ratio:4/3}
+  .hero__fig img{object-position:50% 42%}
+  .hero__facts{grid-template-columns:1fr;gap:10px}
+  .pull{grid-template-columns:1fr;gap:10px}
+  .sec__head{grid-template-columns:1fr;row-gap:10px}
+  .sec__no,.sec__title,.sec__desc{grid-column:1/-1}
+  .cmp__row{grid-template-columns:1fr;row-gap:9px;padding:16px 0 15px}
+  .cmp__row--head{grid-template-columns:1fr;row-gap:5px;padding:14px 0 13px}
+  .cmp__row--head .cmp__lbl{display:none}
+  .cmp__lbl{padding-top:0}
+  .cmp__cell i{display:inline;margin-right:7px}
+  .cmp__h{display:block;font-size:13px;color:var(--ink-2)}
+  .cmp__h small{display:inline;margin-left:8px;font-size:9.5px}
+  .cmp__note p:first-child,.cmp__note p:last-child{grid-column:1/-1}
+  .behind{grid-template-columns:1fr;row-gap:30px}
+  .behind__list,.behind__side{grid-column:1/-1}
+  .what__row{grid-template-columns:1fr;row-gap:6px}
+  .verdict__q,.verdict__a{grid-column:1/-1}
+  .scale{grid-template-columns:1fr;gap:14px}
+  .result__meta{grid-template-columns:1fr;gap:10px}
+  .contact__grid{grid-template-columns:1fr;row-gap:24px}
+  .contact__body,.qrcard{grid-column:1/-1}
+  .qrcard{justify-self:stretch;width:100%;display:flex;align-items:center;gap:14px;padding:12px}
+  .qrcard img{width:84px;flex:none}
+  .qrcard__cap{margin-top:0;padding-top:0;border-top:0;flex:1;font-size:9.5px}
+  .kbtn{width:100%;justify-content:space-between;padding:15px 18px}
+  .ways{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:560px){
+  .mark span{display:none}
+  .nav a{padding:7px 6px;font-size:10.5px}
+  .display{font-size:clamp(28px,8.8vw,42px)}
+  .panel{padding:16px 15px}
+  .result{padding:16px 15px}
+  .choice{padding:11px 0 10px}
+  .panel__top button{padding:2px 0}
+  .q__hint{display:none}
+  .result__msg-h button{padding:4px 0}
+  .bh__row{grid-template-columns:20px 1fr;column-gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-rv]{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>LONGSNAKE</span></a>
+  <nav class="nav" aria-label="페이지 안내">
+    <a href="#cmp">세 단계</a>
+    <a href="#diag">30초 진단</a>
+    <a href="#behind">비하인드</a>
+    <a href="#expensive">300만 원</a>
+    <a href="#contact">문의</a>
+  </nav>
+  <a class="bar__cta" href="#diag">내 단계 확인 →</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero__grid">
+      <p class="kicker">PLACE VS PAGE · 사장님 단골 질문 두 가지 · 2026.12.01</p>
+      <div class="hero__text">
+        <h1 class="display"><span>가게는 같은데,</span><span>홈페이지 값은</span><span><em>30배입니다.</em></span></h1>
+        <p class="lede">사장님이 가장 많이 묻는 두 가지가 있습니다. “플레이스만 있는데 홈페이지가 왜 필요하죠”, “9.9만 원짜리랑 수백만 원짜리는 뭐가 다른가요”. 답은 취향이나 실력이 아니라 <b>기능 목록</b>에 있습니다. 세 단계를 같은 표에 놓고, 개발한 사람 시선으로 솔직하게 적었습니다.</p>
+        <div class="acts">
+          <a class="btn" href="#diag">30초 진단 시작<span class="btn__arw" aria-hidden="true">→</span></a>
+          <a class="link" href="#cmp">비교표부터 보기</a>
+        </div>
+        <dl class="hero__facts">
+          <div><dt>STAGE 01</dt><dd>플레이스 단독 <b>0원</b></dd></div>
+          <div><dt>STAGE 02</dt><dd>원페이지 <b>99,000원</b> · 48시간</dd></div>
+          <div><dt>STAGE 03</dt><dd>SEO 웹블로그 <b>249,000원~</b> · 5영업일</dd></div>
+        </dl>
+      </div>
+      <figure class="hero__media" data-rv>
+        <div class="hero__fig"><img src="assets/img/hero-street-search.jpg" alt="해 질 무렵 골목에서 휴대폰으로 가게를 검색하는 부부" width="1400" height="1750" fetchpriority="high"></div>
+        <figcaption class="hero__cap"><span>손님은 이미 검색하고 있습니다</span><span>사진은 생성 이미지</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pull" aria-label="한 줄 요약">
+    <p class="pull__lbl">한 줄로</p>
+    <p>9.9만 원이 <em>싼 게 아니라</em> 빠진 것이 있고,<br>300만 원이 <em>비싼 게 아니라</em> 들어 있는 것이 있습니다.</p>
+  </section>
+
+  <section class="sec" id="cmp">
+    <header class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="sec__title">같은 ‘홈페이지’라도,<br>하는 일이 다릅니다.</h2>
+      <p class="sec__desc">가격이 아니라 <b>무엇이 되고 무엇이 안 되는지</b>로 표를 만들었습니다. 금액은 부가세 포함, 도메인·호스팅은 세 단계 모두 별도입니다.</p>
+    </header>
+
+    <div class="cmp" role="table" aria-label="플레이스·원페이지·SEO 웹블로그 비교">
+      <div class="cmp__row cmp__row--head" role="row">
+        <span class="cmp__lbl">구분</span>
+        <span class="cmp__h" role="columnheader">네이버 플레이스 단독<small>0원 · 지금 그대로</small></span>
+        <span class="cmp__h cmp__h--b" role="columnheader">9.9만 원 원페이지<small>99,000원 · 48시간</small></span>
+        <span class="cmp__h" role="columnheader">24.9만 원 SEO 웹블로그<small>249,000원~ · 5영업일</small></span>
+      </div>
+
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">첫 화면</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>검색 결과 안의 카드 한 장</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>가게만의 한 페이지</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>한 페이지 + 웹문서 3편</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">검색에서<br>잡히는 말</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>가게 이름, 지역+업종</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>가게 이름 + 지역+업종</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>질문형 검색까지 (“줄눈 셀프 시공 차이” 같은)</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">보여줄 수<br>있는 것</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>플레이스가 정한 틀 — 메뉴·사진·영업시간·리뷰</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>가게 이야기·시그니처·가격 기준·예약 버튼·오시는 길</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>위 전부 + 칼럼·FAQ·구조화 데이터(AI가 인용하는 형식)</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">문의가<br>들어오는 곳</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>전화·톡톡·예약 링크</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>페이지 안 버튼(전화·카톡·지도) 한 곳으로</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>페이지 버튼 + 검색으로 들어온 사람</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">단골에게<br>알리는 곳</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>공지 한 줄</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>소식 칸</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>웹문서 + 소식 칸</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">손이 가는 일</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>리뷰 답글·사진 교체·정보 수정</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>없음 — 수정 1회 포함, 이후 카톡 요청</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>글 월 1편 권장 (대행은 별도 견적)</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">유지비</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>0원</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>0원 (정적 호스팅)</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>0원 + 도메인 연 2만 원대</span>
+      </div>
+      <div class="cmp__row" role="row">
+        <span class="cmp__lbl">잘 맞는 업종</span>
+        <span class="cmp__cell" role="cell"><i>플레이스</i>지나가며 찾는 동네 가게 — 미용·세탁·분식</span>
+        <span class="cmp__cell" role="cell"><i>원페이지</i>예약·상담이 있는 가게 — 식당·공방·시술·설비</span>
+        <span class="cmp__cell" role="cell"><i>SEO</i>검색으로 비교하는 업종 — 세무·법률·병원·인테리어·학원</span>
+      </div>
+    </div>
+
+    <div class="cmp__note">
+      <p><b>세 단계는 서로 대체가 아닙니다.</b> 플레이스는 그대로 두고 페이지를 하나 더 붙이는 구조입니다. 그래서 “플레이스 vs 홈페이지”라는 질문 자체가 조금 어긋나 있습니다. 진짜 질문은 “지금 내 가게가 어느 단계인가”입니다.</p>
+      <p>표에 없는 항목도 있습니다. 촬영·로고·광고 운영·예약 시스템 구축은 세 단계 모두 빠져 있고, 필요하면 별도 견적으로 붙입니다. 빠진 것을 먼저 적는 이유는, 나중에 금액이 붙는 일을 없애기 위해서입니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="diag">
+    <header class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="sec__title">30초면, 어디에 서야 하는지<br>나옵니다.</h2>
+      <p class="sec__desc">세 가지만 고르면 됩니다. 답을 합산해 <b>가장 가성비가 나오는 단계</b>와 예상 납기·비용, 오픈채팅에 그대로 붙일 문의 문구까지 만들어 드립니다.</p>
+    </header>
+
+    <div class="diag">
+      <div class="panel" id="qpanel">
+        <div class="panel__top">
+          <span>QUESTIONNAIRE · <b>3문항</b></span>
+          <button type="button" id="reset">처음부터</button>
+        </div>
+
+        <div class="q" data-q="a">
+          <div class="q__head"><span class="q__no">01</span><span class="q__lbl">지금 손님은 어디서 오나요</span><span class="q__hint">유입 경로</span></div>
+          <div class="choices">
+            <button type="button" class="choice" data-v="0" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">지나가다, 동네 사람이 대부분<small>간판·입소문·단골 소개</small></span></button>
+            <button type="button" class="choice" data-v="1" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">플레이스·인스타를 보고 온다<small>저장·리뷰·DM 문의가 있다</small></span></button>
+            <button type="button" class="choice" data-v="2" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">검색해서 비교하고 온다<small>“구리 OO”, “가격”, “후기”로 찾는다</small></span></button>
+          </div>
+        </div>
+
+        <div class="q" data-q="b">
+          <div class="q__head"><span class="q__no">02</span><span class="q__lbl">지금 필요한 기능은</span><span class="q__hint">범위</span></div>
+          <div class="choices">
+            <button type="button" class="choice" data-v="0" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">메뉴·사진·위치만 보여주면 된다<small>전화는 이미 오고 있다</small></span></button>
+            <button type="button" class="choice" data-v="1" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">가게 이야기와 예약·문의 버튼<small>“왜 우리집인지”를 보여주고 싶다</small></span></button>
+            <button type="button" class="choice" data-v="2" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">글과 정보로 검색에 잡히는 것<small>칼럼·FAQ·후기형 콘텐츠</small></span></button>
+          </div>
+        </div>
+
+        <div class="q" data-q="c">
+          <div class="q__head"><span class="q__no">03</span><span class="q__lbl">당장의 목표는</span><span class="q__hint">시급성</span></div>
+          <div class="choices">
+            <button type="button" class="choice" data-v="0" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">이번 주 안에 링크 하나<small>명함·인스타 프로필에 걸 것</small></span></button>
+            <button type="button" class="choice" data-v="1" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">이번 달 문의를 늘리는 것<small>예약·상담으로 이어지게</small></span></button>
+            <button type="button" class="choice" data-v="2" aria-pressed="false"><span class="choice__m" aria-hidden="true"></span><span class="choice__t">6개월 뒤 검색 1페이지<small>지금부터 쌓아 두고 싶다</small></span></button>
+          </div>
+        </div>
+
+        <p class="panel__foot"><b>점수는 단순 합산입니다.</b> 세 답의 합이 0~1이면 플레이스 정비, 2~3이면 원페이지, 4 이상이면 SEO 웹블로그. ‘검색에 잡히는 것’을 고르고 유입이 이미 있다면 합계와 상관없이 3단계로 올립니다.<br><a class="panel__jump" href="#result">진단 결과로 내려가기 ↓</a></p>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="result__top"><span>DIAGNOSIS · <b>결과</b></span><span id="score">3 / 6</span></div>
+        <h3 class="result__name" id="r-name">원페이지 99,000원<small>STAGE 02 · RECOMMENDED</small></h3>
+        <dl class="result__meta">
+          <div><dt>예상 납기</dt><dd id="r-days">48시간 · 영업일 2일</dd></div>
+          <div><dt>비용</dt><dd id="r-price">99,000원 (부가세 포함)</dd></div>
+        </dl>
+        <p class="result__why" id="r-why">가게 이름이나 지역+업종으로 찾는 사람은 이미 있는데, 보여줄 페이지가 없는 상태입니다. 한 장이면 “왜 우리집인지”를 보여주고, 문의 버튼을 한 곳으로 모을 수 있습니다.</p>
+        <ol class="result__next" id="r-next"></ol>
+        <p class="result__excl" id="r-excl"></p>
+        <div class="result__msg">
+          <div class="result__msg-h"><span>오픈채팅에 붙일 문구</span><button type="button" id="copy-msg">복사</button></div>
+          <pre id="r-msg"></pre>
+          <p class="result__status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="noscript">진단기는 브라우저에서 바로 동작합니다. 자바스크립트를 켜 주세요.</p></noscript>
+  </section>
+
+  <section class="sec" id="behind">
+    <header class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="sec__title">9.9만 원이 가능한 건,<br>뺐기 때문입니다.</h2>
+      <p class="sec__desc">같은 페이지를 300만 원에 팔 수도 있습니다. 다만 그 가격에는 <b>가게에 필요 없는 것</b>이 대부분 들어 있습니다. 만든 사람이 직접, 뭘 뺐는지 적습니다.</p>
+    </header>
+
+    <div class="behind">
+      <div class="behind__list">
+        <div class="bh">
+          <div class="bh__row">
+            <span class="bh__no">01</span>
+            <div>
+              <h3 class="bh__t">관리자 페이지를 만들지 않습니다<small>NO ADMIN · NO LOGIN</small></h3>
+              <p class="bh__p">관리자 페이지를 만들면 회원가입·로그인·DB·권한·플러그인 업데이트가 따라옵니다. 그게 300만 원 견적의 절반입니다. 대표님은 한 달에 한두 번 문구를 고치실 텐데, 그걸 위해 관리 화면과 비밀번호를 관리할 이유가 없습니다. <b>수정 1회는 포함</b>이고, 이후에는 카톡으로 요청하시면 됩니다.</p>
+            </div>
+          </div>
+          <div class="bh__row">
+            <span class="bh__no">02</span>
+            <div>
+              <h3 class="bh__t">서버를 두지 않습니다<small>STATIC HTML · HOSTING 0원</small></h3>
+              <p class="bh__p">파일 몇 장을 GitHub Pages에 올리는 방식이라 <b>월 유지비가 0원</b>입니다. 서버가 없으니 트래픽이 몰려도 죽지 않고, 보안 패치도 없습니다. 대신 결제·회원·재고처럼 서버가 필요한 기능은 없습니다. 그 기능이 필요한 가게는 이 상품이 맞지 않습니다. <em>그건 미리 말씀드립니다.</em></p>
+            </div>
+          </div>
+          <div class="bh__row">
+            <span class="bh__no">03</span>
+            <div>
+              <h3 class="bh__t">검증된 전환 구조를 재사용합니다<small>5 STRUCTURES · 2 DAYS</small></h3>
+              <p class="bh__p">카페·인테리어·공방·시술·현장 설비, 다섯 업종의 구조를 이미 만들어 두고 실제로 열리는 페이지로 검증했습니다. 새로 설계하지 않고 <a href="../01-store-landing/">구조를 고르고</a> 문장·사진·연락처만 바꿉니다. 그래서 48시간입니다. <b>기간이 짧은 건 대충 만들어서가 아니라, 같은 일을 다시 하지 않기 때문</b>입니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="refs">
+          <p class="refs__h"><span>이 구조로 이미 만든 페이지</span><span>4</span></p>
+          <a href="../01-store-landing/?ind=cafe">카페·식당 원페이지 — 에디토리얼 매거진 구조<span>99,000원</span></a>
+          <a href="../01-store-landing/?ind=interior">인테리어·설비 원페이지 — 다크 시네마틱 구조<span>99,000원</span></a>
+          <a href="../08-sunday-offer/#spec">내 스펙 고르기 — 예상 납품일 계산과 문의 문구<span>선택기</span></a>
+          <a href="../03-seo-webblog/">SEO·AEO·GEO 세무사무소 — 구조화 데이터·칼럼 3편<span>249,000원~</span></a>
+        </div>
+      </div>
+
+      <div class="behind__side">
+        <div class="cut">
+          <div class="cut__h"><span>뺀 것 · 이 가격에 없는 것</span><span>6</span></div>
+          <ul>
+            <li><span>01</span>관리자 페이지·회원가입·로그인</li>
+            <li><span>02</span>예약·결제·재고 시스템 연동 (네이버 예약·카카오채널 링크로 대체)</li>
+            <li><span>03</span>사진 촬영·로고 제작</li>
+            <li><span>04</span>도메인·호스팅 비용 (연 2만 원대, 별도)</li>
+            <li><span>05</span>상시 수정 (수정 1회 포함, 이후 별도)</li>
+            <li><span>06</span>광고 운영·블로그 대행 (별도 견적)</li>
+          </ul>
+          <p class="cut__note"><b>이 목록에 있는 걸 원하시면</b> 9.9만 원으로는 안 됩니다. 대신 그 항목만 따로 견적을 내고, 나머지는 그대로 9.9만 원으로 둡니다.</p>
+        </div>
+
+        <figure class="behind__fig" data-rv>
+          <img src="assets/img/behind-desk-night.jpg" alt="늦은 밤 식탁에서 노트북으로 페이지를 만드는 사람" width="1536" height="1024" loading="lazy">
+          <figcaption>문장·사진·버튼 위치를 한 장에 맞추는 작업 &nbsp;· 사진은 생성 이미지</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="expensive">
+    <header class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="sec__title">300만 원짜리는<br>그 돈을 어디에 쓸까.</h2>
+      <p class="sec__desc">비싼 홈페이지가 나쁜 게 아닙니다. <b>하는 일이 다릅니다.</b> 아래 여섯 가지가 지금 가게에 필요한지부터 세어 보시면, 답은 거의 나옵니다.</p>
+    </header>
+
+    <div class="what">
+      <div class="what__row">
+        <div class="what__t">관리자 페이지에서 사장님이 직접 수정<small>CMS</small></div>
+        <div class="what__p">메뉴·가격·공지를 사장님이 로그인해서 고칩니다. 대신 관리 화면 교육, 비밀번호 관리, 플러그인 업데이트가 따라옵니다. <b>한 달에 두 번 고칠 일이라면</b>, 카톡 요청이 더 빠릅니다.</div>
+      </div>
+      <div class="what__row">
+        <div class="what__t">회원가입·등급·쿠폰<small>MEMBERSHIP</small></div>
+        <div class="what__p">단골 적립, 등급별 혜택, 생일 쿠폰. 회원 수가 수백 명을 넘고 직접 운영할 사람이 있을 때 값이 나옵니다. <b>1~2인 가게에서는 거의 쓰이지 않습니다.</b></div>
+      </div>
+      <div class="what__row">
+        <div class="what__t">예약·결제·재고 연동<small>BOOKING · PAYMENT</small></div>
+        <div class="what__p">예약 가능 시간을 실시간으로 계산하고, 결제와 재고를 붙입니다. 테이블·객실·클래스처럼 <b>시간과 자리가 상품</b>인 가게는 이게 진짜 필요합니다. 식당·시술·펜션은 네이버 예약으로 먼저 해결되는 경우가 많습니다.</div>
+      </div>
+      <div class="what__row">
+        <div class="what__t">다국어·바깥 언어 페이지<small>MULTI-LANGUAGE</small></div>
+        <div class="what__p">영어·중국어·일본어 페이지를 따로 관리합니다. 외국인 손님 비중이 실제로 있는 곳 — 관광지·호텔·클리닉 — 이 아니면 <b>만들어도 아무도 열지 않습니다.</b></div>
+      </div>
+      <div class="what__row">
+        <div class="what__t">대행사 유지보수 계약<small>MONTHLY</small></div>
+        <div class="what__p">월 10~30만 원대의 관리 계약입니다. 서버 관리·오류 대응·수정 요청이 포함됩니다. 서버와 관리자 페이지가 없으면 <b>관리할 것도 없습니다.</b> 이 계약이 사라지는 게 정적 페이지의 가장 큰 차이입니다.</div>
+      </div>
+      <div class="what__row">
+        <div class="what__t">마케팅·광고 운영 대행<small>MARKETING</small></div>
+        <div class="what__p">홈페이지를 만드는 일이 아니라, 만든 뒤에 사람을 데려오는 일입니다. 여기에 돈을 쓸 생각이라면, <b>페이지를 먼저 싸게 세우고</b> 광고 예산을 그쪽에 넣는 편이 낫습니다.</div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <p class="verdict__q">여섯 중에<br><em>지금 필요한 게</em><br>몇 개인가요.</p>
+      <div class="verdict__a">
+        <p><b>0~1개면</b> 9.9만 원 원페이지로 충분합니다. 페이지가 없어서 생기는 손실은 대부분 “보여줄 게 없다” 하나입니다.</p>
+        <p><b>2개 이상이면</b> 원페이지로는 부족합니다. 다만 그때도 300만 원을 통째로 쓰는 대신, 필요한 기능만 붙이는 견적을 냅니다. 예약 연동, 관리자 페이지, 다국어는 각각 따로 값이 있습니다.</p>
+        <p>30배 차이는 실력 차이가 아니라 <b>범위 차이</b>입니다. 같은 사람이 두 다 만들 수 있습니다. 그래서 가격을 먼저 보지 말고, 필요한 범위를 먼저 정하는 게 순서입니다.</p>
+      </div>
+    </div>
+
+    <div class="scale">
+      <div class="scale__i">
+        <p class="scale__k">STAGE 01 · 플레이스</p>
+        <p class="scale__v">0원<small>지금 있는 그대로. 검색 결과 안의 카드 한 장.</small></p>
+      </div>
+      <div class="scale__i scale__i--hi">
+        <p class="scale__k">STAGE 02 · 원페이지</p>
+        <p class="scale__v">99,000원<small>48시간. 한 장으로 “왜 우리집인지”를 보여주는 단계.</small></p>
+      </div>
+      <div class="scale__i">
+        <p class="scale__k">STAGE 03 · SEO 웹블로그</p>
+        <p class="scale__v">249,000원~<small>5영업일. 검색으로 비교하는 업종이 쓰는 단계.</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="contact__kick">CONTACT</p>
+    <div class="contact__grid">
+      <div class="contact__body">
+        <h2>가게 이름과 업종만 주세요.<br>어느 단계인지 정리해 드립니다.</h2>
+        <p>지금 상태(플레이스만 있는지, 예전 홈페이지가 있는지), 원하는 시기, 꼭 있어야 하는 기능 한두 개만 알려 주세요. 위 진단 결과를 그대로 복사해 붙이셔도 됩니다. <b>3단계로 갈 필요가 없으면 그렇게 말씀드립니다.</b></p>
+        <dl class="ways">
+          <div><dt>원페이지</dt><dd>99,000원 · 48시간</dd></div>
+          <div><dt>자동화 미니 툴</dt><dd>149,000원 · 3일</dd></div>
+          <div><dt>SEO · 웹블로그</dt><dd>249,000원~ · 5영업일</dd></div>
+          <div><dt>모바일 청첩장</dt><dd>10,000원 · 1일</dd></div>
+        </dl>
+        <div class="contact__ways">
+          <a class="kbtn" href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅 열기<span class="kbtn__arw" aria-hidden="true">→</span></a>
+        </div>
+        <a class="contact__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com<span>MAIL</span></a>
+        <p class="contact__note">금액은 부가세 포함입니다. 도메인·호스팅은 별도이고 연 2만 원대면 충분합니다. 상담에서 금액이 올라가는 일은 없고, 범위가 늘면 그 항목만 따로 안내드립니다.</p>
+      </div>
+      <figure class="qrcard">
+        <img src="../assets/kakao-openchat-qr.jpg" alt="카카오톡 오픈채팅으로 연결되는 QR 코드" width="800" height="800" loading="lazy">
+        <figcaption class="qrcard__cap">휴대폰 카메라로 스캔<br>open.kakao.com/o/sjAtvLKh</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__base">
+    <span>LONGSNAKE · 구리 / 서울 · 2026</span>
+    <span>샘플 페이지입니다 · 사진은 생성 이미지, 업종·금액 예시 포함</span>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var T = {
+    place: {
+      no: "STAGE 01 · KEEP",
+      name: "플레이스 정비가 먼저",
+      days: "이번 주 안에 (0원)",
+      price: "0원 · 지금 하는 일로 충분",
+      why: "손님이 지나가며 찾거나 동네 사람 위주라면, 페이지를 붙여도 볼 사람이 없습니다. 그 전에 플레이스 사진과 메뉴·영업시간, 리뷰 답글이 먼저입니다. 여기가 비어 있으면 어떤 페이지를 붙여도 똑같이 비어 보입니다.",
+      next: [
+        "대표 사진 5장 교체 — 가게 입구, 대표 메뉴, 좌석",
+        "메뉴판·가격·영업시간 최신 상태로 맞추기",
+        "최근 리뷰 10개에 답글 달기 (질문형 리뷰부터)",
+        "두 달 뒤 ‘저장’ 수와 전화 문의를 세어 보기"
+      ],
+      excl: "지금은 만들지 않아도 됩니다. 두 달 뒤에도 문의가 반복해서 온다면, 그때 9.9만 원 원페이지로 넘어가면 됩니다.",
+      msg: "안녕하세요, 롱스네이크 문의드립니다.\n- 가게: (상호) / (업종) / (지역)\n- 지금 상태: 네이버 플레이스만 운영 중\n- 진단 결과: 1단계(플레이스 정비)가 먼저라고 나왔습니다\n- 궁금한 것: 원페이지로 넘어갈 시점과 준비물\n플레이스 비교 페이지 보고 연락드렸습니다."
+    },
+    one: {
+      no: "STAGE 02 · RECOMMENDED",
+      name: "원페이지 99,000원",
+      days: "48시간 · 영업일 2일",
+      price: "99,000원 (부가세 포함)",
+      why: "가게 이름이나 지역+업종으로 찾는 사람은 이미 있는데, 보여줄 페이지가 없는 상태입니다. 한 장이면 “왜 우리집인지”를 보여주고, 문의 버튼을 한 곳으로 모을 수 있습니다. 플레이스는 그대로 두고 링크만 하나 더 거는 구조입니다.",
+      next: [
+        "보내 주실 것 — 상호, 업종, 메뉴·가격, 영업시간, 주소",
+        "매장 사진 5장 (휴대폰 사진이면 충분합니다)",
+        "자주 받는 질문 3개 (예: 주차, 예약, 반려동물)",
+        "첫 화면 방향 확인 → 수정 1회 → 링크 전달"
+      ],
+      excl: "빠지는 것 — 관리자 페이지·회원가입·예약 결제 연동, 촬영·로고, 도메인·호스팅(연 2만 원대 별도). 나중에 검색까지 생각하시면 원페이지 위에 웹블로그를 얹는 방법이 있습니다(249,000원~).",
+      msg: "안녕하세요, 롱스네이크 문의드립니다.\n- 가게: (상호) / (업종) / (지역)\n- 지금 상태: 네이버 플레이스만 운영 중 (인스타 (계정))\n- 원하는 것: 원페이지 99,000원 (48시간)\n- 준비된 것: 매장 사진 __장, 메뉴·가격표\n- 희망 오픈일: 12월 __일\n진단 결과 2단계로 나와서 연락드렸습니다."
+    },
+    seo: {
+      no: "STAGE 03 · RECOMMENDED",
+      name: "SEO 웹블로그 249,000원~",
+      days: "5영업일",
+      price: "249,000원~ (부가세 포함)",
+      why: "지역+업종, 또는 질문형 검색에서 비교당하는 업종입니다. 손님은 이미 “구리 줄눈 비용”, “인창동 파스타 예약”처럼 묻고 있습니다. 한 페이지로는 그 질문에 답할 자리가 없어서, 질문에 답하는 웹문서와 구조화 데이터가 함께 필요합니다.",
+      next: [
+        "보내 주실 것 — 상호·지역, 실제로 받는 질문 10개",
+        "상담·시공 사례, 가격 기준(또는 ‘왜 못 정하는지’)",
+        "지금 운영하는 채널 (플레이스·블로그·인스타 주소)",
+        "한 페이지 + 웹문서 3편 + 구조화 데이터 + 진단 패널"
+      ],
+      excl: "빠지는 것 — 촬영·로고, 광고 운영, 월 글 대행(별도 견적). 글은 월 1편 이상 쌓는 걸 권합니다. 한 달 쓰고 1페이지가 되는 상품이 아니라, 3~6개월 쌓이는 상품입니다.",
+      msg: "안녕하세요, 롱스네이크 문의드립니다.\n- 가게: (상호) / (업종) / (지역)\n- 지금 상태: 네이버 플레이스 + (인스타·블로그)\n- 원하는 것: SEO·웹블로그 249,000원~\n- 실제로 받는 질문: (1) (2) (3)\n- 희망 시기: 12월 __주\n진단 결과 3단계로 나와서 연락드렸습니다."
+    }
+  };
+
+  var ans = { a: 1, b: 1, c: 1 };
+  var current = "one";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function tier(){
+    var s = ans.a + ans.b + ans.c;
+    if (ans.b === 2 && ans.a >= 1) return { key: "seo", s: s };
+    if (s <= 1) return { key: "place", s: s };
+    if (s <= 3) return { key: "one", s: s };
+    return { key: "seo", s: s };
+  }
+
+  function render(){
+    var t = tier();
+    var d = T[t.key];
+    current = t.key;
+    $("score").textContent = t.s + " / 6";
+    $("r-name").innerHTML = d.name + "<small>" + d.no + "</small>";
+    $("r-days").textContent = d.days;
+    $("r-price").textContent = d.price;
+    $("r-why").textContent = d.why;
+    var html = "";
+    d.next.forEach(function(line, i){
+      html += "<li><span>" + ("0" + (i + 1)).slice(-2) + "</span><p>" + line + "</p></li>";
+    });
+    $("r-next").innerHTML = html;
+    $("r-excl").textContent = d.excl;
+    $("r-msg").textContent = d.msg;
+    $("status").textContent = "";
+  }
+
+  function markPressed(){
+    Array.prototype.forEach.call(document.querySelectorAll(".q"), function(group){
+      var key = group.getAttribute("data-q");
+      Array.prototype.forEach.call(group.querySelectorAll(".choice"), function(btn){
+        var on = Number(btn.getAttribute("data-v")) === ans[key];
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".q"), function(group){
+    group.addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest(".choice") : null;
+      if (!btn) return;
+      ans[group.getAttribute("data-q")] = Number(btn.getAttribute("data-v"));
+      markPressed();
+      render();
+    });
+  });
+
+  $("reset").addEventListener("click", function(){
+    ans = { a: 1, b: 1, c: 1 };
+    markPressed();
+    render();
+    $("status").textContent = "기본값으로 돌아왔습니다.";
+  });
+
+  function setStatus(text){
+    $("status").textContent = text;
+    if (text){
+      setTimeout(function(){
+        if ($("status").textContent === text) $("status").textContent = "";
+      }, 5000);
+    }
+  }
+
+  function copyText(text){
+    function legacy(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(err){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done(ok){
+      setStatus(ok ? "복사했습니다. 오픈채팅에 붙여넣고 괄호만 채우세요." : "복사가 막혔습니다. 문구를 길게 눌러 직접 복사해 주세요.");
+    }
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacy()); });
+    } else {
+      done(legacy());
+    }
+  }
+
+  $("copy-msg").addEventListener("click", function(){
+    copyText(T[current].msg);
+  });
+
+  /* URL 프리셋: ?a=0&b=1&c=2 */
+  (function preset(){
+    var p = new URLSearchParams(window.location.search);
+    var hit = false;
+    ["a","b","c"].forEach(function(k){
+      var v = p.get(k);
+      if (v === null) return;
+      var n = Number(v);
+      if (isNaN(n) || n < 0 || n > 2) return;
+      ans[k] = n;
+      hit = true;
+    });
+    return hit;
+  })();
+
+  markPressed();
+  render();
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll("[data-rv]");
+  if (reduce || !("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(items, function(e){ e.classList.add("on"); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0.08});
+    Array.prototype.forEach.call(items, function(e){ io.observe(e); });
+  }
+})();
+</script>
+</body>
+</html>
