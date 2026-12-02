@@ -89,12 +89,35 @@
     return true;
   }
 
+  var tracked = [];
   function reveal(el, index) {
     el.style.setProperty('--mo-i', index);
     el.setAttribute('data-rv', '');
     if (inViewNow(el)) { el.classList.add('on'); return; }
-    if (io) io.observe(el); else el.classList.add('on');
+    if (!io) { el.classList.add('on'); return; }
+    io.observe(el);
+    tracked.push(el);
   }
+
+  /* 빠르게 지나친 블록이 숨은 채 남지 않도록, 화면 위로 지나간 요소는 즉시 표시합니다. */
+  var sweeping = false;
+  function sweep() {
+    if (sweeping || !tracked.length) return;
+    sweeping = true;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () {
+      sweeping = false;
+      var keep = [];
+      for (var i = 0; i < tracked.length; i++) {
+        var el = tracked[i];
+        if (el.classList.contains('on')) continue;
+        if (el.getBoundingClientRect().bottom < 8) { el.classList.add('on'); if (io) io.unobserve(el); continue; }
+        keep.push(el);
+      }
+      tracked = keep;
+    });
+  }
+  doc.addEventListener('scroll', sweep, { passive: true, capture: true });
+  window.addEventListener('resize', sweep);
 
   function scan() {
     if (reduce) return;
