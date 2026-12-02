@@ -106,6 +106,15 @@ ul{margin:0;padding:0;list-style:none}
 .work__links a{font-size:13px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .3s var(--ease),border-color .3s var(--ease)}
 .work__links a:hover{color:var(--accent);border-color:var(--accent)}
 .work__links a span{font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:6px}
+.showroom{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(18px,3vw,42px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(18px,2.4vw,28px)}
+.showroom__fig{display:block;overflow:hidden;background:#0A0908;aspect-ratio:1200/514}
+.showroom__fig img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.showroom__fig:hover img{transform:scale(1.02)}
+.showroom__k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+.showroom h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,32px);line-height:1.34;letter-spacing:-.025em;text-wrap:balance}
+.showroom p{margin-top:12px;font-size:13.5px;line-height:1.85;color:var(--muted);max-width:40ch}
+.showroom__link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:3px}
+.showroom__link:hover{color:var(--signal);border-color:var(--signal)}
 .shot{text-decoration:none;display:block}
 .shot__fig{overflow:hidden;background:var(--paper-soft)}
 .shot__fig img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
@@ -184,6 +193,7 @@ ul{margin:0;padding:0;list-style:none}
   .sec__head{grid-template-columns:1fr;row-gap:10px}
   .sec__no,.sec__title,.sec__desc{grid-column:1/-1}
   .work{grid-template-columns:1fr}
+  .showroom{grid-template-columns:1fr}
   .work__main,.work__shots{grid-column:1/-1}
   .work__shots{grid-template-columns:repeat(3,1fr);gap:12px}
   .shot:nth-child(1),.shot:nth-child(2),.shot:nth-child(3){margin-top:0}
@@ -224,6 +234,7 @@ ul{margin:0;padding:0;list-style:none}
   <a class="mark" href="#top"><b>롱스네이크</b><span>LONGSNAKE</span></a>
   <nav class="nav" aria-label="페이지 안내">
     <a href="#work">작업</a>
+    <a href="#showroom">3D</a>
     <a href="#invite">청첩장</a>
     <a href="#webblog">웹블로그</a>
     <a href="#quote">견적서</a>
@@ -249,6 +260,7 @@ ul{margin:0;padding:0;list-style:none}
       <p class="lede">상호와 사진, 메뉴만 주시면 이틀 안에 열립니다. 템플릿에 이름만 바꿔 넣는 방식이 아니라, 업종에 맞는 문장과 사진, 동선을 함께 만듭니다. 검색에 잡히고 AI가 인용하는 구조까지 필요하면 웹블로그 패키지로 붙입니다.</p>
       <div class="acts">
         <a class="btn" href="01-store-landing/">샘플 세 업종 보기<span class="btn__arw" aria-hidden="true">→</span></a>
+        <a class="link" href="12-3d-showcase/">3D 쇼룸 보기</a>
         <a class="link" href="landing/">당근 광고용 랜딩 페이지</a>
         <a class="link" href="03-seo-webblog/">SEO·웹블로그 샘플</a>
       </div>
@@ -297,12 +309,29 @@ ul{margin:0;padding:0;list-style:none}
       </div>
       <div class="work__main" data-rv>
         <h3>카페·식당 / 인테리어·설비 / 학원·공방</h3>
-        <p>카페는 미색 종이 위 에디토리얼 매거진, 인테리어는 짙은 차콜의 시네마틱 스튜디오, 공방은 흰 갤러리 룩북입니다. 세 업종 모두 실제로 열리는 페이지이고, 사진은 생성한 이미지, 상호와 후기는 예시입니다. 납품 시에는 실제 매장 사진과 정보로 바꿉니다.</p>
+        <p>카페는 짙은 커피색 첫 화면과 큰 활자, 인테리어는 짙은 차콜의 시네마틱 스튜디오, 공방은 흰 갤러리 룩북입니다. 세 업종 모두 실제로 열리는 페이지이고, 사진은 생성한 이미지, 상호와 후기는 예시입니다. 납품 시에는 실제 매장 사진과 정보로 바꿉니다.</p>
         <div class="work__links">
           <a href="01-store-landing/?ind=cafe"><span>01</span>카페·식당</a>
           <a href="01-store-landing/?ind=interior"><span>02</span>인테리어·설비</a>
           <a href="01-store-landing/?ind=clay"><span>03</span>학원·공방</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="showroom">
+    <header class="sec__head">
+      <span class="sec__no">NEW</span>
+      <h2 class="sec__title">돌려 보고, 바꿔 보는 3D 쇼룸.</h2>
+      <p class="sec__desc">조명 하나를 3D로 세워 두고 손님이 직접 색·빛·재질을 바꿔 보게 만들었습니다. 제품이 몇 가지뿐인 공방·스튜디오·소품숍에 잘 맞는 형식입니다. 3D가 어려운 기기에서는 사진으로 자동 전환됩니다.</p>
+    </header>
+    <div class="showroom" data-rv>
+      <a class="showroom__fig" href="12-3d-showcase/"><img src="landing/assets/img/sample-3d-wide.webp" width="1200" height="514" alt="3D 쇼룸 샘플 — 돌려 볼 수 있는 조명과 색·빛·재질 버튼" loading="lazy"></a>
+      <div>
+        <p class="showroom__k">3D · 실시간 옵션</p>
+        <h3>손가락으로 돌리고, 버튼으로 바꾸는 홈페이지.</h3>
+        <p>마우스나 손가락으로 360도 회전. 갓 색·빛 온도·재질을 누르면 조명과 방의 빛이 바로 바뀝니다. 휴대폰에서는 화면 크기에 맞춰 조명이 한 번에 들어오도록 맞췄습니다.</p>
+        <a class="showroom__link" href="12-3d-showcase/">3D 쇼룸 열어 보기 →</a>
       </div>
     </div>
   </section>
