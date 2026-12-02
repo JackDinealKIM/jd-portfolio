@@ -1,0 +1,78 @@
+/* ==========================================================================
+   LONGSNAKE · jd-portfolio 공통 모션 레이어 (motion.css)
+   - 히어로 순차 등장(CSS만으로 동작) · 스크롤 리빌 · 눌림/리프트 피드백
+   - 숨김 상태는 html.mo 범위에서만 적용되므로, JS가 없으면 콘텐츠는 그대로 보입니다.
+   - 각 페이지 <style> 뒤에 불러와 페이지별 모션 값을 하나로 맞춥니다.
+   ========================================================================== */
+
+:root{
+  --mo-e:cubic-bezier(.22,1,.36,1); /* 공통 이징 */
+  --mo-y:18px;                      /* 공통 이동 거리 */
+  --mo-t:.55s;                      /* 공통 리빌 시간 */
+  --mo-gap:60ms;                    /* 형제 요소 간 간격 */
+}
+
+/* 1. 스크롤 리빌 ----------------------------------------------------------
+   data-rv 를 가진 요소: 처음엔 18px 아래에서 투명, 화면에 들어오면 .on */
+@media (prefers-reduced-motion: no-preference){
+  html.mo [data-rv]{
+    opacity:0;
+    transform:none;
+    translate:0 var(--mo-y);
+    transition:opacity var(--mo-t) var(--mo-e),translate var(--mo-t) var(--mo-e);
+    transition-delay:calc(var(--mo-i,0) * var(--mo-gap));
+  }
+  html.mo [data-rv].on,
+  html.mo [data-rv].mo-on{opacity:1;translate:0 0}
+}
+
+/* 2. 첫 화면 순차 등장 ---------------------------------------------------
+   [data-mo="hero"] 안의 역할별 요소가 키커 → 제목 → 설명 → 버튼 → 카드 순으로
+   짧게 올라옵니다. JS 없이 CSS 애니메이션만으로 끝나므로 깜빡임이 없습니다. */
+@keyframes mo-rise{from{opacity:0;translate:0 var(--mo-y)}to{opacity:1;translate:0 0}}
+@keyframes mo-soft{from{opacity:0}to{opacity:1}}
+
+[data-mo="hero"] :is(.kicker,.hero__kicker,.eyebrow,.cf-eyebrow,.in-eyebrow,.cl-hero__eyebrow,.hero__tag){
+  animation:mo-rise .5s var(--mo-e) both;
+}
+[data-mo="hero"] h1{animation:mo-rise .6s var(--mo-e) .07s both}
+[data-mo="hero"] :is(.lede,.hero__sub,.hero__lede,.cf-lede,.in-lede,.cl-lede,.names,.names-en,.hero__date,.hero__pull){
+  animation:mo-rise .6s var(--mo-e) .14s both;
+}
+[data-mo="hero"] :is(.acts,.cta-row,.hero__acts,.cf-acts,.in-acts,.cl-acts,.facts,.hero__facts,.cf-facts,.hero__side,.in-hero__side,.hero__panel,.eta,.strip,.hero__venue,.hero__dday){
+  animation:mo-rise .6s var(--mo-e) .21s both;
+}
+[data-mo="hero"] :is(figure,.hero__card,.hero__gallery,.stage,.cue,.hero__cap,.hero__note,.hero__hint,.hero__stamp){
+  animation:mo-rise .65s var(--mo-e) .28s both;
+}
+
+/* 앱 화면처럼 첫 화면이 곧 전부인 페이지: 한 번만 부드럽게 등장 */
+[data-mo="enter"]{animation:mo-rise .55s var(--mo-e) both}
+[data-mo="enter"][data-mo-d="1"]{animation-delay:.09s}
+[data-mo="enter"][data-mo-d="2"]{animation-delay:.18s}
+
+/* 3. 인터랙션 피드백 -----------------------------------------------------
+   카드류는 2px만 떠오르고, 버튼류는 누를 때 0.98로 눌립니다. */
+@media (hover:hover) and (pointer:fine){
+  html.mo :is(.shot,.card,.lead-card,.hero__card,.post-row):hover{
+    translate:0 -2px;
+    transition:translate .3s var(--mo-e);
+  }
+}
+html.mo :is(.btn,a.btn,button,.kbtn):active{
+  scale:.98;
+  transition:scale .12s var(--mo-e);
+}
+
+/* 4. 접근성 · 인쇄 -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  html.mo [data-rv]{opacity:1!important;translate:0 0!important;transform:none!important;transition:none!important}
+  [data-mo="hero"] *,[data-mo="enter"]{animation:none!important}
+  html.mo :is(.btn,a.btn,button,.kbtn):active{scale:none;transition:none}
+  html.mo :is(.shot,.card,.lead-card,.hero__card,.post-row):hover{translate:0 0;transition:none}
+}
+
+@media print{
+  html.mo [data-rv]{opacity:1!important;translate:0 0!important;transform:none!important;transition:none!important}
+  [data-mo="hero"] *,[data-mo="enter"]{animation:none!important;opacity:1!important;translate:0 0!important}
+}

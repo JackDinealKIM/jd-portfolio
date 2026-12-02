@@ -309,6 +309,8 @@ textarea.in{resize:vertical;min-height:58px;padding:8px 0;line-height:1.6}
   .sheet{position:static!important;transform:none!important;box-shadow:none!important;width:210mm;height:296.8mm;margin:0;padding:15mm 16mm 12mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<link rel="stylesheet" href="../assets/motion.css">
+<script src="../assets/motion.js"></script>
 </head>
 <body>
 <a class="skip" href="#panel">입력란으로 건너뛰기</a>
@@ -322,7 +324,7 @@ textarea.in{resize:vertical;min-height:58px;padding:8px 0;line-height:1.6}
 </header>
 
 <main class="app">
-  <section class="panel" id="panel" aria-label="견적서 입력">
+  <section class="panel" id="panel" data-mo="enter" aria-label="견적서 입력">
     <header class="panel__head">
       <p class="eyebrow">Quotation builder</p>
       <h1 class="panel__title">견적서 한 장,<br>1분.</h1>
@@ -407,7 +409,7 @@ textarea.in{resize:vertical;min-height:58px;padding:8px 0;line-height:1.6}
     </form>
   </section>
 
-  <section class="stage" aria-label="견적서 미리보기">
+  <section class="stage" data-mo="enter" data-mo-d="1" aria-label="견적서 미리보기">
     <div class="stage__inner">
       <div class="stage__bar">
         <span class="stage__size">A4 · 210 × 297 MM</span>

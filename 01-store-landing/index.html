@@ -652,6 +652,8 @@ body[data-ind="cafe"]{background:#140E0A}
   .site--cafe .cf-item:hover .cf-item__fig img,.site--cafe .cf-row:hover .cf-row__media img,.site--interior .in-step:hover .in-step__fig img,.site--interior .in-case:hover .in-case__fig img,.site--clay .cl-row:hover .cl-row__fig img,.site--clay .cl-work:hover .cl-work__fig img{transform:none}
 }
 </style>
+<link rel="stylesheet" href="../assets/motion.css">
+<script src="../assets/motion.js"></script>
 </head>
 <body data-ind="cafe">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -980,7 +982,7 @@ body[data-ind="cafe"]{background:#140E0A}
         '<div class="cf-bar__meta"><span>샘플 <b>9.9만 원</b></span><a class="cf-bar__mail" href="mailto:longsnake.kr@gmail.com">제작 문의</a></div>' +
       '</header>' +
       '<main id="main">' +
-        '<section class="cf-hero" id="cf-top">' +
+        '<section class="cf-hero" data-mo="hero" id="cf-top">' +
           '<div class="cf-hero__bg" id="heroMedia"><img src="' + d.hero.src + '" alt="' + d.hero.alt + '" fetchpriority="high"></div>' +
           '<div class="cf-hero__veil" aria-hidden="true"></div>' +
           '<div class="cf-hero__inner">' +
@@ -1095,7 +1097,7 @@ body[data-ind="cafe"]{background:#140E0A}
         '</div>' +
       '</header>' +
       '<main id="main">' +
-        '<section class="in-hero" id="in-top">' +
+        '<section class="in-hero" data-mo="hero" id="in-top">' +
           '<div class="in-hero__media" id="heroMedia"><img src="' + d.hero.src + '" alt="' + d.hero.alt + '" fetchpriority="high"></div>' +
           '<div class="in-scrim" aria-hidden="true"></div>' +
           '<div class="in-hero__top"><span>' + d.top[0] + '</span><span>' + d.top[1] + '</span></div>' +
@@ -1250,7 +1252,7 @@ body[data-ind="cafe"]{background:#140E0A}
         '</div>' +
       '</header>' +
       '<main id="main">' +
-        '<section class="cl-hero" id="cl-top">' +
+        '<section class="cl-hero" data-mo="hero" id="cl-top">' +
           '<p class="cl-hero__eyebrow">' + d.eyebrow + '</p>' +
           '<h1 class="cl-display">' + d.h1.map(function(l){ return '<span>' + l + '</span>'; }).join("") + '</h1>' +
           '<p class="cl-lede">' + d.lede + '</p>' +
