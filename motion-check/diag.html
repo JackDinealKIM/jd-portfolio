@@ -52,7 +52,7 @@ async function run(){
   var f = document.createElement('iframe');
   f.style.cssText = 'width:' + W + 'px;height:' + H + 'px';
   f.src = URLS[page];
-  document.body.appendChild(f);
+  f.setAttribute('inert',''); f.setAttribute('aria-hidden','true'); document.body.appendChild(f);
   await new Promise(function(r){ f.onload = r; setTimeout(r, 15000); });
   await sleep(1500);
   var w = f.contentWindow, d = f.contentDocument;

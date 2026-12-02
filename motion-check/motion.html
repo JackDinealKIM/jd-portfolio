@@ -74,7 +74,7 @@ async function run(){
       var f = document.createElement('iframe');
       f.style.cssText = 'position:fixed;left:0;top:0;opacity:.001;pointer-events:none;z-index:-1;width:' + w + 'px;height:' + h + 'px';
       f.src = PAGES[i][1];
-      document.body.appendChild(f);
+      f.setAttribute('inert',''); f.setAttribute('aria-hidden','true'); document.body.appendChild(f);
       await new Promise(function(r){ f.onload = r; setTimeout(r, 12000); });
       await sleep(1100);
       var win = f.contentWindow;
@@ -110,7 +110,7 @@ if (one){
   var fr = document.createElement('iframe');
   fr.style.cssText = 'width:' + W + 'px;height:' + H + 'px';
   fr.src = url;
-  document.body.appendChild(fr);
+  fr.setAttribute('inert',''); fr.setAttribute('aria-hidden','true'); document.body.appendChild(fr);
 } else {
   run();
 }
