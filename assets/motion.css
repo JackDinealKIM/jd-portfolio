@@ -15,7 +15,8 @@
 /* 1. 스크롤 리빌 ----------------------------------------------------------
    data-rv 를 가진 요소: 처음엔 18px 아래에서 투명, 화면에 들어오면 .on */
 @media (prefers-reduced-motion: no-preference){
-  html.mo [data-rv]{
+  html.mo [data-rv],
+  html.mo .reveal{
     opacity:0;
     transform:none;
     translate:0 var(--mo-y);
@@ -23,7 +24,8 @@
     transition-delay:calc(var(--mo-i,0) * var(--mo-gap));
   }
   html.mo [data-rv].on,
-  html.mo [data-rv].mo-on{opacity:1;translate:0 0}
+  html.mo .reveal.on,
+  html.mo .reveal.in{opacity:1;translate:0 0}
 }
 
 /* 2. 첫 화면 순차 등장 ---------------------------------------------------
@@ -66,13 +68,13 @@ html.mo :is(.btn,a.btn,button,.kbtn):active{
 
 /* 4. 접근성 · 인쇄 -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce){
-  html.mo [data-rv]{opacity:1!important;translate:0 0!important;transform:none!important;transition:none!important}
+  html.mo [data-rv],html.mo .reveal{opacity:1!important;translate:0 0!important;transform:none!important;transition:none!important}
   [data-mo="hero"] *,[data-mo="enter"]{animation:none!important}
   html.mo :is(.btn,a.btn,button,.kbtn):active{scale:none;transition:none}
   html.mo :is(.shot,.card,.lead-card,.hero__card,.post-row):hover{translate:0 0;transition:none}
 }
 
 @media print{
-  html.mo [data-rv]{opacity:1!important;translate:0 0!important;transform:none!important;transition:none!important}
+  html.mo [data-rv],html.mo .reveal{opacity:1!important;translate:0 0!important;transform:none!important;transition:none!important}
   [data-mo="hero"] *,[data-mo="enter"]{animation:none!important;opacity:1!important;translate:0 0!important}
 }
