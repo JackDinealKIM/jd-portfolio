@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>motion diag</title>
+<style>body{margin:0;background:#111;color:#e7e2d8;font:12px/1.45 ui-monospace,monospace}#out{margin:0;padding:10px;white-space:pre-wrap}iframe{position:fixed;left:0;top:0;opacity:.001;pointer-events:none;z-index:-1}</style>
+</head>
+<body>
+<pre id="out">running…</pre>
+<script>
+var qs = new URLSearchParams(location.search);
+var page = qs.get('p') || 'root';
+var W = +qs.get('w') || 1440, H = +qs.get('h') || 900;
+var URLS = {root:'../',landing:'../landing/',store:'../01-store-landing/',wedding:'../02-wedding-invite/',seo:'../03-seo-webblog/',quote:'../04-quote-pdf/',blogauto:'../05-blog-auto/',margin:'../06-margin-calc/',weekly:'../07-weekly-offer/',sunday:'../08-sunday-offer/',review:'../09-review-reply/',vs:'../10-landing-vs-seo/',beauty:'../11-beauty-booking/',showroom:'../12-3d-showcase/',n404:'../404.html'};
+var out = document.getElementById('out');
+var lines = [];
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function path(el){
+  var parts = [], n = 0;
+  while (el && el !== el.ownerDocument.body && n++ < 5){
+    var c = (el.getAttribute('class') || '').trim().split(/\s+/).filter(Boolean).slice(0,2).join('.');
+    parts.unshift(el.tagName.toLowerCase() + (c ? '.' + c : '') + (el.id ? '#' + el.id : ''));
+    el = el.parentElement;
+  }
+  return parts.join(' > ');
+}
+function hiddenAncestor(el){
+  var p = el.parentElement;
+  while (p && p !== el.ownerDocument.body){
+    if (p.getAttribute('hidden') !== null) return 'ancestor[hidden]:' + path(p);
+    var s = p.ownerDocument.defaultView.getComputedStyle(p);
+    if (s.display === 'none') return 'ancestor display:none:' + path(p);
+    p = p.parentElement;
+  }
+  return '';
+}
+function scrollThrough(w, h){
+  return new Promise(function(done){
+    var y = 0, guard = 0;
+    function step(){
+      var max = w.document.documentElement.scrollHeight;
+      y = Math.min(y + Math.round(h * 0.5), max);
+      w.scrollTo(0, y); guard++;
+      if (y >= max - 2 || guard > 80) { done(); return; }
+      setTimeout(step, 260);
+    }
+    step();
+  });
+}
+async function run(){
+  var f = document.createElement('iframe');
+  f.style.cssText = 'width:' + W + 'px;height:' + H + 'px';
+  f.src = URLS[page];
+  document.body.appendChild(f);
+  await new Promise(function(r){ f.onload = r; setTimeout(r, 15000); });
+  await sleep(1500);
+  var w = f.contentWindow, d = f.contentDocument;
+  await scrollThrough(w, H);
+  await sleep(2000);
+  var dh = d.documentElement;
+  lines.push('PAGE ' + page + ' ' + W + 'x' + H + ' scrollY=' + Math.round(w.scrollY) + '/' + (dh.scrollHeight - H));
+  lines.push('scrollW=' + dh.scrollWidth + ' clientW=' + dh.clientWidth + ' innerW=' + w.innerWidth);
+  var list = d.querySelectorAll('[data-rv], .reveal');
+  var hidden = [];
+  for (var i = 0; i < list.length; i++){
+    var el = list[i], s = w.getComputedStyle(el), o = parseFloat(s.opacity);
+    if (o < .9){
+      var r = el.getBoundingClientRect();
+      hidden.push(path(el) + ' on=' + (el.classList.contains('on') ? 1 : 0) + ' o=' + o.toFixed(2) +
+        ' top=' + Math.round(r.top) + ' delay=' + s.transitionDelay + ' ' + hiddenAncestor(el));
+    }
+  }
+  lines.push('HIDDEN(' + hidden.length + ')');
+  lines.push(hidden.slice(0, 22).join('\n'));
+  var wide = [];
+  var all = d.body.querySelectorAll('*');
+  for (var k = 0; k < all.length; k++){
+    var e = all[k], rr = e.getBoundingClientRect();
+    if (!rr.width) continue;
+    var st = w.getComputedStyle(e);
+    if (st.position === 'fixed') continue;
+    if (rr.right > dh.clientWidth + 1 || rr.left < -1){
+      wide.push(path(e) + ' L=' + Math.round(rr.left) + ' R=' + Math.round(rr.right));
+    }
+  }
+  lines.push('WIDE(' + wide.length + ')');
+  lines.push(wide.slice(0, 12).join('\n'));
+  var h1s = d.querySelectorAll('[data-mo="hero"] h1');
+  lines.push('H1(' + h1s.length + ')');
+  for (var m = 0; m < h1s.length; m++){
+    var h = h1s[m], hs = w.getComputedStyle(h);
+    lines.push(path(h) + ' o=' + parseFloat(hs.opacity).toFixed(2) + ' anim=' + hs.animationName + ' ' + hiddenAncestor(h));
+  }
+  out.textContent = lines.join('\n') + '\nDONE';
+}
+run();
+</script>
+</body>
+</html>
