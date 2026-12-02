@@ -16,8 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" href="assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,6 +72,10 @@
 }
 </script>
 <style>
+@font-face{
+  font-family:"Pretendard Subset";font-style:normal;font-weight:45 920;font-display:swap;
+  src:url("assets/fonts/pretendard-subset.woff2") format("woff2");
+}
 :root{
   --paper:#F5F2EC;
   --paper-2:#EAE3D6;
@@ -91,7 +94,7 @@
   --night-line:rgba(242,237,227,.16);
   --kakao:#FEE500;
   --kakao-ink:#3C1E1E;
-  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --sans:"Pretendard Subset",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   --pad:clamp(20px,5vw,48px);
