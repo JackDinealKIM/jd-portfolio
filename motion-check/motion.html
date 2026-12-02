@@ -26,14 +26,14 @@ function label(el){ var c = (el.getAttribute('class')||'').trim().split(/\s+/).s
 function measure(w){
   var d = w.document, vh = w.innerHeight;
   var res = {mo: d.documentElement.classList.contains('mo'), scan: d.querySelectorAll('[data-mo-scan]').length,
-    rv: d.querySelectorAll('[data-rv], .reveal').length, hidden: 0, stuck: [], hx: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+    rv: d.querySelectorAll('[data-rv], .reveal').length, hidden: 0, hidList: [], stuck: [], hx: d.documentElement.scrollWidth - d.documentElement.clientWidth,
     broken: [], hero: [], junk: '', canv: 0};
   var list = d.querySelectorAll('[data-rv], .reveal');
   for (var i = 0; i < list.length; i++){
     var el = list[i], r = el.getBoundingClientRect(), st = w.getComputedStyle(el), o = parseFloat(st.opacity);
     var disp = st.display, hiddenAnc = false, p = el.parentElement;
     while (p && p !== d.body){ var ps = w.getComputedStyle(p); if (ps.display === 'none') { hiddenAnc = true; break; } p = p.parentElement; }
-    if (o < .9 && !hiddenAnc){ res.hidden++; if (r.bottom > 4 && r.top < vh - 4) res.stuck.push(label(el) + '@' + Math.round(r.top) + ':' + o.toFixed(2)); }
+    if (o < .9 && !hiddenAnc){ res.hidden++; res.hidList.push(label(el)); if (r.bottom > 4 && r.top < vh - 4) res.stuck.push(label(el) + '@' + Math.round(r.top) + ':' + o.toFixed(2)); }
   }
   for (var k = 0; k < d.images.length; k++){
     var im = d.images[k];
@@ -71,7 +71,7 @@ async function run(){
     for (var v = 0; v < 2; v++){
       var w = v ? 390 : 1440, h = v ? 844 : 900, tag = v ? 'mob' : 'desk';
       var f = document.createElement('iframe');
-      f.style.cssText = 'position:fixed;left:0;top:0;opacity:.001;pointer-events:none;z-index:-1;width:' + w + 'px;height:' + h + 'px';
+      f.style.cssText = 'position:absolute;left:-3000px;top:0;opacity:.01;pointer-events:none;z-index:-1;width:' + w + 'px;height:' + h + 'px';
       f.src = PAGES[i][1];
       document.body.appendChild(f);
       await new Promise(function(r){ f.onload = r; setTimeout(r, 15000); });
@@ -86,7 +86,7 @@ async function run(){
         await sleep(300);
         var b = measure(win);
         lines.push([PAGES[i][0], tag, 'mo=' + (a.mo ? 1 : 0), 'scan=' + a.scan, 'rv=' + a.rv, 'hid=' + a.hidden,
-          'hx=' + a.hx, 'stuck=' + (a.stuck.length ? a.stuck.slice(0, 3).join(',') : '0'),
+          'hx=' + a.hx, 'stuck=' + (a.stuck.length ? a.stuck.slice(0, 3).join(',') : '0'), 'hidList=' + (a.hidList.length ? a.hidList.slice(0, 3).join(',') : '0'),
           'stuckTop=' + (b.stuck.length ? b.stuck.slice(0, 3).join(',') : '0'),
           'hero=' + (a.hero.length ? a.hero.slice(0, 2).join(',') : 'ok'),
           'broken=' + (a.broken.length ? a.broken.slice(0, 2).join(',') : '0'),
