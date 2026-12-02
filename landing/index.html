@@ -227,7 +227,10 @@ h1 .turn{display:block;margin-top:.22em;color:var(--signal)}
 .pain__close span{color:#F0A176}
 
 /* ---------- compare ---------- */
-.cmp{margin-top:clamp(30px,4vw,46px);width:100%;border-collapse:collapse;text-align:left}
+.cmp{margin-top:clamp(30px,4vw,46px);width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+.cmp thead th:first-child{width:33%}
+.cmp thead th:nth-child(2){width:25%}
+.cmp thead th:nth-child(3){width:42%}
 .cmp thead th{
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;
   color:var(--muted);padding:0 14px 12px;border-bottom:1px solid var(--line);
@@ -236,7 +239,7 @@ h1 .turn{display:block;margin-top:.22em;color:var(--signal)}
 .cmp thead th.us{color:var(--ink)}
 .cmp tbody th{
   font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.5;
-  padding:22px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;width:34%;
+  padding:22px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;
 }
 .cmp tbody th:first-child{padding-left:0}
 .cmp tbody td{
@@ -322,7 +325,7 @@ h1 .turn{display:block;margin-top:.22em;color:var(--signal)}
 /* ---------- close ---------- */
 .close{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden}
 .close__fig{margin:0}
-.close__fig img{width:100%;height:clamp(200px,34vw,420px);object-fit:cover;object-position:50% 42%}
+.close__fig img{width:100%;height:clamp(220px,34vw,440px);object-fit:cover;object-position:50% 26%}
 .close__in{padding-block:clamp(54px,7vw,92px)}
 .close .h2{color:var(--night-ink)}
 .close__sub{margin-top:18px;font-size:15px;line-height:1.8;color:var(--night-muted);max-width:52ch}
