@@ -169,6 +169,9 @@ ul{margin:0;padding:0;list-style:none}
 [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 [data-rv].on{opacity:1;transform:none}
 
+@media (max-width:1180px){
+  .nav a:nth-child(n+5):nth-child(-n+14){display:none}
+}
 @media (max-width:1080px){
   .hero__text{grid-column:1/8}
   .hero__media{grid-column:8/13}
@@ -177,7 +180,7 @@ ul{margin:0;padding:0;list-style:none}
 @media (max-width:820px){
   .bar{grid-template-columns:auto 1fr;gap:8px;padding:8px 10px;top:8px}
   .bar__mail{display:none}
-  .nav{justify-self:end;gap:0}
+  .nav{display:none}
   .nav a{padding:7px 6px;font-size:12px}
   .hero{grid-template-columns:1fr;padding-top:104px}
   .hero__text,.hero__media{grid-column:1/-1}
@@ -247,6 +250,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#review">리뷰</a>
     <a href="#place">플레이스</a>
     <a href="#beauty">뷰티</a>
+    <a href="#excel">마감</a>
     <a href="landing/">당근 랜딩</a>
     <a href="#price">가격</a>
     <a href="#process">과정</a>
@@ -676,6 +680,40 @@ ul{margin:0;padding:0;list-style:none}
           <a href="11-beauty-booking/#booking"><span>02</span>예약 계산기</a>
           <a href="11-beauty-booking/?tx=cut,scalp#booking"><span>03</span>첫 방문 프리셋</a>
           <a href="11-beauty-booking/?tx=perm,clinic&amp;t=11:00#booking"><span>04</span>펌+클리닉 프리셋</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="excel">
+    <header class="sec__head">
+      <span class="sec__no">NEW</span>
+      <h2 class="sec__title">밤 11시 마감, 60분을 3분으로.</h2>
+      <p class="sec__desc">카드·현금·배달·계좌이체·재료비 내역을 한 줄에 하나씩 붙여넣으면 오늘의 매출·지출·순수익·마진율이 바로 표로 나옵니다. 프리셋 세 가지(카페·공방·식당)로 계산해 보고, 한 줄 요약 복사와 A4 인쇄까지.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="13-excel-auto/">
+          <div class="shot__fig"><img src="13-excel-auto/assets/img/night-counter.webp" alt="문을 닫은 카페 카운터에서 영수증과 노트북을 정리하는 사장님" loading="lazy"></div>
+          <span>AFTER HOURS</span>
+        </a>
+        <a class="shot" href="13-excel-auto/#demo">
+          <div class="shot__fig"><img src="13-excel-auto/assets/img/shot-sheet.webp" alt="하루 마감 정산표 — 매출 706,000원, 지출 288,000원, 순수익 418,000원" loading="lazy"></div>
+          <span>SHEET IN 3 MIN</span>
+        </a>
+        <a class="shot" href="13-excel-auto/">
+          <div class="shot__fig"><img src="13-excel-auto/card-13-before-after.png" alt="60분에서 3분으로 줄어드는 것을 비교한 카드" loading="lazy"></div>
+          <span>BEFORE / AFTER</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>하루 마감 정산 · 3분 정산표</h3>
+        <p>카드·현금·배달·이체는 들어온 돈, 재료·기타는 나간 돈으로 나눠 오늘 하루치 표를 만듭니다. 못 읽은 줄은 계산에서 빼고 표 아래에 그대로 남겨, 조용히 사라지는 숫자가 없게 했습니다. 입력값은 서버로 가지 않고 브라우저에서만 계산되며, A4 인쇄는 한 장으로 떨어집니다. 임대료·카드 수수료·부가세는 넣지 않은 하루치 장부입니다.</p>
+        <div class="work__links">
+          <a href="13-excel-auto/"><span>13</span>샘플 열기</a>
+          <a href="13-excel-auto/#demo"><span>01</span>3분 정산 데모</a>
+          <a href="13-excel-auto/#behind"><span>02</span>만든 이유</a>
+          <a href="13-excel-auto/#routine"><span>03</span>매일 쓰는 순서</a>
         </div>
       </div>
     </div>
