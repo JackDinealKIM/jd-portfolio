@@ -333,7 +333,7 @@ button{font:inherit;color:inherit}
 
         <div class="field">
           <div class="field__top"><label for="kw">핵심 키워드</label><span class="field__hint" id="kwhint">지역 + 업종</span></div>
-          <input class="inp" id="kw" name="kw" type="text" placeholder="예: 구리 인창동 맛집" maxlength="40" value="구리 인창동 맛집">
+          <input class="inp" id="kw" name="kw" type="text" placeholder="예: 성수동 맛집" maxlength="40" value="성수동 맛집">
         </div>
 
         <div class="field">
@@ -347,9 +347,9 @@ button{font:inherit;color:inherit}
         <div class="presets">
           <p>예시</p>
           <ul>
-            <li><button type="button" data-preset="restaurant|구리 인창동 맛집">구리 인창동 맛집</button></li>
-            <li><button type="button" data-preset="interior|수원 영통 욕실 리모델링">수원 영통 욕실 리모델링</button></li>
-            <li><button type="button" data-preset="build|분당 아파트 누수">분당 아파트 누수</button></li>
+            <li><button type="button" data-preset="restaurant|성수동 맛집">성수동 맛집</button></li>
+            <li><button type="button" data-preset="interior|마포 합정 욕실 리모델링">마포 합정 욕실 리모델링</button></li>
+            <li><button type="button" data-preset="build|송파 아파트 누수">송파 아파트 누수</button></li>
             <li><button type="button" data-preset="workshop|홍대 도자기 원데이 클래스">홍대 도자기 원데이</button></li>
           </ul>
         </div>
@@ -359,7 +359,7 @@ button{font:inherit;color:inherit}
 
       <div class="sheet" aria-live="polite">
         <div class="sheet__head">
-          <p class="sheet__meta">DRAFT / <span id="sheetInd">식당·카페</span><b id="sheetKw">구리 인창동 맛집</b></p>
+          <p class="sheet__meta">DRAFT / <span id="sheetInd">식당·카페</span><b id="sheetKw">성수동 맛집</b></p>
           <button class="copyall" type="button" id="copyAll">전체 복사</button>
         </div>
 
@@ -488,7 +488,7 @@ button{font:inherit;color:inherit}
 
 <footer class="foot">
   <div class="foot__base">
-    <span>LONGSNAKE · 구리 / 서울 · 2026</span>
+    <span>LONGSNAKE · 서울 · 2026</span>
     <span>샘플 페이지입니다 · 상호와 수치는 예시, 사진은 생성 이미지</span>
     <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
   </div>
@@ -509,7 +509,7 @@ button{font:inherit;color:inherit}
     restaurant: {
       label: "식당·카페",
       hint: "지역 + 맛집",
-      placeholder: "예: 구리 인창동 맛집",
+      placeholder: "예: 성수동 맛집",
       related: ["주차", "웨이팅", "단체석", "아이 의자", "점심 메뉴"],
       titles: [
         {type:"검색형", t:"{kw}｜[대표 메뉴] [가격]원, 웨이팅 줄이는 시간"},
@@ -551,7 +551,7 @@ button{font:inherit;color:inherit}
     interior: {
       label: "인테리어",
       hint: "지역 + 공사 종류",
-      placeholder: "예: 수원 영통 욕실 리모델링",
+      placeholder: "예: 마포 합정 욕실 리모델링",
       related: ["욕실 리모델링", "견적", "자재 등급", "공사 기간", "부분 시공"],
       titles: [
         {type:"검색형", t:"{kw}｜[평수]평 [공사 기간]일, 공정 순서 공개"},
@@ -593,7 +593,7 @@ button{font:inherit;color:inherit}
     build: {
       label: "시공·설비",
       hint: "지역 + 증상",
-      placeholder: "예: 분당 아파트 누수",
+      placeholder: "예: 송파 아파트 누수",
       related: ["누수", "줄눈", "에어컨 청소", "하자", "AS"],
       titles: [
         {type:"검색형", t:"{kw}｜[증상] 덮으면 다시 생깁니다"},
@@ -676,7 +676,7 @@ button{font:inherit;color:inherit}
     }
   };
 
-  var state = {ind:"restaurant", kw:"구리 인창동 맛집", store:""};
+  var state = {ind:"restaurant", kw:"성수동 맛집", store:""};
   var out = null;
 
   /* ---------- helpers ---------- */
