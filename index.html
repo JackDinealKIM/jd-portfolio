@@ -48,17 +48,19 @@ ul{margin:0;padding:0;list-style:none}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:100}
 .skip:focus{left:16px;top:16px}
 
-.bar{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(var(--maxw),calc(100% - 28px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px 14px;border:1px solid var(--line-soft);background:rgba(242,239,233,.84);-webkit-backdrop-filter:blur(18px) saturate(1.05);backdrop-filter:blur(18px) saturate(1.05)}
+.bar{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(var(--maxw),calc(100% - 28px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 14px;border:1px solid var(--line-soft);background:rgba(242,239,233,.84);-webkit-backdrop-filter:blur(18px) saturate(1.05);backdrop-filter:blur(18px) saturate(1.05)}
 .mark{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
 .mark b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.02em}
 .mark span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted)}
-.nav{display:flex;justify-self:center;gap:4px}
+.nav{display:flex;justify-self:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav::-webkit-scrollbar{display:none}
 .nav a{position:relative;padding:8px 12px;font-size:13px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .3s var(--ease)}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .nav a:hover{color:var(--ink)}
 .nav a:hover::after{transform:scaleX(1)}
 .bar__mail{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:2px;white-space:nowrap}
 .bar__mail:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}}
 
 .hero{max-width:var(--maxw);margin:0 auto;padding:clamp(100px,13vw,156px) var(--pad) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
 .hero__text{grid-column:1/7}
@@ -226,6 +228,10 @@ ul{margin:0;padding:0;list-style:none}
 #sunday16 .shot{margin-top:0}
 #sunday16 .shot .shot__fig{aspect-ratio:3/2}
 @media (max-width:900px){#sunday16 .shot{margin-top:0}}
+/* 17호: 출장 수리 견적 — 세 장 같은 비율 */
+#repair17 .shot{margin-top:0}
+#repair17 .shot .shot__fig{aspect-ratio:3/2}
+@media (max-width:900px){#repair17 .shot{margin-top:0}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -258,6 +264,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#excel">마감</a>
     <a href="#pilates">필라테스</a>
     <a href="#sunday16">업종별</a>
+    <a href="#repair17">출장수리</a>
     <a href="landing/">당근 랜딩</a>
     <a href="#price">가격</a>
     <a href="#process">과정</a>
@@ -823,6 +830,40 @@ ul{margin:0;padding:0;list-style:none}
           <a href="16-sunday-pick/?ind=beauty"><span>02</span>뷰티로 보기</a>
           <a href="16-sunday-pick/?ind=tax"><span>04</span>세무로 보기</a>
           <a href="16-sunday-pick/#spec"><span>01</span>세 스펙과 납품일</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="repair17">
+    <header class="sec__head">
+      <span class="sec__no">17</span>
+      <h2>증상만 고르면, 값이 먼저.</h2>
+      <p class="sec__desc">출장 수리·설비 업종 샘플입니다. 작업 종류 네 가지, 당일 긴급 여부, 현장 사진 유무를 고르면 예상 공임 범위와 소요 시간, 방문 가능 시간, 부쳐야 할 카톡 문구가 바로 나옵니다. 값이 오르는 조건과 오르지 않는 조건, 시공 후 확인 기준, 출장 가능한 동네까지 같은 페이지에 적었습니다. 원페이지 99,000원 48시간 기준으로 만든 실제 배포 페이지입니다.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="17-repair-quote/">
+          <div class="shot__fig"><img src="17-repair-quote/assets/shot-estimate.webp" alt="욕실 실리콘·방수에 당일 긴급을 고른 화면 — 예상 140,000–295,000원, 작업 90–180분, 오늘 방문 가능" loading="lazy"></div>
+          <span>ESTIMATE · 실리콘</span>
+        </a>
+        <a class="shot" href="17-repair-quote/#beforeafter">
+          <div class="shot__fig"><img src="17-repair-quote/assets/shot-beforeafter.webp" alt="시공 전·후 사진과 실리콘·배관·방수·문 네 가지 확인 기준" loading="lazy"></div>
+          <span>BEFORE / AFTER</span>
+        </a>
+        <a class="shot" href="17-repair-quote/#offer">
+          <div class="shot__fig"><img src="17-repair-quote/assets/shot-offer.webp" alt="제작 견적서 형식의 오퍼 — 원페이지 99,000원 48시간" loading="lazy"></div>
+          <span>OFFER · 9.9만</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>출장 수리 견적 계산기 · 원페이지</h3>
+        <p>설비·욕실·문 수리 업종은 “얼마예요?”가 먼저 나오는 업종입니다. 증상만 고르면 공임 범위와 소요 시간이 나오고, 부품 실비와 철거·야간 할증 기준을 같은 자리에 적어 두었습니다. 카톡 문구는 선택한 조건으로 자동으로 만들어져 복사만 하면 됩니다. 휴대폰에서는 하단에 예상 견적이 계속 따라다니고, 선택한 조합은 링크로도 남아 댓글에 그대로 붙일 수 있습니다.</p>
+        <div class="work__links">
+          <a href="17-repair-quote/"><span>17</span>계산기 열기</a>
+          <a href="17-repair-quote/?job=sink&amp;photo=0"><span>02</span>사진 없이 보기</a>
+          <a href="17-repair-quote/#cost"><span>03</span>값의 기준</a>
+          <a href="17-repair-quote/#area"><span>04</span>출장 지역</a>
         </div>
       </div>
     </div>
