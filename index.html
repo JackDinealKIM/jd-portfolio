@@ -232,6 +232,10 @@ ul{margin:0;padding:0;list-style:none}
 #repair17 .shot{margin-top:0}
 #repair17 .shot .shot__fig{aspect-ratio:3/2}
 @media (max-width:900px){#repair17 .shot{margin-top:0}}
+/* 18호: 응대 자동화 비하인드 — 세 장 같은 비율 */
+#auto18 .shot{margin-top:0}
+#auto18 .shot .shot__fig{aspect-ratio:3/2}
+@media (max-width:900px){#auto18 .shot{margin-top:0}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -265,6 +269,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#pilates">필라테스</a>
     <a href="#sunday16">업종별</a>
     <a href="#repair17">출장수리</a>
+    <a href="#auto18">응대</a>
     <a href="landing/">당근 랜딩</a>
     <a href="#price">가격</a>
     <a href="#process">과정</a>
@@ -838,7 +843,7 @@ ul{margin:0;padding:0;list-style:none}
   <section class="sec" id="repair17">
     <header class="sec__head">
       <span class="sec__no">17</span>
-      <h2>증상만 고르면, 값이 먼저.</h2>
+      <h2 class="sec__title">증상만 고르면, 값이 먼저.</h2>
       <p class="sec__desc">출장 수리·설비 업종 샘플입니다. 작업 종류 네 가지, 당일 긴급 여부, 현장 사진 유무를 고르면 예상 공임 범위와 소요 시간, 방문 가능 시간, 부쳐야 할 카톡 문구가 바로 나옵니다. 값이 오르는 조건과 오르지 않는 조건, 시공 후 확인 기준, 출장 가능한 동네까지 같은 페이지에 적었습니다. 원페이지 99,000원 48시간 기준으로 만든 실제 배포 페이지입니다.</p>
     </header>
     <div class="work">
@@ -864,6 +869,40 @@ ul{margin:0;padding:0;list-style:none}
           <a href="17-repair-quote/?job=sink&amp;photo=0"><span>02</span>사진 없이 보기</a>
           <a href="17-repair-quote/#cost"><span>03</span>값의 기준</a>
           <a href="17-repair-quote/#area"><span>04</span>출장 지역</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="auto18">
+    <header class="sec__head">
+      <span class="sec__no">18</span>
+      <h2 class="sec__title">밤 11시 응대, 5분으로.</h2>
+      <p class="sec__desc">마감 뒤 리뷰 답글·DM 답장·예약 확인에 쓰던 한 시간을 5분으로 줄인 구조입니다. 업종(카페·뷰티·수리)과 하루 건수를 넣으면 절감 시간과 최저임금 기준 금액이 나오고, 23:00~23:55 루틴이 시간 단위로 바뀝니다. 초안이 카톡으로 오고 사장님이 보내기만 누르는 네 단계, 뺀 것과 넣은 것을 같은 페이지에 적었습니다.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="18-cs-auto-behind/">
+          <div class="shot__fig"><img src="18-cs-auto-behind/assets/shot-calc.webp" alt="절감 계산기 — 카페 리뷰 3·DM 12·예약 4에서 하루 50분 절감, 월 25시간, 최저임금 기준 258,000원, 마감 뒤 루틴 23:00~23:55가 23:05~23:10으로 바뀐 표" loading="lazy"></div>
+          <span>CALC · 55분 → 5분</span>
+        </a>
+        <a class="shot" href="18-cs-auto-behind/#structure">
+          <div class="shot__fig"><img src="18-cs-auto-behind/assets/shot-structure.webp" alt="네 단계 구조 — 모으기, 초안 3줄, 카톡 확인, 반영. 각 단계에 걸리는 시간이 함께 적혀 있다" loading="lazy"></div>
+          <span>4 STEPS</span>
+        </a>
+        <a class="shot" href="18-cs-auto-behind/#offer">
+          <div class="shot__fig"><img src="18-cs-auto-behind/assets/shot-offer.webp" alt="제작 문의 오퍼 — 문의 정리 원페이지 99,000원 48시간, 매장 리뷰·DM 응대 세팅 190,000원 3영업일, 오픈채팅 문구 복사" loading="lazy"></div>
+          <span>OFFER · 9.9만 / 19만</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>응대 자동화 비하인드 · 절감 계산기</h3>
+        <p>리뷰·DM·예약을 세 개 앱에서 따로 보던 일을 한 줄로 모으고, 매장 톤에 맞춘 3줄 초안을 카톡으로 받아 보내기만 누르는 구조입니다. 계산기는 건수만 움직이면 하루·한 달 절감 시간과 최저임금 기준 금액이 같이 바뀌고, 마감 뒤 두 개의 밤을 시간 단위로 나란히 보여 줍니다. 계산에 쓴 가정(리뷰 1건 4분 등)은 접어 두지 않고 페이지에 그대로 적었고, 전화·방문·컴플레인은 줄지 않는다고 먼저 밝혔습니다.</p>
+        <div class="work__links">
+          <a href="18-cs-auto-behind/"><span>18</span>계산기 열기</a>
+          <a href="18-cs-auto-behind/#structure"><span>02</span>4단계 구조</a>
+          <a href="18-cs-auto-behind/#trim"><span>03</span>뺀 것·넣은 것</a>
+          <a href="18-cs-auto-behind/#offer"><span>04</span>제작 문의</a>
         </div>
       </div>
     </div>

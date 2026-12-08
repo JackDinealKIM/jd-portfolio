@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밤 11시 응대 한 시간을 5분으로 — 리뷰·DM·예약 자동화 비하인드 | 롱스네이크</title>
+<meta name="description" content="리뷰 답글·DM 답장·예약 확인에 매일 밤 한 시간을 쓰던 1인 가게가, 초안은 기계가 만들고 사장님은 5분만 확인하는 구조로 바꾼 과정. 건수별 절감 시간 계산기와 네 단계 구조, 뺀 것과 넣은 것을 그대로 적었습니다.">
+<meta name="theme-color" content="#F1F0EA">
+<link rel="canonical" href="https://jackdinealkim.github.io/jd-portfolio/18-cs-auto-behind/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="문 닫고 다시 시작하는 밤 11시, 한 시간을 5분으로">
+<meta property="og:description" content="리뷰·DM·예약 응대를 초안까지 기계가 만들고, 사장님은 5분만 보고 보냅니다. 절감 시간 계산기와 네 단계 구조.">
+<meta property="og:url" content="https://jackdinealkim.github.io/jd-portfolio/18-cs-auto-behind/">
+<meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/18-cs-auto-behind/assets/og-18.jpg">
+<meta property="og:site_name" content="LONGSNAKE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "밤 11시 응대 한 시간을 5분으로 — 리뷰·DM·예약 자동화 비하인드",
+  "url": "https://jackdinealkim.github.io/jd-portfolio/18-cs-auto-behind/",
+  "inLanguage": "ko",
+  "description": "리뷰 답글·DM 답장·예약 확인에 쓰던 하루 한 시간을 5분으로 줄인 구조. 건수별 절감 시간 계산기, 네 단계 처리 순서, 뺀 것과 넣은 것, 제작 문의.",
+  "author": {"@type": "Organization", "name": "롱스네이크 LONGSNAKE", "email": "longsnake.kr@gmail.com", "sameAs": ["https://open.kakao.com/o/sjAtvLKh"]},
+  "image": "https://jackdinealkim.github.io/jd-portfolio/18-cs-auto-behind/assets/og-18.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "리뷰 답글이 완전히 자동으로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 초안까지만 자동이고, 보내는 것은 사장님이 누릅니다. 불만·환불·법적인 이야기가 섞인 글은 초안도 만들지 않고 원문 그대로 사장님께 넘깁니다."}},
+    {"@type": "Question", "name": "새로 배워야 하는 프로그램이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 확인은 지금 쓰는 카톡으로 오고 갑니다. 관리자 페이지나 새 앱을 설치하지 않습니다."}},
+    {"@type": "Question", "name": "월 이용료가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "구독료를 받지 않습니다. 만들 때 한 번 정한 금액만 받고, 쓰시는 동안 매달 나가는 돈은 없습니다. 사장님 계정과 사장님 가게 채널 안에서 돌아가기 때문입니다."}},
+    {"@type": "Question", "name": "응대 시간이 정말 5분으로 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "건수에 따라 다릅니다. 카페 기준 리뷰 3건·DM 12건·예약 4건이면 계산상 하루 55분이 5분이 됩니다. 계산에 쓴 가정은 페이지에 그대로 적어 두었으니 가게 건수로 직접 넣어 보시면 됩니다. 전화 응대와 방문 응대는 줄지 않습니다."}}
+  ]
+}
+</script>
+<style>
+@font-face{font-family:"Shift Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-regular.woff2") format("woff2")}
+@font-face{font-family:"Shift Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-kr.woff2") format("woff2");unicode-range:U+AC00-D7A3,U+3131-318E}
+@font-face{font-family:"Shift Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/sans-regular.woff2") format("woff2")}
+@font-face{font-family:"Shift Sans";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/sans-medium.woff2") format("woff2")}
+@font-face{font-family:"Shift Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/sans-semibold.woff2") format("woff2")}
+@font-face{font-family:"Shift Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/mono-regular.woff2") format("woff2")}
+
+:root{
+  --paper:#F1F0EA;
+  --paper-2:#E6E5DC;
+  --paper-3:#DAD9CE;
+  --ink:#111517;
+  --ink-2:#333B3D;
+  --muted:#5E6668;
+  --line:rgba(17,21,23,.22);
+  --line-2:rgba(17,21,23,.09);
+  --accent:#1E5341;
+  --accent-2:#2C7357;
+  --amber:#A9691B;
+  --panel:#0D1512;
+  --panel-2:#131F1A;
+  --p-ink:#E9EAE3;
+  --p-muted:rgba(233,234,227,.60);
+  --p-line:rgba(233,234,227,.17);
+  --serif:"Shift Serif","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Shift Sans","Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --mono:"Shift Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(18px,4.4vw,64px);
+  --maxw:1400px;
+  --bar:62px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.66;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,dl,dd,dt,ol,ul{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+/* ── 상단 바 ─────────────────────────────────────────── */
+.bar{position:sticky;top:0;z-index:60;background:rgba(241,240,234,.92);-webkit-backdrop-filter:blur(14px) saturate(1.04);backdrop-filter:blur(14px) saturate(1.04);border-bottom:1px solid var(--line)}
+.bar__in{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);height:var(--bar);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+.brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;white-space:nowrap}
+.brand b{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-.01em}
+.brand span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.brand i{width:5px;height:5px;background:var(--accent);display:inline-block;margin-right:3px;align-self:center}
+.nav{display:flex;justify-content:center;gap:24px}
+.nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 0;position:relative;transition:color .25s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.bar__cta{display:inline-flex;align-items:center;gap:9px;justify-self:end;background:var(--ink);color:var(--paper);text-decoration:none;font-size:12.5px;font-weight:600;padding:10px 15px;border:1px solid var(--ink);white-space:nowrap;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.bar__cta:hover{background:var(--accent);border-color:var(--accent)}
+.bar__cta i{font-family:var(--mono);font-style:normal;font-size:10px;opacity:.65}
+
+/* ── 히어로 ─────────────────────────────────────────── */
+.hero{position:relative;border-bottom:1px solid var(--line);background:var(--paper)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,53%) minmax(0,47%);align-items:stretch}
+.hero__type{padding:clamp(34px,5.4vw,78px) clamp(20px,3vw,40px) clamp(30px,4vw,50px) calc(max(0px,(100vw - 1400px)/2) + var(--pad));display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero__kicker{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--line);max-width:520px}
+.hero__kicker b{font-weight:400;color:var(--ink-2)}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,4.9vw,70px);line-height:1.13;letter-spacing:-.04em;font-weight:400;margin-top:clamp(20px,2.8vw,32px);text-wrap:balance}
+.hero h1 em{font-style:normal;position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.02em;height:.44em;background:rgba(30,83,65,.17);z-index:-1}
+.hero__lede{margin-top:clamp(18px,2.2vw,26px);max-width:46ch;font-size:15px;line-height:1.9;color:var(--ink-2);text-wrap:pretty}
+.hero__lede b{font-weight:600;color:var(--ink);box-shadow:inset 0 -.44em rgba(30,83,65,.15)}
+.hero__acts{display:flex;align-items:center;gap:22px;margin-top:clamp(22px,2.6vw,32px);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .28s var(--ease),border-color .28s var(--ease),color .28s var(--ease),transform .28s var(--ease)}
+.btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.btn i{font-family:var(--mono);font-style:normal;font-size:10.5px;font-weight:400;opacity:.75}
+.btn--line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--line:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn--p{background:var(--p-ink);color:var(--panel);border-color:var(--p-ink)}
+.btn--p:hover{background:#fff;border-color:#fff;color:var(--panel)}
+.btn[aria-pressed="true"],.btn.is-done{background:var(--accent);border-color:var(--accent);color:#F2F3EC}
+.link{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .25s var(--ease),border-color .25s var(--ease)}
+.link:hover{color:var(--accent);border-color:var(--accent)}
+.hero__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,3.6vw,44px);padding-top:16px;border-top:1px solid var(--line);max-width:580px}
+.hero__facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.hero__facts dd{margin-top:5px;font-size:13px;font-weight:500;line-height:1.45}
+.hero__facts dd b{font-weight:600;font-variant-numeric:tabular-nums}
+.hero__fig{position:relative;margin:0;min-height:clamp(380px,76vh,760px);overflow:hidden;background:#1A211D}
+.hero__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.hero__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,14,12,.28) 0%,rgba(9,14,12,0) 30%,rgba(9,14,12,.1) 60%,rgba(9,14,12,.80) 100%)}
+.hero__stamp{position:absolute;top:clamp(16px,2.4vw,26px);right:clamp(16px,2.4vw,26px);z-index:2;font-family:var(--mono);font-size:9px;line-height:1.7;letter-spacing:.18em;color:rgba(240,241,235,.82);text-align:right;text-transform:uppercase}
+.hero__stamp b{color:#fff;font-weight:400}
+.hero__fig figcaption{position:absolute;left:clamp(16px,2.4vw,30px);right:clamp(16px,3vw,34px);bottom:clamp(16px,2.4vw,28px);z-index:2;color:#F0F1EB;display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.65;max-width:44ch}
+.hero__fig figcaption .fig__no{font-family:var(--mono);font-size:9px;letter-spacing:.16em;border:1px solid rgba(240,241,235,.4);padding:3px 6px;white-space:nowrap;flex:none;margin-top:2px}
+.hero__fig figcaption span b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+
+/* ── 두 개의 밤 ─────────────────────────────────────── */
+.night{background:var(--panel);color:var(--p-ink);padding:clamp(34px,4.6vw,62px) 0 clamp(38px,5vw,66px)}
+.night__in{display:grid;gap:clamp(22px,3vw,34px)}
+.night__top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--p-line);padding-bottom:12px}
+.night__top .mono{color:rgba(233,234,227,.5)}
+.night__top p{font-size:13px;color:var(--p-muted);max-width:52ch}
+.log{display:grid;gap:12px}
+.log__head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.log__head span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,234,227,.45);border:1px solid var(--p-line);padding:3px 7px}
+.log__head b{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.6vw,19px);letter-spacing:-.01em}
+.log__head em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--amber)}
+.log__line{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0}
+.log--after .log__line{max-width:52%}
+.log__line li{position:relative;padding-top:15px;padding-right:14px;border-top:1px solid rgba(233,234,227,.22)}
+.log__line li::before{content:"";position:absolute;top:-3px;left:0;width:6px;height:6px;background:var(--panel);border:1px solid rgba(233,234,227,.55)}
+.log__line b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:rgba(233,234,227,.9);font-weight:400;font-variant-numeric:tabular-nums}
+.log__line span{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:rgba(233,234,227,.55)}
+.log--before .log__line li::before{border-color:rgba(233,234,227,.35)}
+.log--after .log__line li::before{background:var(--amber);border-color:var(--amber)}
+.log--after .log__line b{color:#fff}
+.night__foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;line-height:1.7;color:rgba(233,234,227,.5)}
+.night__foot b{color:rgba(233,234,227,.82);font-weight:500}
+
+/* ── 섹션 공통 ───────────────────────────────────────── */
+.sec{padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px);border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
+.sec__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,54px);align-items:end;margin-bottom:clamp(26px,3.4vw,44px)}
+.sec__no{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);margin-bottom:13px;grid-column:1/-1}
+.sec__no::before{content:"";width:26px;height:1px;background:var(--accent)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.2vw,42px);line-height:1.2;letter-spacing:-.035em;grid-column:1/2;text-wrap:balance}
+.sec__desc{grid-column:2/3;font-size:14px;line-height:1.85;color:var(--ink-2);max-width:44ch;justify-self:end;padding-bottom:4px}
+.sec__desc b{font-weight:600;color:var(--ink)}
+
+/* ── 01 계산기 ──────────────────────────────────────── */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,2.6vw,38px);align-items:start}
+.calc__controls{position:sticky;top:calc(var(--bar) + 22px)}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin-bottom:26px}
+.presets button{background:var(--paper);border:0;border-left:1px solid var(--line);padding:11px 8px;cursor:pointer;text-align:center;transition:background .25s var(--ease),color .25s var(--ease)}
+.presets button:first-child{border-left:0}
+.presets button b{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.presets button small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-top:2px}
+.presets button:hover{background:var(--paper-2)}
+.presets button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.presets button[aria-pressed="true"] small{color:rgba(241,240,234,.6)}
+.field{margin-bottom:22px}
+.field:last-of-type{margin-bottom:0}
+.field__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.field__name{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.field__name small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:1px}
+.field__val{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.field__val b{font-weight:400;font-size:15px}
+.slider{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:6px 0 0;background:transparent;cursor:pointer;display:block}
+.slider::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--pct,50%),var(--line-2) var(--pct,50%))}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;background:var(--ink);border:1px solid var(--ink);margin-top:-6.5px;border-radius:0;transition:background .2s var(--ease)}
+.slider:hover::-webkit-slider-thumb,.slider:focus-visible::-webkit-slider-thumb{background:var(--accent);border-color:var(--accent)}
+.slider::-moz-range-track{height:2px;background:var(--line-2)}
+.slider::-moz-range-progress{height:2px;background:var(--accent)}
+.slider::-moz-range-thumb{width:14px;height:14px;border-radius:0;background:var(--ink);border:1px solid var(--ink)}
+.assume{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.assume summary{cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;list-style:none}
+.assume summary::-webkit-details-marker{display:none}
+.assume summary::before{content:"+";font-size:12px;line-height:1;color:var(--accent)}
+.assume[open] summary::before{content:"−"}
+.assume summary:hover{color:var(--ink)}
+.assume dl{display:grid;gap:0;margin-top:12px;border-top:1px solid var(--line-2)}
+.assume dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12px;line-height:1.5}
+.assume dt{color:var(--ink-2)}
+.assume dd{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.assume p{margin-top:10px;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.limits{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.limits h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:400;display:flex;align-items:center;gap:8px}
+.limits h3::before{content:"";width:18px;height:1px;background:var(--amber)}
+.limits ul{margin-top:9px;display:grid;gap:7px}
+.limits li{position:relative;padding-left:14px;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.limits li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:1px;background:var(--amber)}
+.limits li b{font-weight:600;color:var(--ink)}
+
+.result{background:var(--panel);color:var(--p-ink);padding:clamp(20px,2.5vw,32px);position:relative}
+.result::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent-2) 0 32%,rgba(44,115,87,.16) 32% 100%)}
+.result__top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:11px;border-bottom:1px solid var(--p-line)}
+.result__top span{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:rgba(233,234,227,.5);text-transform:uppercase}
+.result__top em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--amber);text-align:right}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:18px;flex-wrap:wrap}
+.big b{font-family:var(--mono);font-weight:400;font-size:clamp(46px,7vw,78px);line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big span{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--p-muted)}
+.big small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(233,234,227,.42);text-transform:uppercase;margin-left:2px}
+.big__note{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--p-muted);max-width:50ch}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:18px;border-top:1px solid var(--p-line)}
+.perks > div{padding:11px 14px 11px 0;border-bottom:1px solid var(--p-line)}
+.perks > div + div{border-left:1px solid var(--p-line);padding-left:16px}
+.perks dt{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(233,234,227,.45);text-transform:uppercase}
+.perks dd{margin-top:4px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.perks dd small{display:block;font-size:11px;font-weight:400;color:rgba(233,234,227,.5);margin-top:2px;letter-spacing:0}
+.cmp{margin-top:20px}
+.cmp__cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,234,227,.45);margin-bottom:8px}
+.cmp__cap b{color:rgba(233,234,227,.8);font-weight:400;letter-spacing:.06em;text-transform:none;font-family:var(--sans);font-size:11.5px}
+.cmp__grp{border-top:1px solid var(--p-line)}
+.cmp__grp + .cmp__grp{margin-top:8px}
+.cmp__grp h4{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,234,227,.45);font-weight:400;padding:8px 0 4px}
+.cmp__row{display:grid;grid-template-columns:52px minmax(0,1fr) 54px;gap:10px;padding:6px 0;border-bottom:1px solid rgba(233,234,227,.08);font-size:12px;line-height:1.45}
+.cmp__row time{font-family:var(--mono);font-size:11px;color:rgba(233,234,227,.6);font-variant-numeric:tabular-nums}
+.cmp__row span{color:rgba(233,234,227,.86)}
+.cmp__row em{font-style:normal;font-family:var(--mono);font-size:11px;text-align:right;color:rgba(233,234,227,.5);font-variant-numeric:tabular-nums}
+.cmp__row--sum{font-weight:600}
+.cmp__row--sum span{font-weight:600;color:#fff}
+.cmp__row--sum em{color:var(--amber)}
+.result__note{margin-top:16px;padding:11px 12px;background:rgba(233,234,227,.055);border-left:2px solid var(--accent-2);font-size:11.5px;line-height:1.7;color:rgba(233,234,227,.8)}
+.result__acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result__acts .btn{flex:1 1 auto;justify-content:center;min-width:160px;font-size:13px;padding:12px 16px}
+
+/* ── 02 구조 ────────────────────────────────────────── */
+.structure{background:var(--paper-2)}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:66px minmax(0,1fr) minmax(0,132px);gap:clamp(12px,2vw,26px);padding:clamp(16px,2.2vw,24px) 0;border-bottom:1px solid var(--line-2);align-items:start}
+.step__no{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent);padding-top:3px}
+.step__no small{display:block;font-size:9px;letter-spacing:.14em;color:var(--muted);margin-top:2px}
+.step h3{font-size:clamp(16px,1.7vw,19px);font-weight:600;letter-spacing:-.02em;line-height:1.4}
+.step p{margin-top:6px;font-size:13px;line-height:1.78;color:var(--ink-2);max-width:60ch}
+.step p b{font-weight:600;color:var(--ink)}
+.step__meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-align:right;line-height:1.8;text-transform:uppercase;padding-top:4px}
+.step--red .step__no{color:var(--amber)}
+.mock{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,44px);margin-top:clamp(28px,3.6vw,46px);align-items:start}
+.mock__cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mock__cap b{font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.chat{border:1px solid var(--line);background:var(--paper);display:grid}
+.chat__head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 13px;border-bottom:1px solid var(--line-2);background:var(--paper-2)}
+.chat__head span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.chat__head em{font-style:normal;font-size:11.5px;color:var(--ink-2)}
+.chat__body{padding:14px 13px 16px}
+.chat__src{font-size:11.5px;line-height:1.65;color:var(--muted);padding-bottom:10px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+.chat__src b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px;font-weight:400}
+.bubble{background:#fff;border:1px solid var(--line-2);padding:13px 14px;font-size:13px;line-height:1.78;color:var(--ink);white-space:pre-line;min-height:96px;box-shadow:2px 2px 0 rgba(17,21,23,.05)}
+.bubble b{font-weight:600}
+.chat__acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.chat__acts button{background:var(--paper);border:0;padding:10px 6px;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.chat__acts button:hover{background:var(--ink);color:var(--paper)}
+.chat__acts button:first-child{background:var(--accent);color:#F2F3EC}
+.chat__acts button:first-child:hover{background:var(--ink)}
+.chat__status{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--accent);min-height:18px}
+.tones{display:flex;gap:0;border:1px solid var(--line);margin-bottom:12px}
+.tones button{flex:1;background:var(--paper);border:0;border-left:1px solid var(--line);padding:8px 6px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.tones button:first-child{border-left:0}
+.tones button:hover{background:var(--paper-2)}
+.tones button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.mock__notes h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,27px);line-height:1.3;letter-spacing:-.03em}
+.mock__notes p{margin-top:12px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.mock__notes p b{font-weight:600;color:var(--ink)}
+.mock__notes ul{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.mock__notes li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.mock__notes li span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+
+/* ── 03 뺀 것·넣은 것 ───────────────────────────────── */
+.trim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,46px)}
+.trim__col h3{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);padding-bottom:9px;border-bottom:1px solid var(--line);font-weight:400}
+.trim__col h3 b{font-family:var(--sans);font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink-2);font-weight:500}
+.trim__col ol{margin-top:2px}
+.trim__col li{padding:13px 0;border-bottom:1px solid var(--line-2)}
+.trim__col li b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.5}
+.trim__col li p{margin-top:3px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.trim--out li b{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(169,105,27,.6);text-decoration-thickness:1px}
+.trim--in li b{position:relative;padding-left:16px}
+.trim--in li b::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--accent)}
+.trim__sum{grid-column:1/-1;margin-top:clamp(20px,2.6vw,30px);padding-top:clamp(18px,2.2vw,24px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(14px,2.4vw,34px);align-items:end}
+.trim__sum p{font-family:var(--serif);font-size:clamp(20px,2.5vw,30px);line-height:1.35;letter-spacing:-.03em;text-wrap:balance}
+.trim__sum p em{font-style:normal;color:var(--accent);background:linear-gradient(180deg,transparent 58%,rgba(30,83,65,.16) 58%)}
+.trim__sum small{font-size:12.5px;line-height:1.8;color:var(--muted);justify-self:end;max-width:36ch}
+
+/* ── 04 오퍼 ────────────────────────────────────────── */
+.offer{background:var(--panel);color:var(--p-ink);border-bottom:0}
+.offer .sec__no{color:rgba(233,234,227,.5)}
+.offer .sec__no::before{background:var(--amber)}
+.offer h2{color:#fff}
+.offer .sec__desc{color:rgba(233,234,227,.68)}
+.offer .sec__desc b{color:#fff}
+.offer__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.2vw,52px);align-items:start}
+.rates{border-top:1px solid var(--p-line)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:clamp(14px,1.8vw,20px) 0;border-bottom:1px solid var(--p-line);align-items:start}
+.rate__main{grid-column:1/2;min-width:0}
+.rate h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.rate h3 small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:rgba(233,234,227,.55);margin-bottom:4px;text-transform:uppercase;font-weight:400}
+.rate p{margin-top:5px;font-size:12.5px;line-height:1.75;color:rgba(233,234,227,.66);max-width:52ch}
+.rate__side{grid-column:2/3;grid-row:1;align-self:start;text-align:right;min-width:132px}
+.rate .price{display:block;font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.rate .price em{display:block;font-style:normal;font-family:var(--sans);font-size:11px;color:rgba(233,234,227,.45);letter-spacing:0;margin-top:1px}
+.rate__days{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:rgba(233,234,227,.56);margin-top:6px;line-height:1.6;white-space:nowrap}
+.offer__note{grid-column:1/-1;font-size:12px;line-height:1.8;color:rgba(233,234,227,.55);border-top:1px dashed var(--p-line);padding-top:14px;margin-top:6px}
+.offer__note b{color:rgba(233,234,227,.82);font-weight:500}
+.contact{border:1px solid var(--p-line);padding:clamp(16px,2vw,24px);background:rgba(233,234,227,.035)}
+.contact h3{font-family:var(--serif);font-size:clamp(18px,1.9vw,22px);font-weight:400;letter-spacing:-.02em;line-height:1.4;color:#fff}
+.contact p{margin-top:8px;font-size:12.5px;line-height:1.75;color:rgba(233,234,227,.6)}
+.copybox{margin-top:14px;border:1px solid var(--p-line);background:rgba(9,13,11,.4)}
+.copybox pre{margin:0;padding:12px 13px;font-family:var(--sans);font-size:11.5px;line-height:1.8;color:rgba(233,234,227,.86);white-space:pre-wrap;max-height:196px;overflow:auto}
+.copybox__bar{display:flex;border-top:1px solid var(--p-line)}
+.copybox__bar button{flex:1;background:transparent;border:0;padding:10px;font-size:12px;font-weight:600;color:var(--p-ink);cursor:pointer;transition:background .2s var(--ease)}
+.copybox__bar button:hover{background:rgba(233,234,227,.08)}
+.copybox__bar button + button{border-left:1px solid var(--p-line);color:rgba(233,234,227,.7);font-weight:400}
+.copy__status{margin-top:8px;font-size:11.5px;color:var(--amber);min-height:17px}
+.contact__qr{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--p-line)}
+.contact__qr img{width:80px;height:80px;flex:none;background:#fff;padding:5px}
+.contact__qr div{font-size:11.5px;line-height:1.75;color:rgba(233,234,227,.56)}
+.contact__qr div b{display:block;color:#fff;font-size:12.5px;font-weight:500;margin-bottom:3px}
+.contact__qr a{color:rgba(233,234,227,.86);text-decoration:none;border-bottom:1px solid rgba(233,234,227,.3);word-break:break-all}
+
+/* ── 푸터 ───────────────────────────────────────────── */
+.foot{background:var(--panel);color:rgba(233,234,227,.5);padding:clamp(26px,3vw,38px) 0 clamp(30px,3.4vw,46px);border-top:1px solid var(--p-line)}
+.foot__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.foot b{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--p-ink);display:block}
+.foot p{margin-top:6px;font-size:11.5px;line-height:1.8;max-width:42ch}
+.foot__links{display:flex;gap:18px;justify-self:end;flex-wrap:wrap;font-size:11.5px}
+.foot__links a{text-decoration:none;border-bottom:1px solid rgba(233,234,227,.25);padding-bottom:2px;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.foot__links a:hover{color:var(--p-ink);border-color:var(--p-ink)}
+
+/* ── 반응형 ─────────────────────────────────────────── */
+@media (max-width:1040px){
+  .nav{display:none}
+  .hero__grid{grid-template-columns:minmax(0,56%) minmax(0,44%)}
+  .step{grid-template-columns:54px minmax(0,1fr)}
+  .step__meta{grid-column:2/3;text-align:left;padding-top:2px}
+}
+@media (max-width:860px){
+  .hero__grid{grid-template-columns:1fr}
+  .hero__type{padding:26px var(--pad) 26px}
+  .hero__fig{min-height:0;aspect-ratio:4/3;order:-1}
+  .hero__fig img{object-position:60% 44%}
+  .hero__fig figcaption{font-size:11.5px;max-width:34ch}
+  .hero__facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:13px}
+  .hero__facts dd{font-size:12px}
+  .sec__head{grid-template-columns:1fr}
+  .sec h2,.sec__desc{grid-column:1/-1;justify-self:start}
+  .sec__desc{max-width:60ch;margin-top:10px}
+  .calc{grid-template-columns:1fr}
+  .mock{grid-template-columns:1fr}
+  .trim{grid-template-columns:1fr}
+  .trim__sum{grid-template-columns:1fr}
+  .trim__sum small{justify-self:start}
+  .offer__grid{grid-template-columns:1fr}
+  .foot__in{grid-template-columns:1fr}
+  .foot__links{justify-self:start}
+  .log__line{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log--after .log__line{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .hero h1{font-size:clamp(31px,8.6vw,40px)}
+  .hero__acts{gap:14px}
+  .btn{padding:12px 15px;font-size:13px}
+  .perks{grid-template-columns:1fr}
+  .perks > div + div{border-left:0;padding-left:0}
+  .cmp__row{grid-template-columns:46px minmax(0,1fr) 46px;font-size:11.5px;gap:8px}
+  .chat__acts{grid-template-columns:1fr}
+  .chat__acts button + button{border-top:1px solid var(--line)}
+  .presets button small{font-size:8px;letter-spacing:0}
+  .rate{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+  .rate__side{min-width:104px}
+  .rate .price{font-size:15.5px}
+  .night__foot{flex-direction:column;gap:6px}
+}
+</style>
+<link rel="stylesheet" href="../assets/motion.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="brand" href="../"><i></i><b>롱스네이크</b><span>Longsnake</span></a>
+    <nav class="nav" aria-label="페이지 안 이동">
+      <a href="#calc">절감 계산기</a>
+      <a href="#structure">구조</a>
+      <a href="#trim">뺀 것</a>
+      <a href="#offer">제작 문의</a>
+    </nav>
+    <a class="bar__cta" href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">오픈채팅 상담 <i>↗</i></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── 히어로 ─────────────────────────────────────── -->
+<section class="hero" data-mo="hero">
+  <div class="hero__grid">
+    <div class="hero__type">
+      <p class="hero__kicker"><span>18 · 응대 비하인드</span><b>화요일 · 2026.12.08</b></p>
+      <h1>문 닫고 다시 시작하는 밤 11시,<br>한 시간을 <em>5분</em>으로.</h1>
+      <p class="hero__lede">리뷰 답글, DM 답장, 예약 확인. 사장님 한 분이 매일 밤 세 개 앱을 오가며 쓰던 시간입니다. 지금은 <b>초안이 먼저 도착</b>해 있고, 사장님은 5분 동안 보고 보내기만 누릅니다. 사람이 판단하는 선은 그대로 두고, 반복만 기계에 넘긴 구조를 그대로 적었습니다.</p>
+      <div class="hero__acts">
+        <a class="btn" href="#calc">내 가게로 계산하기 <i>01</i></a>
+        <a class="link" href="#structure">네 단계 구조 보기 →</a>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>지금</dt><dd>하루 <b>55분</b><br>리뷰·DM·예약</dd></div>
+        <div><dt>바꾼 뒤</dt><dd>하루 <b>5분</b><br>확인만</dd></div>
+        <div><dt>배우는 화면</dt><dd><b>0개</b><br>지금 쓰는 카톡</dd></div>
+      </dl>
+    </div>
+    <figure class="hero__fig">
+      <img src="assets/img/hero-night.webp" width="1200" height="1500" alt="문을 닫은 작은 카페, 의자를 탁자 위에 올려 둔 어두운 매장에서 사장님이 카운터에 앉아 휴대폰 화면을 보고 있다" fetchpriority="high">
+      <p class="hero__stamp"><b>23:00</b><br>영업 종료<br>화요일 밤</p>
+      <figcaption><span class="fig__no">FIG. 01</span><span><b>마감은 끝났는데, 일은 아직 남아 있습니다.</b>리뷰 답글, DM, 내일 예약 확인. 손님이 없을 때 하는 일이 하루의 절반을 먹습니다.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── 두 개의 밤 ─────────────────────────────────── -->
+<section class="night" aria-label="바꾸기 전과 후의 밤">
+  <div class="wrap night__in">
+    <div class="night__top">
+      <p class="mono">두 개의 밤 · 같은 가게 · 카페 리뷰 3 · DM 12 · 예약 4</p>
+      <p>어느 가게든 마감 시간은 같습니다. 달라진 건 문 닫은 뒤에 남는 시간입니다.</p>
+    </div>
+    <div class="log log--before">
+      <div class="log__head"><span>지금</span><b>문 닫고 55분 더</b><em>하루 55분 · 한 달 27시간 30분</em></div>
+      <ol class="log__line">
+        <li><b>23:00</b><span>마감·정리 끝</span></li>
+        <li><b>23:12</b><span>리뷰 앱 열고 답글 3건</span></li>
+        <li><b>23:42</b><span>카톡·DM 답장 12건</span></li>
+        <li><b>23:52</b><span>내일 예약 4건 확인</span></li>
+        <li><b>23:55</b><span>집으로 — 55분 뒤</span></li>
+      </ol>
+    </div>
+    <div class="log log--after">
+      <div class="log__head"><span>바꾼 뒤</span><b>확인 5분, 그리고 끝</b><em>하루 5분 · 한 달 2시간 30분</em></div>
+      <ol class="log__line">
+        <li><b>23:00</b><span>마감·정리 끝</span></li>
+        <li><b>23:05</b><span>확인 메시지 한 번에 열기</span></li>
+        <li><b>23:10</b><span>집으로 — 5분 뒤</span></li>
+      </ol>
+    </div>
+    <div class="night__foot">
+      <p>계산 기준: 리뷰 1건 4분 · DM 1건 2분 30초 · 예약 1건 2분 30초 · 앱 이동 3분. <b>아래 계산기에서 우리 가게 건수로 바꿔 볼 수 있습니다.</b></p>
+      <p>전화 응대와 방문 응대는 여기에 없습니다. 줄지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 01 계산기 ──────────────────────────────────── -->
+<section class="sec" id="calc">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="sec__no">01 — 절감 계산</span>
+      <h2>밤에 쓰던 시간을,<br>숫자로 먼저 봅니다.</h2>
+      <p class="sec__desc">업종을 고르고 슬라이더 세 개만 움직여 보세요. 하루에 줄어드는 시간과 그 시간을 <b>최저임금으로 계산한 값</b>이 같이 바뀝니다. 계산에 쓴 가정은 숨기지 않고 아래에 적었습니다.</p>
+    </header>
+
+    <div class="calc">
+      <div class="calc__controls">
+        <div class="presets" role="group" aria-label="업종 프리셋">
+          <button type="button" data-preset="cafe" aria-pressed="true"><b>카페</b><small>리뷰 3 · DM 12 · 예약 4</small></button>
+          <button type="button" data-preset="beauty" aria-pressed="false"><b>뷰티샵</b><small>리뷰 2 · DM 16 · 예약 7</small></button>
+          <button type="button" data-preset="repair" aria-pressed="false"><b>수리·시공</b><small>리뷰 2 · DM 9 · 예약 5</small></button>
+        </div>
+
+        <div class="field">
+          <div class="field__top">
+            <label class="field__name" for="in-rev">하루 리뷰 수<small>네이버·카카오·배달앱 리뷰 합계</small></label>
+            <span class="field__val"><b id="v-rev">3</b>건</span>
+          </div>
+          <input class="slider" id="in-rev" type="range" min="0" max="30" step="1" value="3" aria-describedby="calc-note">
+        </div>
+
+        <div class="field">
+          <div class="field__top">
+            <label class="field__name" for="in-dm">하루 반복 DM·카톡 수<small>가격·재고·주차·영업시간 문의</small></label>
+            <span class="field__val"><b id="v-dm">12</b>건</span>
+          </div>
+          <input class="slider" id="in-dm" type="range" min="0" max="60" step="1" value="12">
+        </div>
+
+        <div class="field">
+          <div class="field__top">
+            <label class="field__name" for="in-res">하루 예약·변경 건수<small>예약 확인, 시간 변경, 취소</small></label>
+            <span class="field__val"><b id="v-res">4</b>건</span>
+          </div>
+          <input class="slider" id="in-res" type="range" min="0" max="30" step="1" value="4">
+        </div>
+
+        <details class="assume">
+          <summary>계산에 쓴 가정 <span class="mono" style="letter-spacing:.1em">숫자의 근거</span></summary>
+          <dl>
+            <div><dt>리뷰 1건 — 읽고 3줄 답글 쓰기</dt><dd>4분</dd></div>
+            <div><dt>DM 1건 — 읽고 답장 쓰기</dt><dd>2분 30초</dd></div>
+            <div><dt>예약 1건 — 확인하고 캘린더에 적기</dt><dd>2분 30초</dd></div>
+            <div><dt>앱 세 개를 오가며 다시 확인</dt><dd>3분</dd></div>
+            <div><dt>바꾼 뒤 — 리뷰 초안 확인</dt><dd>15초</dd></div>
+            <div><dt>바꾼 뒤 — DM 초안 확인</dt><dd>12초</dd></div>
+            <div><dt>바꾼 뒤 — 예약 확인</dt><dd>10초</dd></div>
+            <div><dt>바꾼 뒤 — 확인 메시지 여는 시간</dt><dd>1분</dd></div>
+            <div><dt>시간 가치 — 2026년 최저임금</dt><dd>10,320원</dd></div>
+          </dl>
+          <p>2026년 최저임금은 고용노동부 고시 기준입니다. 한 달은 30일로 계산했습니다. 가게마다 문장 쓰는 속도가 다르니, 위 값을 본인 가게에 맞게 바꿔 계산하시려면 그대로 알려 주세요. 작업할 때 그 숫자로 다시 잡습니다.</p>
+        </details>
+
+        <div class="limits">
+          <h3>이 숫자가 틀리는 경우</h3>
+          <ul>
+            <li><b>리뷰가 몰린 날</b> — 하루 20건이 넘으면 확인하는 데도 시간이 걸립니다. 초안이 아무리 빨라도 5분에 끝나지 않습니다.</li>
+            <li><b>컴플레인·환불 건</b> — 계산에서 뺐습니다. 이런 글은 사람이 처음부터 끝까지 보고, 바로 답하지 않는 게 맞습니다.</li>
+            <li><b>전화·방문 응대</b> — 자동화 대상이 아닙니다. 줄지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="result__top">
+          <span>하루에 줄어드는 시간</span>
+          <em id="r-flow">55분 → 5분</em>
+        </div>
+        <div class="big"><b id="r-cut">50</b><span>분</span><small>/ 하루</small></div>
+        <p class="big__note" id="calc-note">리뷰 3 · DM 12 · 예약 4 기준입니다. 지금은 마감 뒤 55분, 바꾸면 5분입니다.</p>
+
+        <dl class="perks">
+          <div><dt>한 달</dt><dd><span id="r-month-h">25</span>시간<small>30일 기준</small></dd></div>
+          <div><dt>최저임금으로 치면</dt><dd>약 <span id="r-month-w">258,000</span>원<small>10,320원 × 시간</small></dd></div>
+        </dl>
+
+        <div class="cmp">
+          <div class="cmp__cap"><span>마감 뒤 하루</span><b>23:00 마감 기준</b></div>
+          <div class="cmp__grp">
+            <h4>지금</h4>
+            <div id="cmp-before"></div>
+          </div>
+          <div class="cmp__grp">
+            <h4>바꾼 뒤</h4>
+            <div id="cmp-after"></div>
+          </div>
+        </div>
+
+        <p class="result__note">이 시간은 답글을 쓰는 시간만 줄어듭니다. 화난 손님 응대, 환불, 전화 문의는 그대로 남습니다. 그런 건 사람이 봐야 합니다.</p>
+
+        <div class="result__acts">
+          <a class="btn btn--p" href="#offer">이 구조로 문의하기 <i>04</i></a>
+          <a class="btn btn--line" href="#structure" style="background:transparent;color:var(--p-ink);border-color:var(--p-line)">어떻게 도는지 보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 구조 ────────────────────────────────────── -->
+<section class="sec structure" id="structure">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="sec__no">02 — 실제 구조</span>
+      <h2>초안이 먼저 오고,<br>판단은 사장님이 합니다.</h2>
+      <p class="sec__desc">네 단계입니다. 어려운 말 없이 그대로 적었습니다. 하루에 한 번, 정해진 시간에 이 순서가 돕니다. <b>보내는 버튼은 사장님 손에 있습니다.</b></p>
+    </header>
+
+    <div class="steps">
+      <div class="step" data-rv>
+        <div class="step__no">01<small>모으기</small></div>
+        <div>
+          <h3>리뷰·카톡·예약 알림을 한 곳으로 모읍니다</h3>
+          <p>플랫폼마다 따로 열지 않아도 되게, <b>새로 온 것만</b> 한 줄씩 세워 둡니다. 사장님이 쓰던 채널을 그대로 쓰고, 앱을 새로 깔지 않습니다. 매일 정한 시간에 한 번만 확인합니다.</p>
+        </div>
+        <div class="step__meta">설정 1회<br>이후 자동</div>
+      </div>
+      <div class="step" data-rv>
+        <div class="step__no">02<small>초안 3줄</small></div>
+        <div>
+          <h3>매장 말투로 3줄 초안을 만듭니다</h3>
+          <p>친절·담백·유머 중 고른 톤과 자주 쓰는 문장 다섯 개를 읽고 씁니다. 리뷰는 별점과 낱말로 <b>칭찬 / 질문 / 불만</b>으로 나눠 두고, 질문은 답을 바로 넣을 수 있게 가격·주차·영업시간을 표에서 가져옵니다. 없는 사실은 만들지 않습니다.</p>
+        </div>
+        <div class="step__meta">리뷰 1건<br>약 15초</div>
+      </div>
+      <div class="step" data-rv>
+        <div class="step__no">03<small>확인</small></div>
+        <div>
+          <h3>사장님 카톡으로 확인을 받습니다</h3>
+          <p>초안이 카톡으로 옵니다. 버튼은 <b>보내기·다르게 쓰기·넘기기</b> 세 개뿐입니다. 하루치를 몰아서 5분에 봅니다. 밤에 알림이 계속 울리지 않게, 확인 시간을 정해 두는 걸 권합니다.</p>
+        </div>
+        <div class="step__meta">하루 1회<br>5분</div>
+      </div>
+      <div class="step step--red" data-rv>
+        <div class="step__no">04<small>반영</small></div>
+        <div>
+          <h3>보내면 그대로 올라가고, 안 보낸 건 남습니다</h3>
+          <p>보내기를 누르면 실제 게시·전송이 되고, 언제 무엇을 보냈는지 기록이 남습니다. 넘긴 초안은 사라지지 않고 <b>다음 날 아침 목록</b>에 남습니다. 불만·환불·법적인 이야기는 초안도 만들지 않고 원문 그대로 사장님께 넘깁니다.</p>
+        </div>
+        <div class="step__meta">최종 판단<br>사장님</div>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div data-rv>
+        <div class="mock__cap"><span>이렇게 도착합니다</span><b>미리보기 · 직접 눌러 보세요</b></div>
+        <div class="chat">
+          <div class="chat__head"><span>카톡 확인</span><em>리뷰 · 별점 4</em></div>
+          <div class="chat__body">
+            <div class="tones" role="group" aria-label="매장 톤">
+              <button type="button" data-tone="friendly" aria-pressed="true">친절</button>
+              <button type="button" data-tone="plain" aria-pressed="false">담백</button>
+              <button type="button" data-tone="humor" aria-pressed="false">유머</button>
+            </div>
+            <p class="chat__src"><b>손님이 쓴 리뷰</b>주말 오후에 갔는데 대기 30분이었어요. 라떼는 맛있었는데 자리가 없어서 아쉬웠습니다.</p>
+            <div class="bubble" id="draft">주말에 찾아주셨는데 30분이나 기다리게 해서 죄송합니다.
+라떼는 마음에 드셨다니 다행입니다.
+주말에는 2시 전이 비교적 한산합니다. 다음엔 편하게 오세요.</div>
+            <div class="chat__acts">
+              <button type="button" id="btn-send">보내기</button>
+              <button type="button" id="btn-again">다르게 쓰기</button>
+              <button type="button" id="btn-skip">넘기기</button>
+            </div>
+            <p class="chat__status" id="chat-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="mock__notes" data-rv>
+        <h3>왜 세 줄인가</h3>
+        <p>답글이 길면 사장님 검토가 오래 걸립니다. 세 줄이면 눈으로 한 번에 읽히고, 고칠 곳도 한 군데로 좁혀집니다. 초안이 마음에 안 들면 <b>다르게 쓰기</b>를 누르면 됩니다. 같은 문장을 두 번 쓰지 않도록 지난 답글을 기억합니다.</p>
+        <ul>
+          <li><span>버튼</span>보내기 · 다르게 쓰기 · 넘기기, 세 개만 있습니다.</li>
+          <li><span>기록</span>언제 어떤 리뷰에 무슨 답을 했는지 남습니다.</li>
+          <li><span>넘김</span>넘긴 것은 다음 날 아침 목록에 그대로 남습니다.</li>
+          <li><span>멈춤</span>불만·환불·법적 표현이 보이면 초안 없이 원문만 전달합니다.</li>
+        </ul>
+        <p style="margin-top:16px;font-size:12px;color:var(--muted)">미리보기의 글은 예시입니다. 실제 문장은 사장님 가게 말투를 듣고 맞춥니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 뺀 것·넣은 것 ───────────────────────────── -->
+<section class="sec" id="trim">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="sec__no">03 — 뺀 것과 넣은 것</span>
+      <h2>뺀 것이 많습니다.<br>그래서 5분입니다.</h2>
+      <p class="sec__desc">월 수십만 원짜리 구독, 관리자 페이지, 100% 자동 답글은 넣지 않았습니다. 사장님이 이미 쓰는 것 위에 얹는 쪽이 <b>배우는 시간도, 매달 나가는 돈도</b> 적습니다.</p>
+    </header>
+
+    <div class="trim">
+      <div class="trim__col trim--out" data-rv>
+        <h3>뺀 것 <b>왜 뺐나</b></h3>
+        <ol>
+          <li><b>월 10~30만 원 구독형 응대 도구</b><p>관리자 페이지를 또 배워야 하고, 우리 가게 말투로 바꾸는 데 한 달이 걸립니다. 안 쓰는 기능값을 매달 내는 셈입니다.</p></li>
+          <li><b>100% 자동 답글</b><p>불만 리뷰에 기계가 먼저 답하면 일이 커집니다. 초안까지만 맡깁니다.</p></li>
+          <li><b>새 앱 설치와 로그인</b><p>사장님 폰에 이미 있는 카톡으로 주고받습니다. 새 계정을 만들지 않습니다.</p></li>
+          <li><b>서버와 데이터베이스</b><p>가게 하나 응대에 서버는 과합니다. 대신 실패해도 원문이 그대로 남는 구조로 만들었습니다.</p></li>
+          <li><b>AI가 최종 판단하는 것</b><p>환불·보상·법적 이야기는 사람이 봅니다. 이 선은 자동화하지 않습니다.</p></li>
+        </ol>
+      </div>
+      <div class="trim__col trim--in" data-rv>
+        <h3>넣은 것 <b>실제로 남는 것</b></h3>
+        <ol>
+          <li><b>톤 설정 한 장</b><p>친절·담백·유머 중 고르고, 자주 쓰는 문장 다섯 개를 적습니다. 그게 전부입니다.</p></li>
+          <li><b>하루 한 번 몰아보기</b><p>알림을 끊고 5분에 몰아 봅니다. 밤에 계속 폰을 들여다보지 않게 되는 게 절반입니다.</p></li>
+          <li><b>안 보낸 것 목록</b><p>넘긴 초안은 사라지지 않고 다음 날 아침에 남습니다. 잊지 않게.</p></li>
+          <li><b>같은 말 반복 방지</b><p>지난 답글을 기억해 표현이 겹치지 않게 합니다.</p></li>
+          <li><b>실패해도 원문 유지</b><p>초안을 못 만들면 원문 그대로 전달합니다. 지어내지 않습니다.</p></li>
+          <li><b>보낸 기록</b><p>언제 무엇을 보냈는지 남겨, 나중에 문제가 생기면 확인할 수 있습니다.</p></li>
+        </ol>
+      </div>
+      <div class="trim__sum" data-rv>
+        <p>결국 남는 건 하나입니다. <em>초안까지는 기계가, 보내는 판단은 사장님.</em></p>
+        <small>이 선을 넘으면 자동화가 아니라 사고가 됩니다. 그래서 확인 버튼을 없애지 않았습니다.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 오퍼 ────────────────────────────────────── -->
+<section class="sec offer" id="offer">
+  <div class="wrap">
+    <header class="sec__head">
+      <span class="sec__no">04 — 제작 문의</span>
+      <h2>직접 써 보시겠습니까.</h2>
+      <p class="sec__desc">두 가지로 시작합니다. 한 장짜리 문의 정리, 그리고 리뷰 응대 세팅. <b>되는 것과 안 되는 것을 먼저 확인해서</b> 알려 드리고, 안 되는 건 안 된다고 적습니다.</p>
+    </header>
+
+    <div class="offer__grid">
+      <div class="rates">
+        <div class="rate" data-rv>
+          <div class="rate__main">
+            <h3><small>01 · 원페이지</small>문의 정리 한 장</h3>
+            <p>문의 폼, 카톡 버튼, 자주 묻는 질문 다섯 개, 영업시간·오시는 길까지 한 장에. 손님이 “얼마예요?”를 세 번 묻지 않게 되는 게 목적입니다.</p>
+          </div>
+          <div class="rate__side">
+            <span class="price">99,000원<em>1회</em></span>
+            <span class="rate__days">48시간<br>수정 1회</span>
+          </div>
+        </div>
+        <div class="rate" data-rv>
+          <div class="rate__main">
+            <h3><small>02 · 응대 세팅</small>매장 리뷰·DM 응대 세팅</h3>
+            <p>톤 설정 한 장, 초안 규칙, 카톡 확인 흐름, 첫 달 쓰고 조정 1회. 리뷰와 DM을 한 곳에서 보고, 하루 5분으로 끝내는 구조까지 붙입니다.</p>
+          </div>
+          <div class="rate__side">
+            <span class="price">190,000원<em>1회</em></span>
+            <span class="rate__days">3영업일<br>조정 1회</span>
+          </div>
+        </div>
+        <div class="rate" data-rv>
+          <div class="rate__main">
+            <h3><small>03 · 그 밖에</small>채널을 더 붙이거나 직원 계정을 나누는 일</h3>
+            <p>인스타 DM·당근·배달앱까지 같이 보거나, 직원이 답글을 쓸 때 권한을 나누는 일. 플랫폼마다 되는 방법이 달라서, 먼저 확인한 뒤에 금액을 적어 보냅니다.</p>
+          </div>
+          <div class="rate__side">
+            <span class="price">별도<br>견적</span>
+            <span class="rate__days">범위 확인 후<br>날짜와 금액</span>
+          </div>
+        </div>
+        <p class="offer__note" data-rv><b>먼저 확인하는 것.</b> 쓰시는 리뷰 플랫폼이 자동 게시를 허용하지 않으면 ‘초안 복사’ 방식으로 바꿔 드립니다. 카톡 채널 종류에 따라 확인 방법이 달라집니다. 되는지 안 되는지 먼저 확인해서 적어 보내 드리고, 안 되는 건 대신 할 수 있는 방법으로 바꿔 드립니다. 매달 나가는 이용료는 없습니다.</p>
+      </div>
+
+      <div class="contact" data-rv>
+        <h3>이 문구를 복사해서<br>오픈채팅에 붙여 주세요.</h3>
+        <p>가게 이름과 지금 쓰는 채널만 알려 주시면, 다음 답에 가능한 범위와 날짜를 적어 보냅니다.</p>
+        <div class="copybox">
+          <pre id="inq">안녕하세요, 롱스네이크에 문의드립니다.
+
+· 가게 이름:
+· 업종: (카페 / 뷰티 / 수리·시공 / 기타)
+· 지금 쓰는 채널: (네이버 플레이스 리뷰 / 인스타 DM / 카톡 채널)
+· 하루 응대 시간: 약 __분
+· 원하는 것: (문의 정리 원페이지 / 리뷰·DM 응대 세팅)
+· 연락 편한 시간:</pre>
+          <div class="copybox__bar">
+            <button type="button" id="btn-copy">문의 문구 복사</button>
+            <button type="button" id="btn-copy-link">오픈채팅 주소 복사</button>
+          </div>
+        </div>
+        <p class="copy__status" id="copy-status" aria-live="polite"></p>
+        <div class="contact__qr">
+          <img src="assets/kakao-openchat-qr.jpg" width="74" height="74" alt="롱스네이크 카카오 오픈채팅 입장 QR 코드" loading="lazy">
+          <div><b>카카오 오픈채팅</b><a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">open.kakao.com/o/sjAtvLKh</a><br>폰으로 QR을 찍으면 바로 들어갑니다.<br>이메일 longsnake.kr@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <b>롱스네이크 LONGSNAKE</b>
+      <p>가게의 반복 업무를 줄이는 도구를 만듭니다. 이 페이지의 예시는 서울 성수·마포·강남의 가게를 기준으로 잡았습니다. 실제 가게 이름과 사진은 쓰지 않았습니다.</p>
+    </div>
+    <nav class="foot__links" aria-label="관련 페이지">
+      <a href="../">포트폴리오 전체</a>
+      <a href="../09-review-reply/">리뷰 답글 생성기</a>
+      <a href="../13-excel-auto/">하루 마감 정산</a>
+      <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">오픈채팅</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WAGE = 10320;
+
+  /* ── 계산기 ─────────────────────────────────────── */
+  var state = { rev: 3, dm: 12, res: 4 };
+  var PRESETS = {
+    cafe:   { rev: 3, dm: 12, res: 4 },
+    beauty: { rev: 2, dm: 16, res: 7 },
+    repair: { rev: 2, dm: 9,  res: 5 }
+  };
+  var BEFORE = { rev: 240, dm: 150, res: 150, over: 180 };  /* 초 */
+  var AFTER  = { rev: 15,  dm: 12,  res: 10,  base: 60 };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmm(offset) {
+    var t = 23 * 60 + offset;          /* 23:00 마감 기준 */
+    var h = Math.floor(t / 60) % 24, m = Math.round(t % 60);
+    if (m === 60) { m = 0; h = (h + 1) % 24; }
+    return pad(h) + ':' + pad(m);
+  }
+  function num(n) { return n.toLocaleString('ko-KR'); }
+
+  function parts() {
+    var any = state.rev + state.dm + state.res > 0;
+    var bRev = Math.round(state.rev * BEFORE.rev / 60);
+    var bDm  = Math.round(state.dm  * BEFORE.dm  / 60);
+    var bRes = Math.round(state.res * BEFORE.res / 60);
+    var over = any ? 3 : 0;
+    var before = bRev + bDm + bRes + over;
+
+    var secAfter = AFTER.base + state.rev * AFTER.rev + state.dm * AFTER.dm + state.res * AFTER.res;
+    var after = any ? Math.max(1, Math.round(secAfter / 60)) : 0;
+
+    return { bRev: bRev, bDm: bDm, bRes: bRes, over: over, before: before, after: after, any: any };
+  }
+
+  function row(time, text, mins, cls) {
+    return '<div class="cmp__row' + (cls ? ' ' + cls : '') + '"><time>' + time + '</time><span>' +
+      text + '</span><em>' + (mins === '' ? '' : mins + '분') + '</em></div>';
+  }
+
+  function render() {
+    var p = parts();
+    var cut = Math.max(0, p.before - p.after);
+    var hours = Math.round(cut * 30 / 60 * 10) / 10;
+
+    $('v-rev').textContent = state.rev;
+    $('v-dm').textContent = state.dm;
+    $('v-res').textContent = state.res;
+    ['in-rev', 'in-dm', 'in-res'].forEach(function (id) {
+      var el = $(id);
+      var pct = (el.value - el.min) / (el.max - el.min) * 100;
+      el.style.setProperty('--pct', pct + '%');
+    });
+
+    $('r-cut').textContent = cut;
+    $('r-flow').textContent = p.before + '분 → ' + p.after + '분';
+    $('calc-note').textContent = p.any
+      ? '리뷰 ' + state.rev + ' · DM ' + state.dm + ' · 예약 ' + state.res + ' 기준입니다. 지금은 마감 뒤 ' + p.before + '분, 바꾸면 ' + p.after + '분입니다.'
+      : '건수를 하나도 올리지 않았습니다. 리뷰·DM·예약이 0건이면 응대도, 줄어드는 시간도 없습니다.';
+    $('r-month-h').textContent = (hours % 1 === 0) ? hours.toFixed(0) : hours.toFixed(1);
+    $('r-month-w').textContent = num(Math.round(hours * WAGE / 1000) * 1000);
+
+    var html = '';
+    var t = 0;
+    if (state.rev > 0) { html += row(hhmm(t), '리뷰 ' + state.rev + '건 확인·답글', p.bRev); t += p.bRev; }
+    if (state.dm > 0)  { html += row(hhmm(t), '카톡·DM ' + state.dm + '건 답장', p.bDm); t += p.bDm; }
+    if (state.res > 0) { html += row(hhmm(t), '예약 ' + state.res + '건 확인·캘린더', p.bRes); t += p.bRes; }
+    if (p.over)        { html += row(hhmm(t), '앱 세 개 오가며 다시 확인', p.over); t += p.over; }
+    if (!p.any)        { html += row('23:00', '남은 응대 없음', ''); }
+    else               { html += row(hhmm(p.before), '집으로', p.before, 'cmp__row--sum'); }
+    $('cmp-before').innerHTML = html;
+
+    var a2 = Math.max(1, p.after - 1);
+    var h2 = '';
+    if (p.any) {
+      h2 += row('23:05', '확인 메시지 한 번에 열기', 1);
+      h2 += row('23:06', '초안 훑고 보내기·고치기', a2);
+      h2 += row(hhmm(1 + a2), '집으로', p.after, 'cmp__row--sum');
+    } else {
+      h2 += row('23:05', '남은 응대 없음', '');
+    }
+    $('cmp-after').innerHTML = h2;
+  }
+
+  ['in-rev', 'in-dm', 'in-res'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var key = id.replace('in-', '');
+      state[key] = parseInt(this.value, 10) || 0;
+      document.querySelectorAll('.presets button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      render();
+    });
+  });
+
+  document.querySelectorAll('.presets button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-preset');
+      state = Object.assign({}, PRESETS[k]);
+      $('in-rev').value = state.rev; $('in-dm').value = state.dm; $('in-res').value = state.res;
+      document.querySelectorAll('.presets button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      render();
+    });
+  });
+
+  /* ── 카톡 미리보기 ──────────────────────────────── */
+  var DRAFT = {
+    friendly: [
+      '주말에 찾아주셨는데 30분이나 기다리게 해서 죄송합니다.\n라떼는 마음에 드셨다니 다행입니다.\n주말에는 2시 전이 비교적 한산합니다. 다음엔 편하게 오세요.',
+      '주말 오후에 오래 기다리시게 했습니다. 불편하셨을 텐데 라떼는 맛있게 드셨다니 감사합니다.\n대기 안내를 더 잘해 두겠습니다.\n토·일은 오후 2시 전이 덜 붐빕니다.'
+    ],
+    plain: [
+      '주말 대기 30분, 불편하게 해 드렸습니다.\n라떼는 만족하셨다니 감사합니다.\n주말은 오후 2시 전이 덜 붐빕니다.',
+      '대기 30분은 저희 쪽 안내가 부족했습니다.\n라떼 후기 감사합니다.\n주말 오후 2시 이전을 권해 드립니다.'
+    ],
+    humor: [
+      '30분 기다리시게 해서 라떼가 더 길게 느껴지셨을 것 같습니다.\n그래도 맛있게 드셨다니 다행이에요.\n다음엔 2시 전에 오시면 줄 없이 앉으실 수 있습니다.',
+      '기다리신 30분, 저희가 라떼로 갚아야 할 것 같습니다.\n맛있게 드셨다니 다행입니다.\n주말 2시 전이 가장 조용합니다.'
+    ]
+  };
+  var tone = 'friendly', variant = 0;
+
+  function paintDraft() {
+    $('draft').textContent = DRAFT[tone][variant % DRAFT[tone].length];
+  }
+  document.querySelectorAll('.tones button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tone = b.getAttribute('data-tone');
+      variant = 0;
+      document.querySelectorAll('.tones button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      paintDraft();
+      $('chat-status').textContent = '톤을 바꿨습니다. 실제 세팅에서도 같은 방식으로 맞춥니다.';
+    });
+  });
+
+  function copyText(text, done, fail) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? done() : fail();
+    }
+  }
+
+  $('btn-send').addEventListener('click', function () {
+    copyText($('draft').textContent, function () {
+      $('chat-status').textContent = '초안을 복사했습니다. 실제 세팅에서는 이 버튼이 바로 게시합니다.';
+    }, function () {
+      $('chat-status').textContent = '복사가 막혀 있습니다. 글을 직접 선택해 복사해 주세요.';
+    });
+  });
+  $('btn-again').addEventListener('click', function () {
+    variant = (variant + 1) % DRAFT[tone].length;
+    paintDraft();
+    $('chat-status').textContent = '같은 톤으로 한 번 더 썼습니다.';
+  });
+  $('btn-skip').addEventListener('click', function () {
+    $('chat-status').textContent = '넘김 · 내일 아침 목록에 남습니다.';
+  });
+
+  /* ── 문의 문구 복사 ─────────────────────────────── */
+  $('btn-copy').addEventListener('click', function () {
+    copyText($('inq').textContent, function () {
+      $('copy-status').textContent = '복사했습니다. 오픈채팅에 붙여 넣어 주세요.';
+    }, function () {
+      $('copy-status').textContent = '복사가 막혀 있습니다. 위 문구를 직접 선택해 주세요.';
+    });
+  });
+  $('btn-copy-link').addEventListener('click', function () {
+    copyText('https://open.kakao.com/o/sjAtvLKh', function () {
+      $('copy-status').textContent = '오픈채팅 주소를 복사했습니다.';
+    }, function () {
+      $('copy-status').textContent = '복사가 막혀 있습니다. 주소를 직접 선택해 주세요.';
+    });
+  });
+
+  render();
+})();
+</script>
+<script src="../assets/motion.js" defer></script>
+</body>
+</html>
