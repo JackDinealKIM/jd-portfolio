@@ -1544,8 +1544,8 @@ function renderDetail(item){
         '<p>' + esc(post.paras[0]) + '</p>' +
         detailPhoto('before', 1, '시공 전') +
         '<p>' + esc(post.paras[1]) + '</p>' +
-        detailPhoto('after', 2, '시공 후') +
         '<p>' + esc(post.paras[2]) + '</p>' +
+        detailPhoto('after', 2, '시공 후') +
         detailPhoto('detail', 3, '시공 후 디테일') +
         '<p>' + esc(post.paras[3]) + '</p>' +
       '</div>' +
@@ -1586,11 +1586,11 @@ function postPlainText(item, post, picked){
   out.push('[사진 1 · 시공 전]');
   out.push(post.paras[0]);
   out.push('');
-  out.push('[사진 2 · 시공 후]');
   out.push(post.paras[1]);
   out.push('');
   out.push(post.paras[2]);
   out.push('');
+  out.push('[사진 2 · 시공 후]');
   out.push('[사진 3 · 시공 후 디테일]');
   out.push(post.paras[3]);
   out.push('');
