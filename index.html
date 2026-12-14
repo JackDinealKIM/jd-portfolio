@@ -52,7 +52,7 @@ ul{margin:0;padding:0;list-style:none}
 .mark{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
 .mark b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.02em}
 .mark span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted)}
-.nav{display:flex;justify-self:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav{display:flex;justify-self:center;gap:4px;min-width:0;width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{position:relative;padding:8px 12px;font-size:13px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .3s var(--ease)}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
@@ -60,7 +60,7 @@ ul{margin:0;padding:0;list-style:none}
 .nav a:hover::after{transform:scaleX(1)}
 .bar__mail{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:2px;white-space:nowrap}
 .bar__mail:hover{color:var(--ink);border-color:var(--ink)}
-@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}}
+@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"]{display:none}}
 
 .hero{max-width:var(--maxw);margin:0 auto;padding:clamp(100px,13vw,156px) var(--pad) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
 .hero__text{grid-column:1/7}
@@ -235,6 +235,10 @@ ul{margin:0;padding:0;list-style:none}
 #sunday24 .shot{margin-top:0}
 #sunday24 .shot .shot__fig{aspect-ratio:3/2}
 @media (max-width:900px){#sunday24 .shot{margin-top:0}}
+/* 25호: 입주청소 견적 — 세 장 같은 비율 */
+#clean25 .shot{margin-top:0}
+#clean25 .shot .shot__fig{aspect-ratio:3/2}
+@media (max-width:900px){#clean25 .shot{margin-top:0}}
 
 @media (max-width:900px){#sunday16 .shot{margin-top:0}}
 /* 17호: 출장 수리 견적 — 세 장 같은 비율 */
@@ -280,6 +284,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#weekly">주간</a>
     <a href="#december">12월</a>
     <a href="#sunday24">일요일</a>
+    <a href="#clean25">입주청소</a>
     <a href="#review">리뷰</a>
     <a href="#place">플레이스</a>
     <a href="#beauty">뷰티</a>
@@ -1129,6 +1134,40 @@ ul{margin:0;padding:0;list-style:none}
           <a href="24-dec-sunday-offer/#pick"><span>01</span>30초 맞춤 선택</a>
           <a href="24-dec-sunday-offer/#archive"><span>02</span>이번 주 실물 6선</a>
           <a href="24-dec-sunday-offer/#spec"><span>03</span>가격·납기 표</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="clean25">
+    <header class="sec__head">
+      <span class="sec__no">25</span>
+      <h2 class="sec__title">같은 24평인데, 견적은 왜.</h2>
+      <p class="sec__desc">입주·이사·거주청소 업종 샘플입니다. 평수(6~60평 슬라이더와 10평대·24평·32~34평·40평대 프리셋), 주거 형태, 옵션 다섯 가지를 고르면 예상 견적 범위와 투입 인원(팀장 포함 2~3인), 소요 시간이 바로 나오고, 포함·별도 기준과 카톡 상담 문구, 모바일 하단 견적 바까지 한 페이지에 담았습니다. 가상 브랜드 ‘맑은날 홈케어’, 서울 마포·서대문·은평 기준입니다.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="25-cleaning-quote/">
+          <div class="shot__fig"><img src="25-cleaning-quote/assets/shot-calc.webp" alt="입주청소 견적 계산기 — 34평 아파트에 피톤치드·창틀 옵션을 넣자 예상 463,000–519,000원, 팀장 포함 3인, 6~7시간과 카톡 문구가 나온 화면" loading="lazy"></div>
+          <span>ESTIMATE · 34평 463,000</span>
+        </a>
+        <a class="shot" href="25-cleaning-quote/#scope">
+          <div class="shot__fig"><img src="25-cleaning-quote/assets/shot-scope.webp" alt="포함과 별도로 나눈 작업 범위 — 창틀·수납장·후드·배수구 포함, 스티커·외창·복층·폐가전은 별도" loading="lazy"></div>
+          <span>INCLUDED / EXTRA</span>
+        </a>
+        <a class="shot" href="25-cleaning-quote/#offer">
+          <div class="shot__fig"><img src="25-cleaning-quote/assets/shot-offer.webp" alt="제작 견적서 형식의 오퍼 — 원페이지 99,000원 48시간" loading="lazy"></div>
+          <span>OFFER · 9.9만</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>입주청소 견적 계산기 · 포함·별도 기준 원페이지</h3>
+        <p>청소 업종은 “얼마예요?”가 먼저 나오는 대신, 같은 평수에도 견적이 제각각이라 비교가 안 됩니다. 그래서 평당 단가·주거 형태 보정·옵션값을 페이지에 그대로 적고, 계산 결과에 인원과 시간까지 붙였습니다. 작업 범위는 포함과 별도로 나눠 시작 전에 확인하고, 현장에서 금액이 바뀌면 사진을 찍어 보내고 작업 전에 다시 적습니다. 카톡 문구는 고른 조건 그대로 만들어져 복사만 하면 되고, 고른 조건은 링크로도 남아 댓글에 붙일 수 있습니다. 계산은 서버 없이 브라우저에서만 동작합니다.</p>
+        <div class="work__links">
+          <a href="25-cleaning-quote/"><span>25</span>계산기 열기</a>
+          <a href="25-cleaning-quote/?p=34&amp;opt=phyton,window"><span>01</span>34평·옵션 프리셋</a>
+          <a href="25-cleaning-quote/#scope"><span>02</span>포함·별도 기준</a>
+          <a href="25-cleaning-quote/#price"><span>03</span>금액 예시</a>
         </div>
       </div>
     </div>
