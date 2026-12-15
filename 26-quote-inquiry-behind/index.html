@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현장직 사장님 견적 핑퐁 30분 → 10초 — 카톡 정리 링크와 손실 계산기</title>
+<meta name="description" content="시공 중에 오는 “얼마예요?” 카톡 핑퐁을 링크 하나로 정리하는 구조와 비하인드. 업종 4종 프리셋으로 월 절약 시간·놓치던 문의 회수 매출·9.9만 원 페이지 본전 일수를 계산하고, 비포·애프터 카톡을 그대로 비교해 보세요.">
+<meta name="theme-color" content="#F8F7F4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="견적 핑퐁 여덟 마디를, 한 마디로 — 롱스네이크">
+<meta property="og:description" content="하루 문의 6건·건당 14분이면 한 달 34시간이 사라집니다. 링크 하나로 정리하는 구조와 회수 매출 계산기.">
+<meta property="og:url" content="https://jackdinealkim.github.io/jd-portfolio/26-quote-inquiry-behind/">
+<meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/26-quote-inquiry-behind/assets/og-26.jpg">
+<link rel="canonical" href="https://jackdinealkim.github.io/jd-portfolio/26-quote-inquiry-behind/">
+<link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Field Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/sans-regular.woff2") format("woff2")}
+@font-face{font-family:"Field Sans";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/sans-medium.woff2") format("woff2")}
+@font-face{font-family:"Field Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/sans-semibold.woff2") format("woff2")}
+@font-face{font-family:"Field Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-regular.woff2") format("woff2")}
+@font-face{font-family:"Field Serif KR";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-kr.woff2") format("woff2");unicode-range:U+AC00-D7A3,U+3131-318E}
+@font-face{font-family:"Index Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/mono-regular.woff2") format("woff2")}
+
+:root{
+  --paper:#F8F7F4;
+  --paper-2:#EDEBE4;
+  --paper-3:#DCD9CF;
+  --ink:#0F172A;
+  --ink-2:#2B3444;
+  --muted:#5D6675;
+  --line:rgba(15,23,42,.24);
+  --line-2:rgba(15,23,42,.11);
+  --accent:#B4472A;
+  --accent-soft:rgba(180,71,42,.12);
+  --cool:#1E3A5F;
+  --panel:#101824;
+  --panel-2:#17212F;
+  --p-ink:#EDEBE4;
+  --p-muted:rgba(237,235,228,.62);
+  --p-line:rgba(237,235,228,.16);
+  --sans:"Field Sans","Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --serif:"Field Serif KR","Field Serif","Noto Serif KR","Nanum Myeongjo",serif;
+  --mono:"Index Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(18px,4.2vw,60px);
+  --maxw:1380px;
+  --bar:62px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,dl,dd,dt,ul,ol{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ── 상단 바 ───────────────────────────────────────────── */
+.bar{position:sticky;top:0;z-index:60;background:rgba(248,247,244,.94);-webkit-backdrop-filter:blur(14px) saturate(1.03);backdrop-filter:blur(14px) saturate(1.03);border-bottom:1px solid var(--line)}
+.bar__in{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);height:var(--bar);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px}
+.brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;white-space:nowrap}
+.brand b{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-.01em}
+.brand span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.brand i{width:5px;height:5px;background:var(--accent);display:inline-block;margin-right:3px;align-self:center}
+.nav{display:flex;justify-content:center;gap:22px}
+.nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 0;position:relative;transition:color .25s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.bar__cta{display:inline-flex;align-items:center;gap:9px;justify-self:end;background:var(--ink);color:var(--paper);text-decoration:none;font-size:13px;font-weight:600;padding:10px 16px;border:1px solid var(--ink);white-space:nowrap;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.bar__cta:hover{background:var(--accent);border-color:var(--accent);color:#FBF7F2}
+.bar__cta i{font-family:var(--mono);font-style:normal;font-size:10px;opacity:.7}
+
+/* ── 히어로 ────────────────────────────────────────────── */
+.hero{border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,48%) minmax(0,52%);align-items:stretch}
+.hero__type{padding:clamp(34px,5.2vw,78px) clamp(20px,2.6vw,36px) clamp(28px,3.4vw,46px) calc(max(0px,(100vw - 1380px)/2) + var(--pad));display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero__kicker{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--line);max-width:520px}
+.hero h1{font-family:var(--serif);font-size:clamp(33px,4.2vw,55px);line-height:1.1;letter-spacing:-.042em;font-weight:400;margin-top:clamp(20px,2.6vw,30px);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:2px;background:var(--accent);opacity:.34}
+.hero__lede{margin-top:clamp(18px,2.2vw,26px);max-width:44ch;font-size:15px;line-height:1.9;color:var(--ink-2)}
+.hero__lede b{font-weight:600;color:var(--ink);box-shadow:inset 0 -.42em rgba(180,71,42,.14)}
+.hero__acts{display:flex;align-items:center;gap:22px;margin-top:clamp(20px,2.4vw,30px);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .28s var(--ease),border-color .28s var(--ease),color .28s var(--ease),transform .28s var(--ease)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#FBF7F2;transform:translateY(-1px)}
+.btn i{font-family:var(--mono);font-style:normal;font-size:11px;font-weight:400;opacity:.75}
+.btn--ghost{background:var(--p-ink);color:var(--panel);border-color:var(--p-ink)}
+.btn--ghost:hover{background:#fff;border-color:#fff;color:var(--panel)}
+.btn--line{background:transparent;color:var(--p-ink);border-color:var(--p-line)}
+.btn--line:hover{background:var(--panel-2);border-color:var(--p-ink);color:var(--p-ink)}
+.btn--paper{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--paper:hover{background:var(--paper-2);border-color:var(--ink);color:var(--ink)}
+.link{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .25s var(--ease),border-color .25s var(--ease)}
+.link:hover{color:var(--accent);border-color:var(--accent)}
+.hero__facts{display:grid;gap:0;margin-top:clamp(26px,3.2vw,38px);padding-top:4px;border-top:1px solid var(--line);max-width:470px}
+.hero__facts > div{display:grid;grid-template-columns:minmax(0,84px) minmax(0,1fr);gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.hero__facts dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.hero__facts dd{font-size:13px;font-weight:500;line-height:1.5;color:var(--ink-2)}
+.hero__fig{position:relative;margin:0;min-height:clamp(360px,72vh,720px);overflow:hidden;background:var(--paper-3)}
+.hero__fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+.hero__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,36,.16) 0%,rgba(16,24,36,0) 32%,rgba(16,24,36,.06) 58%,rgba(16,24,36,.88) 100%)}
+.hero__fig figcaption{position:absolute;left:clamp(14px,2.2vw,26px);right:auto;bottom:clamp(14px,2vw,22px);z-index:2;color:#EEEFE8;display:flex;gap:11px;align-items:flex-start;font-size:12.5px;line-height:1.65;max-width:46ch;background:rgba(16,24,36,.56);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:9px 12px}
+.hero__fig figcaption .fig__no{font-family:var(--mono);font-size:9px;letter-spacing:.15em;border:1px solid rgba(238,239,232,.44);padding:3px 6px;white-space:nowrap;flex:none}
+.hero__stamp{position:absolute;top:clamp(14px,2.2vw,24px);right:clamp(14px,2.2vw,24px);z-index:2;font-family:var(--mono);font-size:9px;line-height:1.6;letter-spacing:.2em;color:rgba(238,239,232,.86);text-align:right;text-transform:uppercase}
+.hero__tick{position:absolute;left:0;top:16%;z-index:2;color:rgba(238,239,232,.8);font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;writing-mode:vertical-rl;transform:translateX(9px)}
+.hero__rule{position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(238,239,232,.24);z-index:2}
+
+/* 띠 */
+.strap{border-bottom:1px solid var(--line);background:var(--paper-2)}
+.strap__in{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strap__cell{display:flex;align-items:baseline;gap:11px;padding:13px 0;border-left:1px solid var(--line-2);padding-left:clamp(12px,1.6vw,22px)}
+.strap__cell:first-child{border-left:0;padding-left:0}
+.strap__cell span{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--muted);white-space:nowrap}
+.strap__cell b{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.strap__cell em{font-style:normal;font-size:12.5px;color:var(--muted)}
+
+/* ── 섹션 공통 ─────────────────────────────────────────── */
+.sec{padding-top:clamp(50px,6.6vw,96px);padding-bottom:clamp(50px,6.6vw,96px);border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
+.sec--tight{padding-top:clamp(42px,5vw,70px);padding-bottom:clamp(42px,5vw,70px)}
+.sec__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,50px);align-items:end;margin-bottom:clamp(26px,3.2vw,42px)}
+.sec__no{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:14px}
+.sec__no::before{content:"";width:26px;height:1px;background:var(--accent)}
+.sec h2{font-family:var(--serif);font-size:clamp(25px,3.1vw,42px);line-height:1.24;letter-spacing:-.04em;font-weight:400;text-wrap:balance}
+.sec__desc{font-size:14px;line-height:1.85;color:var(--ink-2);max-width:45ch;justify-self:end;padding-bottom:4px}
+.sec__desc b{font-weight:600;color:var(--ink)}
+
+/* ── 01 계산기 ─────────────────────────────────────────── */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,2.4vw,36px);align-items:start}
+.field{border:0;padding:0;margin:0 0 24px}
+.field:last-child{margin-bottom:0}
+.lbl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.lbl b{font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--ink-2);font-weight:500;text-transform:none}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.preset{background:var(--paper);border:0;padding:12px 12px 11px;text-align:left;cursor:pointer;transition:background .22s var(--ease),color .22s var(--ease)}
+.preset:hover{background:var(--paper-2)}
+.preset b{display:block;font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.preset small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:-.01em;color:var(--muted);margin-top:4px;line-height:1.4}
+.preset[aria-checked="true"]{background:var(--ink);color:var(--paper)}
+.preset[aria-checked="true"] small{color:rgba(248,247,244,.66)}
+
+.slider-field{border-top:1px solid var(--line-2);padding:14px 0 4px}
+.slider-field:first-of-type{border-top:0}
+.slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.slider-head span{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2)}
+.slider-head b{font-family:var(--mono);font-size:17px;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.slider-head b small{font-family:var(--sans);font-size:11px;color:var(--muted);margin-left:2px;font-weight:500}
+.slider{width:100%;margin:7px 0 0;appearance:none;-webkit-appearance:none;background:transparent;height:22px}
+.slider::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+.slider::-moz-range-track{height:2px;background:var(--line)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;background:var(--accent);border:0;cursor:grab}
+.slider::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border:0;border-radius:0;cursor:grab}
+.slider:active::-webkit-slider-thumb{cursor:grabbing}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.hintline{font-size:11px;color:var(--muted);line-height:1.55;margin-top:6px}
+
+/* 계산 과정 */
+.workings{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.workings__t{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.workings__l{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12px;line-height:1.5;color:var(--ink-2)}
+.workings__l span{font-family:var(--mono);font-size:11px;letter-spacing:-.01em;color:var(--muted)}
+.workings__l b{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--ink);white-space:nowrap}
+.workings__n{margin-top:9px;font-size:11px;line-height:1.65;color:var(--muted);max-width:44ch}
+
+/* 결과 판 */
+.result{background:var(--panel);color:var(--p-ink);padding:clamp(20px,2.5vw,32px);border:1px solid var(--panel);position:relative}
+.result::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent) 0 34%,rgba(180,71,42,.24) 34% 100%)}
+.result__top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--p-line)}
+.lbl--p{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--p-muted);text-transform:uppercase}
+.result__tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(237,235,228,.48);text-transform:uppercase;text-align:right}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin-top:18px;font-family:var(--mono);letter-spacing:-.02em;line-height:1}
+.big b{font-size:clamp(38px,5.2vw,62px);font-weight:400;font-variant-numeric:tabular-nums}
+.big span{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--p-muted);margin-left:2px}
+.big__sub{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--p-muted);max-width:52ch}
+
+.funnel{margin-top:22px;border-top:1px solid var(--p-line);padding-top:16px}
+.funnel__row{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) minmax(0,84px);gap:12px;align-items:center;padding:7px 0}
+.funnel__k{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:rgba(237,235,228,.6);text-transform:uppercase}
+.funnel__bar{height:6px;background:rgba(237,235,228,.12);position:relative;overflow:hidden}
+.funnel__bar i{position:absolute;left:0;top:0;bottom:0;background:rgba(237,235,228,.36);transition:width .5s var(--ease)}
+.funnel__row--win .funnel__bar i{background:var(--accent)}
+.funnel__v{font-family:var(--mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;color:rgba(237,235,228,.92)}
+
+.specs{margin-top:20px;border-top:1px solid var(--p-line)}
+.specs > div{display:grid;grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--p-line);align-items:baseline}
+.specs dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:rgba(237,235,228,.46);text-transform:uppercase}
+.specs dd{font-size:13.5px;line-height:1.55;margin:0;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.specs dd b{font-family:var(--mono);font-size:16px;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.specs dd b em{font-style:normal;font-family:var(--sans);font-size:11px;color:var(--p-muted);margin-left:3px}
+.specs dd small{font-size:11px;color:var(--p-muted);line-height:1.45;text-align:right}
+.assume{margin-top:18px;padding-top:12px;border-top:1px dashed var(--p-line)}
+.assume__t{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:rgba(237,235,228,.46);text-transform:uppercase}
+.assume ol{margin-top:8px;display:grid;gap:5px;counter-reset:a}
+.assume li{position:relative;padding-left:17px;font-size:12px;line-height:1.6;color:rgba(237,235,228,.82);counter-increment:a}
+.assume li::before{content:counter(a);position:absolute;left:0;top:.15em;font-family:var(--mono);font-size:9px;color:var(--accent)}
+.result__note{margin-top:16px;padding:11px 13px;background:rgba(237,235,228,.055);border-left:2px solid var(--accent);font-size:12px;line-height:1.7;color:rgba(237,235,228,.84)}
+.result__acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.result__acts .btn{flex:1 1 auto;justify-content:center;min-width:170px;font-size:13px;padding:12px 14px}
+.result__foot{margin-top:12px;font-size:10.5px;line-height:1.6;color:rgba(237,235,228,.4)}
+.dock{display:none}
+
+/* ── 02 비포·애프터 ───────────────────────────────────── */
+.ba{background:var(--paper-2)}
+.chatgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.2vw,28px);align-items:stretch}
+.chat{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;height:100%}
+.chat--after{background:var(--panel);border-color:var(--panel);color:var(--p-ink)}
+.chat__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+.chat--after .chat__head{border-bottom-color:var(--p-line)}
+.chat__head b{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.chat__head span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted);font-variant-numeric:tabular-nums}
+.chat--after .chat__head span{color:rgba(237,235,228,.6)}
+.chat__body{padding:16px 16px 8px;display:grid;gap:9px;align-content:start;min-height:330px;flex:1}
+.msg{max-width:86%;display:grid;gap:3px;justify-items:start}
+.msg--you{justify-self:end;justify-items:end}
+.msg__t{font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--muted)}
+.chat--after .msg__t{color:rgba(237,235,228,.5)}
+.msg__b{font-size:12.8px;line-height:1.6;padding:8px 11px;background:#fff;border:1px solid var(--line-2);border-radius:2px}
+.msg--you .msg__b{background:#F1E7B4;border-color:rgba(15,23,42,.1)}
+.msg__b small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.chat--after .msg__b{background:rgba(237,235,228,.07);border-color:var(--p-line);color:var(--p-ink)}
+.chat--after .msg--you .msg__b{background:rgba(180,71,42,.2);border-color:rgba(180,71,42,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;padding:3px 7px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.chat--after .chip{border-color:var(--p-line);color:rgba(237,235,228,.86)}
+.chat__foot{border-top:1px solid var(--line-2);padding:11px 16px 13px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.chat--after .chat__foot{border-top-color:var(--p-line);color:var(--p-muted)}
+.chat__foot b{color:var(--ink);font-weight:600}
+.chat--after .chat__foot b{color:var(--p-ink)}
+.chat__stamp{display:flex;justify-content:space-between;align-items:baseline;padding:11px 16px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.chat--after .chat__stamp{border-bottom-color:var(--p-line);color:rgba(237,235,228,.62)}
+.chat__stamp em{font-style:normal;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.chat--after .chat__stamp em{color:var(--p-ink)}
+
+/* 고객 화면 */
+.screen{margin-top:clamp(22px,3vw,36px);border:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:0}
+.screen__form{padding:clamp(16px,2.4vw,28px);border-right:1px solid var(--line-2)}
+.screen__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.screen__head b{font-family:var(--sans);font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600}
+.selrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.selrow--wide{grid-template-columns:minmax(0,1fr)}
+.sel{width:100%;background:var(--paper);border:1px solid var(--line);padding:10px 11px;font-size:13px;font-weight:500;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%230F172A'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;cursor:pointer}
+.sel:hover{border-color:var(--ink)}
+.sel__cap{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.screen__note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:4px}
+.places{margin-top:18px;padding-top:13px;border-top:1px solid var(--line-2)}
+.places__t{font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.places ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.places li{display:flex;gap:8px;align-items:baseline;font-size:12px;line-height:1.6;color:var(--ink-2);padding:5px 0;border-bottom:1px solid var(--line-2)}
+.places li span{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:.06em}
+.screen__out{padding:clamp(16px,2.4vw,28px);background:var(--panel);color:var(--p-ink);display:flex;flex-direction:column}
+.screen__out .screen__head{border-bottom-color:var(--p-line);color:rgba(237,235,228,.5)}
+.screen__out .screen__head b{color:var(--p-ink)}
+.sum{font-size:13.2px;line-height:1.85;white-space:pre-wrap;color:rgba(237,235,228,.94);background:rgba(237,235,228,.055);border:1px solid var(--p-line);padding:13px 14px;font-family:var(--sans);min-height:168px}
+.sum b{color:#fff;font-weight:600}
+.sum em{font-style:normal;font-family:var(--mono);font-size:11px;color:rgba(237,235,228,.6);word-break:break-all}
+.screen__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.screen__acts .btn{font-size:12.5px;padding:11px 14px;flex:1 1 auto;justify-content:center;min-width:140px}
+.screen__time{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:rgba(237,235,228,.5);text-transform:uppercase}
+.screen__time b{font-size:13px;letter-spacing:-.01em;color:var(--p-ink);font-weight:400}
+
+/* ── 03 비하인드 ──────────────────────────────────────── */
+.behind{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,44px);align-items:start}
+.minus,.plus{border-top:1px solid var(--line)}
+.minus h3,.plus h3{display:flex;align-items:baseline;gap:9px;font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:-.02em;padding:12px 0 8px}
+.minus h3 span,.plus h3 span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.minus li,.plus li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:9px;padding:9px 0;border-top:1px solid var(--line-2);font-size:13px;line-height:1.62;color:var(--ink-2)}
+.minus li::before{content:"—";font-family:var(--mono);font-size:11px;color:var(--accent);line-height:1.7}
+.plus li::before{content:"+";font-family:var(--mono);font-size:11px;color:var(--cool);line-height:1.7}
+.minus li b,.plus li b{color:var(--ink);font-weight:600}
+.minus{margin-bottom:22px}
+.plus{margin-bottom:22px}
+
+.urlbox{border:1px solid var(--line);background:var(--paper-2);padding:clamp(14px,2vw,20px)}
+.urlbox__t{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.urlcode{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--ink-2);word-break:break-all}
+.urlcode b{color:var(--accent);font-weight:400}
+.urlcode i{font-style:normal;color:var(--cool);font-weight:400}
+.urllegend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line-2)}
+.urllegend div{font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.urllegend b{font-family:var(--mono);font-size:10px;color:var(--accent);font-weight:400;margin-right:6px}
+.urllegend span{font-family:var(--mono);font-size:10px;color:var(--cool);margin-right:6px}
+.urlbox p{margin-top:12px;font-size:12px;line-height:1.7;color:var(--muted)}
+
+.timeline{margin-top:clamp(22px,3vw,34px);border-top:1px solid var(--line)}
+.timeline h3{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:-.02em;padding:12px 0 4px}
+.tl{display:grid}
+.tl > div{display:grid;grid-template-columns:minmax(0,52px) minmax(0,1fr) minmax(0,96px);gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line-2)}
+.tl dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.tl dd{font-size:13px;line-height:1.6;color:var(--ink-2)}
+.tl dd b{color:var(--ink);font-weight:600}
+.tl em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--accent);text-align:right}
+.truth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.6vw,34px);margin-top:clamp(24px,3.2vw,38px);padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--line)}
+.truth h4{display:flex;align-items:baseline;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.truth li{position:relative;padding-left:16px;font-size:12.8px;line-height:1.65;color:var(--ink-2);padding-block:4px}
+.truth ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.truth li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1px;background:var(--muted)}
+.truth .ok li::before{background:var(--cool)}
+.truth .no li::before{background:var(--accent)}
+
+.band{margin-top:clamp(26px,3.4vw,44px)}
+.band figure{margin:0}
+.band img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 46%;background:var(--paper-3)}
+.band figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.band figcaption span:last-child{text-align:right;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12px;line-height:1.6;max-width:60ch;color:var(--muted)}
+
+/* ── 04 오퍼 ──────────────────────────────────────────── */
+.offer{background:var(--paper-2);border-bottom:0}
+.offer__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.2vw,26px);align-items:stretch}
+.tier{border:1px solid var(--line);background:var(--paper);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column}
+.tier--main{background:var(--panel);color:var(--p-ink);border-color:var(--panel)}
+.tier__k{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.tier--main .tier__k{color:rgba(237,235,228,.5);border-bottom-color:var(--p-line)}
+.tier__k em{font-style:normal;color:var(--accent)}
+.tier--main .tier__k em{color:#E08A6C}
+.tier h3{font-family:var(--serif);font-size:clamp(20px,2.1vw,26px);font-weight:400;letter-spacing:-.03em;line-height:1.3;margin-top:14px}
+.tier__price{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.tier__price b{font-family:var(--mono);font-size:clamp(30px,3.7vw,42px);font-weight:400;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1}
+.tier__price span{font-size:13px;color:var(--muted)}
+.tier--main .tier__price span{color:var(--p-muted)}
+.tier__meta{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+.tier--main .tier__meta{color:rgba(237,235,228,.5)}
+.tier ul{margin-top:16px;border-top:1px solid var(--line-2)}
+.tier--main ul{border-top-color:var(--p-line)}
+.tier li{position:relative;padding:8px 0 8px 16px;border-bottom:1px solid var(--line-2);font-size:12.8px;line-height:1.6;color:var(--ink-2)}
+.tier--main li{border-bottom-color:var(--p-line);color:rgba(237,235,228,.88)}
+.tier li::before{content:"";position:absolute;left:0;top:1.05em;width:7px;height:1px;background:var(--accent)}
+.tier li b{font-weight:600;color:var(--ink)}
+.tier--main li b{color:#fff}
+.tier__foot{margin-top:auto;padding-top:16px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.tier--main .tier__foot{color:var(--p-muted)}
+
+.offer__bottom{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,42px);margin-top:clamp(22px,3vw,34px);padding-top:clamp(18px,2.4vw,28px);border-top:1px solid var(--line);align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,32px)}
+.two h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.two li{font-size:12.5px;line-height:1.65;color:var(--ink-2);padding:5px 0;border-bottom:1px solid var(--line-2)}
+.two li b{color:var(--ink);font-weight:600}
+.contact{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,2.4vw,26px)}
+.contact h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.contact__acts{display:flex;flex-wrap:wrap;gap:8px}
+.contact__acts .btn{font-size:13px;padding:12px 15px;flex:1 1 auto;justify-content:center}
+.contact__mail{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:3px;width:fit-content;word-break:break-all}
+.contact__mail:hover{color:var(--accent);border-color:var(--accent)}
+.qr{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+.qr img{width:92px;height:92px;border:1px solid var(--line);flex:none;background:#fff}
+.qr p{font-family:var(--mono);font-size:9.5px;line-height:1.8;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;word-break:break-all}
+
+/* ── 푸터 ─────────────────────────────────────────────── */
+.foot{background:var(--paper);padding:clamp(28px,3.6vw,44px) 0}
+.foot__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.6vw,36px);align-items:start}
+.foot__brand{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.foot__brand b{font-family:var(--serif);font-weight:400;font-size:19px}
+.foot__brand span{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.foot p{font-size:12px;line-height:1.8;color:var(--muted);max-width:52ch}
+.foot__links{display:flex;flex-wrap:wrap;gap:9px 22px;justify-content:flex-end;font-size:12.5px}
+.foot__links a{text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.foot__links a:hover{color:var(--accent);border-color:var(--accent)}
+.foot__fine{margin-top:22px;padding-top:13px;border-top:1px solid var(--line-2);font-size:11px;color:var(--muted);line-height:1.7}
+
+/* ── 반응형 ───────────────────────────────────────────── */
+@media (max-width:1080px){
+  .nav{gap:16px}
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .hero__fig{min-height:clamp(300px,54vh,460px);order:-1}
+  .hero__fig img{object-position:50% 38%}
+  .hero__type{padding-left:var(--pad);padding-right:var(--pad)}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .sec__head{grid-template-columns:minmax(0,1fr)}
+  .sec__desc{justify-self:start}
+  .behind{grid-template-columns:minmax(0,1fr)}
+  .screen{grid-template-columns:minmax(0,1fr)}
+  .screen__form{border-right:0;border-bottom:1px solid var(--line-2)}
+  .offer__grid{grid-template-columns:minmax(0,1fr)}
+  .offer__bottom{grid-template-columns:minmax(0,1fr)}
+  .foot__in{grid-template-columns:minmax(0,1fr)}
+  .foot__links{justify-content:flex-start}
+}
+@media (max-width:820px){
+  :root{--bar:56px}
+  .nav{display:none}
+  .strap__in{grid-template-columns:minmax(0,1fr)}
+  .strap__cell{border-left:0;padding-left:0;border-top:1px solid var(--line-2);padding-block:9px}
+  .strap__cell:first-child{border-top:0}
+  .chatgrid{grid-template-columns:minmax(0,1fr)}
+  .chat__body{min-height:0}
+  .truth{grid-template-columns:minmax(0,1fr)}
+  .urllegend{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .band img{aspect-ratio:16/10}
+  .dock{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--panel);color:var(--p-ink);padding:9px 13px calc(9px + env(safe-area-inset-bottom));border-top:1px solid rgba(237,235,228,.18)}
+  .dock__fig{min-width:0}
+  .dock__fig b{display:block;font-family:var(--mono);font-size:13.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock__fig span{display:block;font-size:10px;color:var(--p-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock__btn{background:var(--p-ink);color:var(--panel);border:0;padding:10px 13px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+  body{padding-bottom:64px}
+}
+@media (max-width:520px){
+  .hero h1{font-size:clamp(29px,8.2vw,38px)}
+  .hero__kicker{font-size:8.5px;letter-spacing:.1em}
+  .hero__acts{gap:14px}
+  .btn{padding:13px 17px;font-size:13px}
+  .big b{font-size:clamp(34px,10vw,44px)}
+  .specs > div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .specs dd small{text-align:left}
+  .presets{grid-template-columns:minmax(0,1fr)}
+  .selrow{grid-template-columns:minmax(0,1fr)}
+  .result__acts .btn{min-width:0;flex:1 1 100%}
+  .tl > div{grid-template-columns:minmax(0,44px) minmax(0,1fr);row-gap:2px}
+  .tl em{grid-column:2/3;text-align:left}
+  .funnel__row{grid-template-columns:minmax(0,84px) minmax(0,1fr) minmax(0,70px);gap:8px}
+  .hero__fig figcaption span:last-child{display:none}
+  .hero__stamp{display:none}
+  .band figcaption{flex-direction:column;gap:4px}
+  .band figcaption span:last-child{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+<link rel="stylesheet" href="../assets/motion.css">
+<script src="../assets/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="brand" href="../"><i></i><b>롱스네이크</b><span>LONGSNAKE</span></a>
+    <nav class="nav" aria-label="페이지 안내">
+      <a href="#calc">손실 계산</a>
+      <a href="#ba">비포·애프터</a>
+      <a href="#behind">개발 비하인드</a>
+      <a href="#offer">제작 문의</a>
+    </nav>
+    <a class="bar__cta" href="#offer">9.9만 원 문의 <i aria-hidden="true">↘</i></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-mo="hero">
+    <div class="hero__grid">
+      <div class="hero__type">
+        <p class="hero__kicker"><span>현장직 · 1인 사장님</span><span>2026.12 · 화요일 비하인드</span></p>
+        <h1>견적 핑퐁<br>여덟 마디를,<br><em>한 마디</em>로.</h1>
+        <p class="hero__lede">시공 중에 “얼마예요?”가 옵니다. 손을 멈추고 몇 평인지, 어느 동네인지, 사진은 있는지 묻다 보면 문의 하나에 <b>10~15분</b>. 답이 늦으면 그 손님은 옆 업체에서 견적을 받습니다. 고객에게 링크 하나만 보내면, 고객이 직접 고르고, 사장님은 <b>정리된 한 줄</b>만 받습니다.</p>
+        <div class="hero__acts">
+          <a class="btn" href="#calc">내 숫자로 계산 <i aria-hidden="true">↘</i></a>
+          <a class="link" href="#ba">비포·애프터 카톡 먼저 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="hero__facts">
+          <div><dt>문의 1건</dt><dd>지금 10~15분 → 링크 뒤 10초</dd></div>
+          <div><dt>서버·구독</dt><dd>없음 · 유지비 0원</dd></div>
+          <div><dt>납품</dt><dd>99,000원 · 48시간</dd></div>
+        </dl>
+      </div>
+      <figure class="hero__fig">
+        <span class="hero__rule" aria-hidden="true"></span>
+        <span class="hero__tick" aria-hidden="true">NOTE 01 / ROOFTOP 3F</span>
+        <img src="assets/hero.webp" alt="옥상 실외기 앞에 쪼그려 앉아 장갑 낀 손으로 휴대폰 화면을 보는 설비 기사" width="1080" height="1350" fetchpriority="high">
+        <span class="hero__stamp" aria-hidden="true">LONGSNAKE<br>FIELD NOTE<br>SEOUL</span>
+        <figcaption><span class="fig__no">FIG. 01</span><span>실외기 앞에서 온 문의를 확인하는 중. 이 10분이 하루에 네 번, 다섯 번 옵니다. 그 시간만 모아도 한 달에 하루가 사라집니다.</span></figcaption>
+      </figure>
+    </div>
+    <div class="strap">
+      <div class="strap__in">
+        <div class="strap__cell"><span>01</span><b>고객이 직접 고른다</b><em>평수·증상·동네·시간</em></div>
+        <div class="strap__cell"><span>02</span><b>사장님은 한 줄만</b><em>읽고 금액만 정하면 끝</em></div>
+        <div class="strap__cell"><span>03</span><b>서버도 관리자도 없이</b><em>유지비 0원 · 48시간</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="calc">
+    <div class="wrap">
+      <header class="sec__head">
+        <div>
+          <span class="sec__no">01 / 놓치는 시간 계산</span>
+          <h2>한 달에 몇 시간을,<br>견적 핑퐁에 쓰고 있습니까.</h2>
+        </div>
+        <p class="sec__desc">업종을 고르고 슬라이더 네 개만 움직이면 됩니다. 하루 문의 건수, 건당 핑퐁 시간, 평균 객단가, 지금 놓치는 문의 비율. 결과는 <b>월 절약 시간·되찾는 계약·회수 매출·페이지 본전 일수</b>입니다. 계산에 쓴 가정은 접지 않고 판 아래에 그대로 적었습니다.</p>
+      </header>
+
+      <div class="calc">
+        <div class="calc__form">
+          <fieldset class="field">
+            <legend class="lbl"><span>업종 프리셋</span><b>넷 중 하나</b></legend>
+            <div class="presets" role="radiogroup" aria-label="업종 프리셋">
+              <button class="preset" type="button" role="radio" aria-checked="true" data-preset="clean">
+                <b>입주청소</b><small>6건 · 14분 · 28만</small>
+              </button>
+              <button class="preset" type="button" role="radio" aria-checked="false" data-preset="hvac">
+                <b>에어컨·배관 설비</b><small>5건 · 12분 · 35만</small>
+              </button>
+              <button class="preset" type="button" role="radio" aria-checked="false" data-preset="grout">
+                <b>줄눈·인테리어</b><small>4건 · 16분 · 55만</small>
+              </button>
+              <button class="preset" type="button" role="radio" aria-checked="false" data-preset="nail">
+                <b>네일·1인샵</b><small>8건 · 8분 · 6.5만</small>
+              </button>
+            </div>
+            <p class="hintline">프리셋은 시작값입니다. 아래 숫자를 우리 가게에 맞게 바꾸세요.</p>
+          </fieldset>
+
+          <div class="slider-field">
+            <div class="slider-head"><span>하루에 오는 문의</span><b><span data-out="n">6</span><small>건</small></b></div>
+            <label class="sr" for="rN">하루에 오는 문의 건수</label>
+            <input class="slider" id="rN" type="range" min="2" max="20" step="1" value="6" aria-valuetext="하루 6건">
+            <div class="ticks" aria-hidden="true"><span>2</span><span>8</span><span>14</span><span>20</span></div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><span>문의 한 건에 쓰는 핑퐁 시간</span><b><span data-out="m">14</span><small>분</small></b></div>
+            <label class="sr" for="rM">문의 한 건당 카톡 핑퐁 시간</label>
+            <input class="slider" id="rM" type="range" min="3" max="25" step="1" value="14" aria-valuetext="건당 14분">
+            <div class="ticks" aria-hidden="true"><span>3</span><span>10</span><span>17</span><span>25</span></div>
+            <p class="hintline">“몇 평이세요 → 아파트세요 → 사진 보내주세요 → 어디 동네세요”를 오가는 시간입니다.</p>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><span>평균 객단가</span><b><span data-out="price">280,000</span><small>원</small></b></div>
+            <label class="sr" for="rPrice">평균 객단가</label>
+            <input class="slider" id="rPrice" type="range" min="30000" max="500000" step="10000" value="280000" aria-valuetext="객단가 28만 원">
+            <div class="ticks" aria-hidden="true"><span>3만</span><span>20만</span><span>35만</span><span>50만</span></div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head"><span>답이 늦어 사라지는 문의</span><b><span data-out="lost">15</span><small>%</small></b></div>
+            <label class="sr" for="rLost">답이 늦어 사라지는 문의 비율</label>
+            <input class="slider" id="rLost" type="range" min="0" max="40" step="1" value="15" aria-valuetext="놓치는 문의 15퍼센트">
+            <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>40</span></div>
+            <p class="hintline">“알아보고 연락드릴게요” 하고 사라진 손님, 답이 없어 다른 데 간 손님을 떠올려 보세요.</p>
+          </div>
+
+          <div class="workings">
+            <p class="workings__t">계산 과정</p>
+            <p class="workings__l"><span data-w1>6건 × (14분 − 40초)</span><b data-w1v>하루 80분</b></p>
+            <p class="workings__l"><span data-w2>80분 × 26일</span><b data-w2v>월 34.7시간</b></p>
+            <p class="workings__l"><span data-w3>156건 중 15% → 23건</span><b data-w3v>계약 7건</b></p>
+            <p class="workings__n">40초는 링크를 보낸 뒤 사장님이 읽고 정리하는 시간입니다. 놓치던 문의는 절반만 되찾고, 되찾은 문의 중 60%만 계약으로 잡았습니다.</p>
+          </div>
+        </div>
+
+        <div class="result" id="resultPanel">
+          <div class="result__top">
+            <span class="lbl--p">한 달에 아끼는 시간</span>
+            <span class="result__tag" data-tag>입주청소 · 하루 6건</span>
+          </div>
+          <p class="big" aria-live="polite"><b data-hours>34.7</b><span>시간 / 월</span></p>
+          <p class="big__sub" data-hours-sub>하루 1.3시간, 한 달 34.7시간을 현장에 씁니다. 문의는 그대로 오고, 답하는 방식만 바뀝니다.</p>
+
+          <div class="funnel">
+            <div class="funnel__row">
+              <span class="funnel__k">놓치는 문의</span>
+              <span class="funnel__bar"><i data-bar="lost" style="width:100%"></i></span>
+              <span class="funnel__v" data-v="lost">23건</span>
+            </div>
+            <div class="funnel__row">
+              <span class="funnel__k">되찾는 문의</span>
+              <span class="funnel__bar"><i data-bar="back" style="width:50%"></i></span>
+              <span class="funnel__v" data-v="back">12건</span>
+            </div>
+            <div class="funnel__row funnel__row--win">
+              <span class="funnel__k">계약까지</span>
+              <span class="funnel__bar"><i data-bar="win" style="width:30%"></i></span>
+              <span class="funnel__v" data-v="win">7건</span>
+            </div>
+          </div>
+
+          <dl class="specs">
+            <div><dt>회수 매출</dt><dd><b><span data-revenue>1,970,000</span><em>원 / 월</em></b></dd></div>
+            <div><dt>9.9만 페이지 본전</dt><dd><b><span data-payback>1.3</span><em>일</em></b><small data-payback-note>회수 매출 ÷ 영업일 26일 기준</small></dd></div>
+            <div><dt>첫 달 남는 돈</dt><dd><b><span data-net>1,870,000</span><em>원</em></b><small>회수 매출 − 99,000원</small></dd></div>
+            <div><dt>건당 처리</dt><dd><b>10<em>초</em></b><small>링크 확인 → 금액 결정</small></dd></div>
+          </dl>
+
+          <div class="assume">
+            <p class="assume__t">계산에 쓴 가정</p>
+            <ol>
+              <li>한 달 영업일 26일. 하루 문의 수 × 26으로 한 달 문의를 잡았습니다.</li>
+              <li>링크를 보낸 뒤 사장님이 읽고 정리하는 시간은 40초로 봤습니다.</li>
+              <li>놓치던 문의 중 절반(50%)만 되찾는다고 낮게 잡았습니다.</li>
+              <li>되찾은 문의 중 60%만 실제 계약이 된다고 봤습니다.</li>
+              <li>견적만 보고 끝나는 상담, 재방문·소개 매출, 사진 촬영·출장비는 넣지 않았습니다.</li>
+            </ol>
+          </div>
+
+          <p class="result__note">놓치는 문의 비율은 업종 평균이 아니라 사장님이 체감하는 숫자로 넣으세요. 0%로 두면 회수 매출은 0원이 되고, 시간만 남습니다.</p>
+
+          <div class="result__acts">
+            <button class="btn btn--ghost" type="button" data-copy-calc>이 조건으로 문의 문구 복사 <i aria-hidden="true">⧉</i></button>
+            <a class="btn btn--line" href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카톡 오픈채팅 <i aria-hidden="true">↗</i></a>
+          </div>
+          <p class="result__foot">입력한 값은 브라우저 밖으로 나가지 않습니다 · 결과는 가정에 따른 예상값입니다</p>
+        </div>
+      </div>
+      <p class="sr" role="status" aria-live="polite" data-live></p>
+    </div>
+  </section>
+
+  <section class="sec ba" id="ba">
+    <div class="wrap">
+      <header class="sec__head">
+        <div>
+          <span class="sec__no">02 / 비포 · 애프터</span>
+          <h2>같은 문의,<br>여덟 마디와 한 마디.</h2>
+        </div>
+        <p class="sec__desc">입주청소 24평 한 건을 그대로 옮겼습니다. 지금은 여덟 번 주고받는 동안 사장님이 <b>32분</b>을 손에서 일을 놓고, 손님이 마지막 답을 받기까지는 1시간 16분이 걸립니다. 링크를 보내면 손님이 세 가지만 고르고, 사장님은 한 통을 읽습니다.</p>
+      </header>
+
+      <div class="chatgrid">
+        <article class="chat">
+          <div class="chat__stamp"><em>지금 · 손으로 받는 견적</em><span>10:02 → 11:18</span></div>
+          <div class="chat__head"><b>카톡 8마디</b><span>사장님이 쓴 시간 32분 10초</span></div>
+          <div class="chat__body">
+            <div class="msg"><span class="msg__t">손님 10:02</span><span class="msg__b">안녕하세요 입주청소 얼마예요?</span></div>
+            <div class="msg msg--you"><span class="msg__t">사장님 10:05</span><span class="msg__b">안녕하세요, 몇 평이세요?</span></div>
+            <div class="msg"><span class="msg__t">손님 10:21</span><span class="msg__b">24평이요</span></div>
+            <div class="msg msg--you"><span class="msg__t">사장님 10:24</span><span class="msg__b">아파트세요? 사진도 보내주세요<small>화장실, 베란다</small></span></div>
+            <div class="msg"><span class="msg__t">손님 10:31</span><span class="msg__b">아파트요 (사진 3장)<small>사진 확인 2분</small></span></div>
+            <div class="msg msg--you"><span class="msg__t">사장님 10:52</span><span class="msg__b">어디 동네세요? 날짜는 언제쯤이세요?</span></div>
+            <div class="msg"><span class="msg__t">손님 11:14</span><span class="msg__b">성수동이요, 토요일 오전이요</span></div>
+            <div class="msg msg--you"><span class="msg__t">사장님 11:18</span><span class="msg__b">24평 아파트 25만 원 정도 보시면 됩니다. 확정은 사진 보고요.</span></div>
+          </div>
+          <p class="chat__foot">손님이 답을 기다린 시간 <b>1시간 16분</b>. 그 사이 손님은 다른 업체에도 같은 질문을 보냅니다.</p>
+        </article>
+
+        <article class="chat chat--after">
+          <div class="chat__stamp"><em>링크 후 · 한 줄 정리</em><span>10:02 → 10:04</span></div>
+          <div class="chat__head"><b>카톡 1통 + 답 한 번</b><span>사장님이 읽는 시간 10초</span></div>
+          <div class="chat__body">
+            <div class="msg"><span class="msg__t">손님 10:02</span><span class="msg__b">입주청소 얼마예요?</span></div>
+            <div class="msg msg--you"><span class="msg__t">사장님 10:02 (자동)</span><span class="msg__b">안녕하세요. 세 가지만 골라 주시면 바로 견적 드릴게요.<small>링크: …/26-quote-inquiry-behind/?biz=clean</small></span></div>
+            <div class="msg"><span class="msg__t">손님 10:03 · 링크에서 고름</span><span class="msg__b">24평 아파트 · 성수동 · 토 오전<small>곰팡이 제거, 베란다 창틀</small><span class="chips"><span class="chip">24평 아파트</span><span class="chip">성수동</span><span class="chip">토 오전</span></span></span></div>
+            <div class="msg"><span class="msg__t">손님 10:03 · 한 통 도착</span><span class="msg__b">[입주청소] 새 문의<br>24평 아파트 · 성수동 · 토 오전<br>곰팡이 제거 · 사진 3장</span></div>
+            <div class="msg msg--you"><span class="msg__t">사장님 10:04</span><span class="msg__b">25만 원, 토요일 9시 시작 가능합니다.</span></div>
+          </div>
+          <p class="chat__foot">사장님이 정리하는 시간 <b>10초</b>. 답장은 자동이 아니라 사장님이 직접 보냅니다. 기계가 금액을 정하면 안 되니까요.</p>
+        </article>
+      </div>
+
+      <div class="screen">
+        <div class="screen__form">
+          <div class="screen__head"><span>고객이 보는 화면</span><b>세 가지만 고르면 끝</b></div>
+          <div class="selrow">
+            <div>
+              <span class="sel__cap">업종</span>
+              <select class="sel" id="bizSel" aria-label="업종">
+                <option value="clean">입주청소</option>
+                <option value="hvac">에어컨·배관 설비</option>
+                <option value="grout">줄눈·인테리어</option>
+                <option value="nail">네일·1인샵</option>
+              </select>
+            </div>
+            <div>
+              <span class="sel__cap">평수 · 증상</span>
+              <select class="sel" id="jobSel" aria-label="평수 또는 증상"></select>
+            </div>
+          </div>
+          <div class="selrow">
+            <div>
+              <span class="sel__cap">동네</span>
+              <select class="sel" id="whereSel" aria-label="동네">
+                <option value="seongsu">성수동</option>
+                <option value="yeonnam">연남동</option>
+                <option value="mangwon">망원동</option>
+                <option value="jamsil">잠실동</option>
+                <option value="banpo">반포동</option>
+                <option value="seocho">서초동</option>
+              </select>
+            </div>
+            <div>
+              <span class="sel__cap">희망 시간</span>
+              <select class="sel" id="whenSel" aria-label="희망 시간">
+                <option value="sat-am" selected>토 오전</option>
+                <option value="weekday-am">평일 오전</option>
+                <option value="weekday-pm">평일 오후</option>
+                <option value="sun">일요일</option>
+              </select>
+            </div>
+          </div>
+          <p class="screen__note">고른 값은 주소 뒤에 붙어서 사장님 쪽으로 그대로 넘어갑니다. 저장하는 서버가 없어도 값이 사라지지 않는 이유입니다.</p>
+          <p class="screen__note" style="color:var(--ink)"><b>사진은 카톡으로 3장까지</b> — 링크에는 사진 자리만 표시합니다.</p>
+
+          <div class="places">
+            <p class="places__t">이 링크를 붙이는 곳</p>
+            <ul>
+              <li><span>01</span>카톡 자동응답 첫 줄</li>
+              <li><span>02</span>인스타 프로필 링크</li>
+              <li><span>03</span>문자 서명·명함 QR</li>
+              <li><span>04</span>네이버 플레이스 소개</li>
+            </ul>
+          </div>
+        </div>
+        <div class="screen__out">
+          <div class="screen__head"><span>사장님에게 도착하는 문구</span><b>읽는 시간 10초</b></div>
+          <p class="sum" data-sum aria-live="polite"></p>
+          <div class="screen__acts">
+            <button class="btn btn--ghost" type="button" data-copy-sum>문구 복사 <i aria-hidden="true">⧉</i></button>
+            <button class="btn btn--line" type="button" data-copy-link>이 조건 링크 복사</button>
+          </div>
+          <div class="screen__time"><span>정리되는 시간</span><b>0.7초 · 고객이 고른 즉시</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="behind">
+    <div class="wrap">
+      <header class="sec__head">
+        <div>
+          <span class="sec__no">03 / 개발 비하인드</span>
+          <h2>비싼 앱도, 관리자 서버도<br>쓰지 않았습니다.</h2>
+        </div>
+        <p class="sec__desc">견적 정리 앱은 보통 회원 정보, 저장 공간, 관리자 화면, 알림 서버가 따라붙습니다. 그 넷을 다 빼고 <b>남길 수 있는 것만</b> 남겼습니다. 그래서 만들 때 48시간, 쓰는 동안 유지비 0원입니다.</p>
+      </header>
+
+      <div class="behind">
+        <div>
+          <div class="minus">
+            <h3>뺀 것 <span>REMOVED</span></h3>
+            <ul>
+              <li><span><b>회원가입·로그인</b> — 손님이 비밀번호를 만들 이유가 없습니다.</span></li>
+              <li><span><b>관리자 페이지</b> — 사장님이 고칠 화면. 문구는 대화로 고칩니다.</span></li>
+              <li><span><b>예약·결제 연동</b> — 돈은 현장에서 받습니다. 대신 문의만 정리합니다.</span></li>
+              <li><span><b>앱 설치</b> — 손님은 링크를 누르면 끝. 설치 안내가 없습니다.</span></li>
+              <li><span><b>매달 서버비·구독료</b> — 돌아가는 곳이 무료 정적 호스팅입니다.</span></li>
+            </ul>
+          </div>
+          <div class="plus">
+            <h3>남긴 것 <span>KEPT</span></h3>
+            <ul>
+              <li><span><b>주소에 담긴 고객 선택값</b> — 평수·증상·동네·시간이 링크에 붙어 다닙니다.</span></li>
+              <li><span><b>글자 틀 하나</b> — 카톡에 그대로 붙일 문구. 문장을 만들지 않습니다.</span></li>
+              <li><span><b>정적 페이지</b> — 한 장짜리 HTML. 서버가 할 일이 없습니다.</span></li>
+              <li><span><b>사장님 휴대폰</b> — 확인하고 보내는 일은 사람이 합니다.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="urlbox">
+            <p class="urlbox__t">고객이 고른 값이 주소에 남는 방식</p>
+            <p class="urlcode">…/26-quote-inquiry-behind/<b>?biz=clean</b><i>&amp;job=p24</i><b>&amp;where=seongsu</b><i>&amp;when=sat-am</i></p>
+            <div class="urllegend">
+              <div><b>?biz</b> 업종 — 입주청소</div>
+              <div><i>&amp;job</i> 평수·증상 — 24평 아파트</div>
+              <div><b>&amp;where</b> 동네 — 성수동</div>
+              <div><i>&amp;when</i> 희망 시간 — 토 오전</div>
+            </div>
+            <p>손님이 세 칸을 고르면 주소가 그 값으로 바뀝니다. 사장님이 그 주소를 열면 같은 화면이 그대로 나오고, 카톡에는 그 내용이 한 줄로 적혀서 도착합니다. 저장할 곳이 없어도 값을 잃지 않는 이유입니다.</p>
+          </div>
+
+          <div class="timeline">
+            <h3>48시간에 하는 일</h3>
+            <dl class="tl">
+              <div><dt>0시간</dt><dd><b>준비물 받기</b> — 상호, 업종별 단가·옵션값, 현장 사진 3~5장</dd><em>30분</em></div>
+              <div><dt>+4시간</dt><dd><b>첫 화면과 문구</b> — 업종 말투로 다시 씁니다. 계산기 값은 표로 먼저 확인</dd><em>1일</em></div>
+              <div><dt>+28시간</dt><dd><b>견적 링크와 복사 버튼</b> — 세 칸 선택, 주소 상태값, 문구 틀</dd><em>반나절</em></div>
+              <div><dt>+40시간</dt><dd><b>검수·수정 1회</b> — 휴대폰 화면, 카톡 미리보기, 링크 깨짐 확인</dd><em>반나절</em></div>
+              <div><dt>48시간</dt><dd><b>링크 전달</b> — 오픈채팅·문자·인스타 프로필에 붙이는 주소까지</dd><em>완료</em></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="truth">
+        <div class="ok">
+          <h4>되는 것</h4>
+          <ul>
+            <li>손님이 고른 조건이 한 줄로 도착</li>
+            <li>조건이 담긴 링크를 문자·댓글·프로필에 붙이기</li>
+            <li>금액·일정은 사장님이 확정</li>
+            <li>사진은 지금처럼 카톡으로</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h4>안 되는 것</h4>
+          <ul>
+            <li>카톡 자동 답장 — 보내는 사람은 사장님</li>
+            <li>예약·결제 대행</li>
+            <li>실시간 일정·재고 확인</li>
+            <li>상담 없이 계약서까지</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="band">
+        <figure>
+          <img src="assets/hands.webp" alt="줄눈 시공 중인 욕실에서 장갑 낀 손으로 휴대폰 화면을 확인하는 모습" width="1600" height="1066" loading="lazy">
+          <figcaption><span>FIG. 02 · LINK BEFORE REPLY</span><span>답장 대신 링크를 먼저 보냅니다. 손님은 기다리지 않고, 사장님은 손을 놓지 않습니다. 이 구조의 전부입니다.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec offer" id="offer">
+    <div class="wrap">
+      <header class="sec__head">
+        <div>
+          <span class="sec__no">04 / 제작 문의</span>
+          <h2>이 페이지 같은 견적 링크,<br>9.9만 원에 만들어 드립니다.</h2>
+        </div>
+        <p class="sec__desc">업종에 맞춰 문항과 말을 바꿔 드립니다. 돌아가는 링크, 카톡에 붙일 문구, 휴대폰 화면까지. 상호와 단가표만 주시면 이틀 뒤에 주소가 생깁니다.</p>
+      </header>
+
+      <div class="offer__grid">
+        <article class="tier tier--main">
+          <div class="tier__k"><span>원페이지 견적 링크</span><em>기본</em></div>
+          <h3>고객이 고르고, 사장님은 한 줄만</h3>
+          <p class="tier__price"><b>99,000</b><span>원</span></p>
+          <p class="tier__meta">48시간 · 평일 2일 · 수정 1회 · 부가세 포함</p>
+          <ul>
+            <li>한 장짜리 페이지 + <b>세 칸 선택 링크</b></li>
+            <li>고른 조건이 담긴 <b>카톡 문구 틀</b></li>
+            <li>업종 말투로 쓴 첫 화면·안내 문장</li>
+            <li>휴대폰 화면 우선, PC까지 확인</li>
+            <li>납품 후 <b>수정 1회</b> 무료</li>
+          </ul>
+          <p class="tier__foot">도메인·호스팅 비용은 빠져 있습니다. 무료 주소로 먼저 열고, 원하시면 연 2만 원대 도메인을 붙입니다.</p>
+        </article>
+
+        <article class="tier">
+          <div class="tier__k"><span>업종 맞춤 + 연동</span><em>확장</em></div>
+          <h3>문항을 늘리고, 글과 알림까지</h3>
+          <p class="tier__price"><b>149,000</b><span>~ 249,000원</span></p>
+          <p class="tier__meta">3~5영업일 · 수정 2회 · 부가세 포함</p>
+          <ul>
+            <li>업종 전용 문항·용어로 다시 설계 (예: 줄눈은 1칸/2칸, 설비는 증상 선택)</li>
+            <li><b>블로그 글 틀 연동</b> — 현장 사진과 메모로 글 4단</li>
+            <li><b>예약 전날 안내 문구</b> — 복사해서 보내는 한 통</li>
+            <li>문의 문구에 견적 범위까지 함께 표시</li>
+            <li>납품 후 <b>수정 2회</b> 무료</li>
+          </ul>
+          <p class="tier__foot">카톡 자동 발송은 넣지 않습니다. 손님에게 나가는 문자는 사장님이 보냅니다.</p>
+        </article>
+      </div>
+
+      <div class="offer__bottom">
+        <div class="two">
+          <div>
+            <h4>준비물</h4>
+            <ul>
+              <li><b>상호·연락처</b> — 카톡 오픈채팅 주소가 있으면 함께</li>
+              <li><b>단가표</b> — 평수·증상별 시작 금액, 옵션값</li>
+              <li><b>현장 사진 3~5장</b> — 없으면 쓰는 사진으로 먼저 만들고 나중에 교체</li>
+              <li><b>자주 받는 질문 3개</b> — 그대로 선택 항목이 됩니다</li>
+            </ul>
+          </div>
+          <div>
+            <h4>빠지는 것</h4>
+            <ul>
+              <li>도메인·호스팅 비용 (연 2만 원대, 직접 결제)</li>
+              <li>예약·결제 연동, 카톡 자동 발송</li>
+              <li>사진 촬영, 로고 제작</li>
+              <li>검색 상위 노출 (별도 249,000원~)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact">
+          <h4>문의</h4>
+          <div class="contact__acts">
+            <a class="btn" href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카톡 오픈채팅 <i aria-hidden="true">↗</i></a>
+            <button class="btn btn--paper" type="button" data-copy-ask>문의 문구 복사</button>
+          </div>
+          <a class="contact__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+          <div class="qr">
+            <img src="../assets/kakao-openchat-qr.jpg" alt="카카오톡 오픈채팅으로 연결되는 QR 코드" width="800" height="800" loading="lazy">
+            <p>휴대폰 카메라로 스캔<br>open.kakao.com/o/sjAtvLKh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__in">
+      <div>
+        <div class="foot__brand"><b>롱스네이크</b><span>LONGSNAKE</span></div>
+        <p>현장직·1인 사장님을 위한 페이지와 업무 도구를 만듭니다.<br>서울 기준 · 평일 10:00–19:00</p>
+      </div>
+      <div class="foot__links">
+        <a href="#calc">손실 계산</a>
+        <a href="#ba">비포·애프터</a>
+        <a href="#behind">개발 비하인드</a>
+        <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오 오픈채팅</a>
+        <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+      </div>
+    </div>
+    <p class="foot__fine">이 페이지는 롱스네이크(LONGSNAKE)가 만든 제작 사례입니다. 업체·손님·동네·금액은 설명을 위한 예시이고, 사진은 설명을 위해 만든 이미지입니다. 계산 결과는 페이지에 적은 가정에 따른 예상값이며 실제 매출을 보장하지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="dock" role="region" aria-label="계산 요약">
+  <div class="dock__fig"><b data-dock-main>월 34.7시간 · 197만 원</b><span data-dock-sub>입주청소 · 하루 6건</span></div>
+  <a class="dock__btn" href="#offer">문의</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var live = q("[data-live]");
+
+  function num(n) { return Math.round(n).toLocaleString("en-US"); }
+  function round10k(n) { return Math.round(n / 10000) * 10000; }
+  function one(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+
+  /* ── 계산기 ─────────────────────────────────────────── */
+  var PRESETS = {
+    clean: { name: "입주청소", n: 6, m: 14, price: 280000, lost: 15 },
+    hvac:  { name: "에어컨·배관 설비", n: 5, m: 12, price: 350000, lost: 18 },
+    grout: { name: "줄눈·인테리어", n: 4, m: 16, price: 550000, lost: 12 },
+    nail:  { name: "네일·1인샵", n: 8, m: 8, price: 65000, lost: 10 }
+  };
+  var DAYS = 26, AFTER_MIN = 0.67, RECOVER = 0.5, WIN = 0.6;
+  var state = { key: "clean", n: 6, m: 14, price: 280000, lost: 15 };
+
+  var out = {
+    n: q('[data-out="n"]'), m: q('[data-out="m"]'),
+    price: q('[data-out="price"]'), lost: q('[data-out="lost"]'),
+    hours: q("[data-hours]"), hoursSub: q("[data-hours-sub]"),
+    tag: q("[data-tag]"),
+    vLost: q('[data-v="lost"]'), vBack: q('[data-v="back"]'), vWin: q('[data-v="win"]'),
+    bLost: q('[data-bar="lost"]'), bBack: q('[data-bar="back"]'), bWin: q('[data-bar="win"]'),
+    revenue: q("[data-revenue]"), payback: q("[data-payback]"), net: q("[data-net]"),
+    w1: q("[data-w1]"), w1v: q("[data-w1v]"), w2: q("[data-w2]"), w2v: q("[data-w2v]"),
+    w3: q("[data-w3]"), w3v: q("[data-w3v]"),
+    dockMain: q("[data-dock-main]"), dockSub: q("[data-dock-sub]")
+  };
+
+  function compute() {
+    var monthlyInq = state.n * DAYS;
+    var savedMinDay = state.n * Math.max(state.m - AFTER_MIN, 0);
+    var savedHours = savedMinDay * DAYS / 60;
+    var lostInq = monthlyInq * state.lost / 100;
+    var backInq = lostInq * RECOVER;
+    var wins = backInq * WIN;
+    var revenue = wins * state.price;
+    var revenueR = round10k(revenue);
+    var perDay = revenue / DAYS;
+    var payback = revenue > 0 ? 99000 / perDay : 0;
+    return {
+      monthlyInq: monthlyInq, savedMinDay: savedMinDay, savedHours: savedHours,
+      lostInq: lostInq, backInq: backInq, wins: wins,
+      revenue: revenue, revenueR: revenueR, payback: payback,
+      net: revenueR - 99000
+    };
+  }
+
+  function paint(announce) {
+    var r = compute();
+    out.n.textContent = state.n;
+    out.m.textContent = state.m;
+    out.price.textContent = num(state.price);
+    out.lost.textContent = state.lost;
+
+    out.hours.textContent = one(r.savedHours);
+    out.hoursSub.textContent = "하루 " + one(r.savedMinDay / 60) + "시간, 한 달 " + one(r.savedHours) + "시간을 현장에 씁니다. 문의는 그대로 오고, 답하는 방식만 바뀝니다.";
+    out.tag.textContent = PRESETS[state.key].name + " · 하루 " + state.n + "건";
+
+    out.vLost.textContent = num(r.lostInq) + "건";
+    out.vBack.textContent = num(r.backInq) + "건";
+    out.vWin.textContent = num(r.wins) + "건";
+
+    var base = Math.max(r.lostInq, 1);
+    out.bLost.style.width = "100%";
+    out.bBack.style.width = Math.max(3, r.backInq / base * 100) + "%";
+    out.bWin.style.width = Math.max(2, r.wins / base * 100) + "%";
+
+    out.revenue.textContent = num(r.revenueR);
+    out.payback.textContent = r.revenue > 0 ? one(r.payback) : "—";
+    out.net.textContent = num(Math.max(r.net, 0));
+
+    if (out.w1) out.w1.textContent = state.n + "건 × (" + state.m + "분 − 40초)";
+    if (out.w1v) out.w1v.textContent = "하루 " + num(r.savedMinDay) + "분";
+    if (out.w2) out.w2.textContent = num(r.savedMinDay) + "분 × 26일";
+    if (out.w2v) out.w2v.textContent = "월 " + one(r.savedHours) + "시간";
+    if (out.w3) out.w3.textContent = num(r.monthlyInq) + "건 중 " + state.lost + "% → " + num(r.lostInq) + "건";
+    if (out.w3v) out.w3v.textContent = "계약 " + num(r.wins) + "건";
+
+    if (out.dockMain) out.dockMain.textContent = "월 " + one(r.savedHours) + "시간 · " + num(Math.round(r.revenueR / 10000)) + "만 원";
+    if (out.dockSub) out.dockSub.textContent = PRESETS[state.key].name + " · 하루 " + state.n + "건";
+
+    if (announce && live) {
+      live.textContent = "한 달 " + one(r.savedHours) + "시간 절약, 회수 매출 " + num(r.revenueR) + "원, 본전 " + (r.revenue > 0 ? one(r.payback) : "—") + "일";
+    }
+  }
+
+  var sliders = { n: q("#rN"), m: q("#rM"), price: q("#rPrice"), lost: q("#rLost") };
+  Object.keys(sliders).forEach(function (k) {
+    var el = sliders[k];
+    if (!el) return;
+    el.addEventListener("input", function () {
+      state[k] = +el.value;
+      qa(".preset").forEach(function (b) { b.setAttribute("aria-checked", "false"); });
+      paint(true);
+    });
+  });
+  qa(".preset").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-preset");
+      var p = PRESETS[key];
+      if (!p) return;
+      state.key = key; state.n = p.n; state.m = p.m; state.price = p.price; state.lost = p.lost;
+      sliders.n.value = p.n; sliders.m.value = p.m; sliders.price.value = p.price; sliders.lost.value = p.lost;
+      qa(".preset").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+      paint(true);
+    });
+  });
+
+  function calcMessage() {
+    var r = compute();
+    return "[롱스네이크] 견적 링크 문의드립니다.\n\n"
+      + "· 업종: " + PRESETS[state.key].name + "\n"
+      + "· 하루 문의: " + state.n + "건 / 건당 핑퐁 " + state.m + "분\n"
+      + "· 평균 객단가: " + num(state.price) + "원\n"
+      + "· 답 늦어 사라지는 문의: " + state.lost + "%\n\n"
+      + "계산기로는 한 달 " + one(r.savedHours) + "시간이 줄고, 회수 매출 " + num(r.revenueR) + "원 정도로 나왔습니다.\n"
+      + "이 페이지 같은 견적 링크를 9.9만 원에 만들 수 있을까요?";
+  }
+
+  /* ── 고객 화면 → 한 줄 정리 ─────────────────────────── */
+  var BIZ = {
+    clean: {
+      label: "입주청소",
+      jobs: [["p24", "24평 아파트"], ["p34", "34평 아파트"], ["p12", "원룸·투룸"], ["p44", "40평대·복층"]],
+      extra: "곰팡이 제거 · 사진 3장"
+    },
+    hvac: {
+      label: "에어컨·배관 설비",
+      jobs: [["ac-clean", "에어컨 분해 청소"], ["pipe", "배관 막힘"], ["leak", "누수·물샘"], ["ac-install", "에어컨 설치"]],
+      extra: "실외기 위치 확인 · 사진 2장"
+    },
+    grout: {
+      label: "줄눈·인테리어",
+      jobs: [["bath", "욕실 1칸"], ["kitchen", "주방"], ["balcony", "베란다"], ["bath2", "욕실 2칸"]],
+      extra: "곰팡이 제거 · 줄눈 갈이 · 사진 3장"
+    },
+    nail: {
+      label: "네일·1인샵",
+      jobs: [["one", "원컬러"], ["art", "이달의 아트"], ["lash", "속눈썹 펌"], ["care", "손톱 관리"]],
+      extra: "첫 방문 · 젤 제거 있음"
+    }
+  };
+  var WHERE = { seongsu: "성수동", yeonnam: "연남동", mangwon: "망원동", jamsil: "잠실동", banpo: "반포동", seocho: "서초동" };
+  var WHEN = { "weekday-am": "평일 오전", "weekday-pm": "평일 오후", "sat-am": "토 오전", sun: "일요일" };
+
+  var bizSel = q("#bizSel"), jobSel = q("#jobSel"), whereSel = q("#whereSel"), whenSel = q("#whenSel");
+  var sumEl = q("[data-sum]");
+
+  function fillJobs() {
+    var b = BIZ[bizSel.value];
+    jobSel.innerHTML = "";
+    b.jobs.forEach(function (j) {
+      var o = document.createElement("option");
+      o.value = j[0]; o.textContent = j[1];
+      jobSel.appendChild(o);
+    });
+  }
+  function sumText() {
+    var b = BIZ[bizSel.value];
+    var job = jobSel.options[jobSel.selectedIndex] ? jobSel.options[jobSel.selectedIndex].textContent : "";
+    var where = WHERE[whereSel.value] || "";
+    var when = WHEN[whenSel.value] || "";
+    var url = location.origin + location.pathname + "?biz=" + bizSel.value + "&job=" + jobSel.value + "&where=" + whereSel.value + "&when=" + whenSel.value;
+    return "[" + b.label + "] 새 문의\n"
+      + job + " · " + where + " · " + when + "\n"
+      + b.extra + "\n"
+      + "→ " + url;
+  }
+  function paintSum() { sumEl.textContent = sumText(); }
+
+  fillJobs(); paintSum();
+  bizSel.addEventListener("change", function () { fillJobs(); paintSum(); });
+  [jobSel, whereSel, whenSel].forEach(function (s) { s.addEventListener("change", paintSum); });
+
+  /* ── 복사 ───────────────────────────────────────────── */
+  function copyText(text, btn, done) {
+    if (!btn.getAttribute("data-old")) btn.setAttribute("data-old", btn.innerHTML);
+    var old = btn.getAttribute("data-old");
+    var finish = function (ok) {
+      btn.textContent = ok ? done : "복사 실패 — 길게 눌러 복사";
+      if (live) live.textContent = btn.textContent;
+      setTimeout(function () { btn.innerHTML = old; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { fallback(text, finish); });
+    } else { fallback(text, finish); }
+  }
+  function fallback(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    cb(ok);
+  }
+
+  var copyCalc = q("[data-copy-calc]");
+  if (copyCalc) copyCalc.addEventListener("click", function () { copyText(calcMessage(), copyCalc, "문구를 복사했습니다"); });
+  var copySum = q("[data-copy-sum]");
+  if (copySum) copySum.addEventListener("click", function () { copyText(sumText(), copySum, "복사했습니다"); });
+  var copyLink = q("[data-copy-link]");
+  if (copyLink) copyLink.addEventListener("click", function () {
+    var url = location.origin + location.pathname + "?biz=" + bizSel.value + "&job=" + jobSel.value + "&where=" + whereSel.value + "&when=" + whenSel.value;
+    copyText(url, copyLink, "링크를 복사했습니다");
+  });
+  var copyAsk = q("[data-copy-ask]");
+  if (copyAsk) copyAsk.addEventListener("click", function () {
+    copyText("[롱스네이크] 현장 문의 견적 링크 문의드립니다.\n\n업종: \n하루 문의: 약  건\n지금은 카톡으로 몇 평인지, 사진 있는지 묻고 있습니다.\n이 페이지 같은 링크를 9.9만 원에 만들 수 있을까요?", copyAsk, "문의 문구를 복사했습니다");
+  });
+
+  /* ── 주소 상태값 ────────────────────────────────────── */
+  var params = new URLSearchParams(location.search);
+  var pb = params.get("biz");
+  if (pb && BIZ[pb]) { bizSel.value = pb; fillJobs(); }
+  var pj = params.get("job");
+  if (pj) { var hitJob = qa("option", jobSel).filter(function (o) { return o.value === pj; })[0]; if (hitJob) jobSel.value = pj; }
+  var pw = params.get("where");
+  if (pw && WHERE[pw]) whereSel.value = pw;
+  var pwh = params.get("when");
+  if (pwh && WHEN[pwh]) whenSel.value = pwh;
+  paintSum();
+
+  var calcKeys = ["clean", "hvac", "grout", "nail"];
+  var pk = params.get("preset");
+  if (pk && calcKeys.indexOf(pk) >= 0) {
+    var pr = PRESETS[pk];
+    state.key = pk; state.n = pr.n; state.m = pr.m; state.price = pr.price; state.lost = pr.lost;
+    sliders.n.value = pr.n; sliders.m.value = pr.m; sliders.price.value = pr.price; sliders.lost.value = pr.lost;
+    qa(".preset").forEach(function (x) { x.setAttribute("aria-checked", x.getAttribute("data-preset") === pk ? "true" : "false"); });
+  }
+
+  paint(false);
+
+  /* ── 모바일 하단 바: 계산기 이후 ~ 오퍼 전까지만 ──── */
+  var dock = q(".dock");
+  var calcSec = q("#calc"), offerSec = q("#offer");
+  var mm = window.matchMedia("(max-width: 820px)");
+  function dockTick() {
+    if (!dock || !calcSec || !offerSec) return;
+    if (!mm.matches) { dock.style.display = ""; return; }
+    var passed = calcSec.getBoundingClientRect().bottom < window.innerHeight * 0.55;
+    var beforeOffer = offerSec.getBoundingClientRect().top > window.innerHeight * 0.5;
+    dock.style.display = (passed && beforeOffer) ? "grid" : "none";
+  }
+  window.addEventListener("scroll", dockTick, { passive: true });
+  window.addEventListener("resize", dockTick);
+  if (mm.addEventListener) mm.addEventListener("change", dockTick);
+  dockTick();
+})();
+</script>
+</body>
+</html>
