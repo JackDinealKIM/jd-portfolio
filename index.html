@@ -60,7 +60,7 @@ ul{margin:0;padding:0;list-style:none}
 .nav a:hover::after{transform:scaleX(1)}
 .bar__mail{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:2px;white-space:nowrap}
 .bar__mail:hover{color:var(--ink);border-color:var(--ink)}
-@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"],.nav a[href="#week30"]{display:none}}
+@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"],.nav a[href="#week30"],.nav a[href="#week31"]{display:none}}
 
 .hero{max-width:var(--maxw);margin:0 auto;padding:clamp(100px,13vw,156px) var(--pad) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
 .hero__text{grid-column:1/7}
@@ -253,6 +253,10 @@ ul{margin:0;padding:0;list-style:none}
 #week30 .shot{margin-top:0}
 #week30 .shot .shot__fig{aspect-ratio:3/2}
 @media (max-width:900px){#week30 .shot{margin-top:0}}
+/* 31호: 일요일 30초 맞춤 견적 — 세 장 같은 비율 */
+#week31 .shot{margin-top:0}
+#week31 .shot .shot__fig{aspect-ratio:3/2}
+@media (max-width:900px){#week31 .shot{margin-top:0}}
 
 @media (max-width:900px){#sunday16 .shot{margin-top:0}}
 /* 17호: 출장 수리 견적 — 세 장 같은 비율 */
@@ -304,6 +308,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#blog28">블로그3분</a>
     <a href="#cake29">케이크견적</a>
     <a href="#week30">3주차</a>
+    <a href="#week31">일요일밤</a>
     <a href="#review">리뷰</a>
     <a href="#place">플레이스</a>
     <a href="#beauty">뷰티</a>
@@ -1361,6 +1366,40 @@ ul{margin:0;padding:0;list-style:none}
           <a href="30-dec-week3-offer/#work"><span>01</span>이번 주 5종</a>
           <a href="30-dec-week3-offer/#price"><span>02</span>가격 3단·월 관리</a>
           <a href="30-dec-week3-offer/#quote"><span>03</span>납품일·문구 만들기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="week31">
+    <header class="sec__head">
+      <span class="sec__no">31</span>
+      <h2 class="sec__title">일요일 밤 서른 초, 월요일 아침 착수.</h2>
+      <p class="sec__desc">12월 20일 일요일용 30초 맞춤 견적 선택기입니다. 업종(현장직·출장수리 / 1인 뷰티·애견미용·네일 / 1인 케이크·공방·카페 / 세무·학원·전문직)과 패키지(원페이지 99,000원 · 48시간 / 실시간 견적·자동화 툴 149,000원~ · 3영업일 / 검색·블로그형 249,000원~ · 5영업일 / 현장직 블로그 월 구독 19·30·45만 원), 접수일(12.21~12.24)을 고르면 공휴일(12월 25일 성탄절)을 뺀 납품일과 들어가는 것·빠지는 것, 먼저 볼 실물 둘, 카톡 문구를 만들어 줍니다. 12월 21일(월) 오전 접수 기준 원페이지는 12월 23일(수), 자동화·견적 툴은 12월 24일(목), 검색·블로그형은 12월 29일(화)에 납품합니다. 이번 주 실물 5선(25~29)도 실사 스크린샷과 라이브 링크로 함께 모았습니다.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="31-dec-sunday-offer/">
+          <div class="shot__fig"><img src="31-dec-sunday-offer/assets/img/shot-sunday.webp" alt="일요일 30초 맞춤 견적 페이지 첫 화면 — 일요일 밤 서른 초, 월요일 아침 착수, 성탄절 전에 오픈" loading="lazy"></div>
+          <span>SUN 12.20 · START 12.21</span>
+        </a>
+        <a class="shot" href="31-dec-sunday-offer/#pick">
+          <div class="shot__fig"><img src="25-cleaning-quote/assets/shot-calc.webp" alt="입주청소 평수 견적 계산기 — 34평 아파트에 피톤치드·창틀 옵션을 넣으면 예상 463,000–519,000원과 3인·6~7시간" loading="lazy"></div>
+          <span>30-SEC PICKER</span>
+        </a>
+        <a class="shot" href="31-dec-sunday-offer/#price">
+          <div class="shot__fig"><img src="29-cake-order-quote/assets/shot-look.webp" alt="케이크 시그니처 룩 4종 — 도시락 케이크와 레터링 케이크 실사 사진" loading="lazy"></div>
+          <span>CHRISTMAS CUTOFF</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>일요일 30초 맞춤 견적 · 월요일 착수 · 성탄절 전 오픈 계산</h3>
+        <p>이번 주에 만든 다섯 개(25 입주청소 견적 / 26 견적 핑퐁 정리 링크 / 27 애견미용 예약 / 28 블로그 3분 조립 / 29 케이크 주문 견적)를 쇼케이스로 모으고, 그 위에 일요일용 선택기를 얹었습니다. 업종·패키지·접수일을 고르면 12월 25일(성탄절)을 빼고 센 납품일과 포함·제외 항목, 추천 실물 2종, 오픈채팅에 붙일 문구를 자동으로 만들고 원클릭으로 복사합니다. 12.21(월) 접수 기준 9.9만 원 원페이지는 12.23(수), 14.9만 원~ 자동화·견적 툴은 12.24(목) 성탄절 전 오픈, 24.9만 원~ 검색·블로그형은 12.29(화) 납품입니다.</p>
+        <div class="work__links">
+          <a href="31-dec-sunday-offer/"><span>31</span>오퍼 페이지 열기</a>
+          <a href="31-dec-sunday-offer/#pick"><span>01</span>30초 선택기</a>
+          <a href="31-dec-sunday-offer/#work"><span>02</span>이번 주 실물 5선</a>
+          <a href="31-dec-sunday-offer/#price"><span>03</span>가격·성탄절 전 납기</a>
         </div>
       </div>
     </div>
