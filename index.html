@@ -60,7 +60,7 @@ ul{margin:0;padding:0;list-style:none}
 .nav a:hover::after{transform:scaleX(1)}
 .bar__mail{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:2px;white-space:nowrap}
 .bar__mail:hover{color:var(--ink);border-color:var(--ink)}
-@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"],.nav a[href="#week30"],.nav a[href="#week31"]{display:none}}
+@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"],.nav a[href="#week30"],.nav a[href="#week31"],.nav a[href="#studio32"]{display:none}}
 
 .hero{max-width:var(--maxw);margin:0 auto;padding:clamp(100px,13vw,156px) var(--pad) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
 .hero__text{grid-column:1/7}
@@ -257,6 +257,10 @@ ul{margin:0;padding:0;list-style:none}
 #week31 .shot{margin-top:0}
 #week31 .shot .shot__fig{aspect-ratio:3/2}
 @media (max-width:900px){#week31 .shot{margin-top:0}}
+/* 32호: 사진관 예약·견적 — 세 장 같은 비율 */
+#studio32 .shot{margin-top:0}
+#studio32 .shot .shot__fig{aspect-ratio:3/2}
+@media (max-width:900px){#studio32 .shot{margin-top:0}}
 
 @media (max-width:900px){#sunday16 .shot{margin-top:0}}
 /* 17호: 출장 수리 견적 — 세 장 같은 비율 */
@@ -309,6 +313,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#cake29">케이크견적</a>
     <a href="#week30">3주차</a>
     <a href="#week31">일요일밤</a>
+    <a href="#studio32">사진관견적</a>
     <a href="#review">리뷰</a>
     <a href="#place">플레이스</a>
     <a href="#beauty">뷰티</a>
@@ -1400,6 +1405,41 @@ ul{margin:0;padding:0;list-style:none}
           <a href="31-dec-sunday-offer/#pick"><span>01</span>30초 선택기</a>
           <a href="31-dec-sunday-offer/#work"><span>02</span>이번 주 실물 5선</a>
           <a href="31-dec-sunday-offer/#price"><span>03</span>가격·성탄절 전 납기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="studio32">
+    <header class="sec__head">
+      <span class="sec__no">32</span>
+      <h2 class="sec__title">사진관 예약 문의, 카톡 열 마디 대신 한 화면.</h2>
+      <p class="sec__desc">서교동 1인 사진관 '스튜디오 결빛' 샘플입니다. 시그니처 촬영 룩 4종(아나로그 증명·여권 35,000원 / 내추럴 프로필 99,000원 / 커플·우정 스냅 149,000원 / 온가족 스튜디오 220,000원)을 누르면 아래 견적에 그대로 들어가고, 추가 인원(1인당 +25,000원, +10분), 추가 옵션 4종(원본 전체 +30,000 / 정밀 보정 1컷 +20,000 / 당일 긴급 보정 +25,000 / 대형 액자 11×14 +45,000)을 고르면 총액·예약금 30,000원·잔금·예상 촬영 소요 시간·보정본 전달일이 바로 계산됩니다. 매주 화요일 정기휴무 경고와 영업일 계산을 넣었고, 희망 요일·시간대를 고르면 카톡 예약 문의 문구가 완성돼 원클릭으로 복사됩니다. 고른 조건은 주소(?pkg=&amp;people=&amp;opt=)에 남아 링크로 다시 열리고, 휴대폰에서는 하단 바에 합계·소요 시간·복사 버튼이 고정됩니다. 서버·로그인·관리자 페이지 없이 48시간.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="32-studio-booking/#quote">
+          <div class="shot__fig"><img src="32-studio-booking/assets/shot-calc.webp" alt="사진관 촬영 견적 계산기 — 온가족 스튜디오 5명에 원본·액자·보정 옵션을 더해 합계 340,000원, 예약금 30,000원, 잔금 310,000원이 나온 화면" loading="lazy"></div>
+          <span>STUDIO · 340,000 / 예약금 3만</span>
+        </a>
+        <a class="shot" href="32-studio-booking/#looks">
+          <div class="shot__fig"><img src="32-studio-booking/assets/shot-look.webp" alt="스튜디오 결빛 시그니처 촬영 룩 4종 — 증명·여권, 내추럴 프로필, 커플·우정 스냅, 온가족 스튜디오 실사 사진과 가격" loading="lazy"></div>
+          <span>LOOK · 4종 한 번에</span>
+        </a>
+        <a class="shot" href="32-studio-booking/#offer">
+          <div class="shot__fig"><img src="32-studio-booking/assets/shot-offer.webp" alt="제작 문의 오퍼 — 카톡 오픈채팅과 메일, QR 코드, 9.9만 원 48시간 안내" loading="lazy"></div>
+          <span>OFFER · 99,000 / 48h</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>사진관 실시간 촬영 견적·예약 원페이지</h3>
+        <p>사진관 카톡은 늘 같은 질문 열 마디로 시작합니다. "가족사진 다섯 명인데 얼마예요?" "화요일은 안 되나요?" "보정은 언제 나와요?" 그 답을 손님이 직접 고르게 만들었습니다. 촬영 룩·인원·옵션을 누르면 총액과 예약금 3만 원, 잔금, 예상 촬영 소요 시간, 보정본 전달일이 바로 나옵니다. 희망 요일을 화요일로 잡으면 정기휴무라고 막고, 영업일에서 화요일을 빼고 전달일을 셉니다. 요일·시간대를 고르면 사장님께 보낼 카톡 예약 문의 문구가 완성되고, 모바일에서는 하단 바에 합계와 복사 버튼이 고정됩니다. 사진은 Pexels 실사 7장을 로컬에 넣어 전부 로드 확인했습니다.</p>
+        <div class="work__links">
+          <a href="32-studio-booking/"><span>32</span>페이지 열기</a>
+          <a href="32-studio-booking/#quote"><span>01</span>견적 계산기</a>
+          <a href="32-studio-booking/#looks"><span>02</span>촬영 룩 4종</a>
+          <a href="32-studio-booking/#price"><span>03</span>금액표</a>
+          <a href="32-studio-booking/?pkg=family&amp;people=5&amp;opt=raw,frame,retouch&amp;day=3&amp;slot=pm#quote"><span>04</span>가족 5인 프리셋</a>
         </div>
       </div>
     </div>
