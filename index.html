@@ -60,7 +60,7 @@ ul{margin:0;padding:0;list-style:none}
 .nav a:hover::after{transform:scaleX(1)}
 .bar__mail{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:2px;white-space:nowrap}
 .bar__mail:hover{color:var(--ink);border-color:var(--ink)}
-@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"],.nav a[href="#week30"],.nav a[href="#week31"],.nav a[href="#studio32"]{display:none}}
+@media (max-width:1520px){.bar{gap:12px}.nav a{padding:8px 9px;font-size:12.5px}.nav a::after{left:9px;right:9px}.mark b{font-size:16px}.mark span{display:none}.nav a[href="#weekly"],.nav a[href="#december"],.nav a[href="#sunday16"],.nav a[href="#week50"],.nav a[href="#week30"],.nav a[href="#week31"],.nav a[href="#studio32"],.nav a[href="#receipt33"]{display:none}}
 
 .hero{max-width:var(--maxw);margin:0 auto;padding:clamp(100px,13vw,156px) var(--pad) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:start}
 .hero__text{grid-column:1/7}
@@ -261,6 +261,10 @@ ul{margin:0;padding:0;list-style:none}
 #studio32 .shot{margin-top:0}
 #studio32 .shot .shot__fig{aspect-ratio:3/2}
 @media (max-width:900px){#studio32 .shot{margin-top:0}}
+/* 33호: 영수증·부가세 자동 정리 비하인드 — 세 장 같은 비율 */
+#receipt33 .shot{margin-top:0}
+#receipt33 .shot .shot__fig{aspect-ratio:3/2}
+@media (max-width:900px){#receipt33 .shot{margin-top:0}}
 
 @media (max-width:900px){#sunday16 .shot{margin-top:0}}
 /* 17호: 출장 수리 견적 — 세 장 같은 비율 */
@@ -314,6 +318,7 @@ ul{margin:0;padding:0;list-style:none}
     <a href="#week30">3주차</a>
     <a href="#week31">일요일밤</a>
     <a href="#studio32">사진관견적</a>
+    <a href="#receipt33">영수증정리</a>
     <a href="#review">리뷰</a>
     <a href="#place">플레이스</a>
     <a href="#beauty">뷰티</a>
@@ -1440,6 +1445,40 @@ ul{margin:0;padding:0;list-style:none}
           <a href="32-studio-booking/#looks"><span>02</span>촬영 룩 4종</a>
           <a href="32-studio-booking/#price"><span>03</span>금액표</a>
           <a href="32-studio-booking/?pkg=family&amp;people=5&amp;opt=raw,frame,retouch&amp;day=3&amp;slot=pm#quote"><span>04</span>가족 5인 프리셋</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="receipt33">
+    <header class="sec__head">
+      <span class="sec__no">33</span>
+      <h2 class="sec__title">영수증 3시간 정리를, 한 줄 10초로.</h2>
+      <p class="sec__desc">1월 부가세 신고 전 영수증·이체 내역 자동 정리 비하인드입니다. 지갑·차 대시보드 영수증, 카톡 ‘나에게 보내기’ 사진, 통장 이체 캡처를 주말마다 3~4시간씩 엑셀에 옮겨 적다가 증빙을 빠뜨려 부가세를 더 내던 일을, 결제 직후 한 줄로 바꿨습니다. 예시 버튼 4종(1인 현장직·카페/디저트·뷰티/네일·스튜디오/공방)을 누르면 지출 메모가 채워지고, 날짜·금액·지출 항목(재료·주유/이동·식대·소모품·광고·장비)·증빙 형태(카드·현금영수증·세금계산서·미증빙)·공급가액·부가세 10%가 표로 바로 정리됩니다. 증빙 누락은 앰버색으로 짚어 놓친 매입세액을 계산하고, 세무사 전달용 CSV 다운로드와 요약 문구 1클릭 복사, 자유 입력·실시간 반영, localStorage 저장·초기화까지 브라우저에서 실제로 돕니다. 슬라이더 3종 계산기로 월·연간 절약 시간, 시간 가치 환산액, 누락 증빙 5% 방어 시 추정 절세액도 나옵니다. 서버·로그인 없이 유지비 0원, 48시간.</p>
+    </header>
+    <div class="work">
+      <div class="work__shots" data-rv>
+        <a class="shot" href="33-receipt-tax-behind/#clean">
+          <div class="shot__fig"><img src="33-receipt-tax-behind/assets/shot-clean.webp" alt="한 줄 지출 메모를 표로 정리한 화면 — 합계 520,300원, 공급가액 473,001원, 부가세 47,299원, 공제 가능 매입세액 45,136원, 증빙 누락 3건 23,800원 경고와 12줄 원장" loading="lazy"></div>
+          <span>CLEAN · 12줄 → 표 한 장</span>
+        </a>
+        <a class="shot" href="33-receipt-tax-behind/#calc">
+          <div class="shot__fig"><img src="33-receipt-tax-behind/assets/shot-calc.webp" alt="시간 절감·누락 부가세 계산기 — 1인 현장직 프리셋에서 한 달 1시간 40분, 1년 20시간 절약, 시간 값 700,000원, 누락 증빙 5% 방어 시 추정 절세 345,600원" loading="lazy"></div>
+          <span>CALC · 한 달 1시간 40분</span>
+        </a>
+        <a class="shot" href="33-receipt-tax-behind/#offer">
+          <div class="shot__fig"><img src="33-receipt-tax-behind/assets/shot-offer.webp" alt="제작 문의 오퍼 — 원페이지 99,000원 48시간, 업무 자동화 맞춤 툴 149,000원~ 3영업일, 홈페이지+블로그 249,000원~ 5영업일" loading="lazy"></div>
+          <span>OFFER · 99,000 / 48h</span>
+        </a>
+      </div>
+      <div class="work__main" data-rv>
+        <h3>영수증·부가세 자동 정리 원페이지 + 시간 절감 계산기</h3>
+        <p>1월 부가세 신고를 앞둔 동네 사장님과 1인 현장직(줄눈·수리·청소)·카페·뷰티·공방 샘플입니다. 한 줄에 날짜·사용처·금액·증빙만 적으면 지출 항목 6종과 증빙 4종으로 나눠 공급가액·부가세 10%를 분리하고, 증빙 누락은 앰버색으로 짚어 놓친 매입세액을 합산합니다. 세무사 전달용 CSV와 요약 문구는 한 번에 복사·다운로드되고, 입력한 줄은 브라우저 저장소에만 남습니다. 서버·로그인·구독 없이 48시간.</p>
+        <div class="work__links">
+          <a href="33-receipt-tax-behind/"><span>33</span>페이지 열기</a>
+          <a href="33-receipt-tax-behind/#clean"><span>01</span>한 줄 자동 정리 체험</a>
+          <a href="33-receipt-tax-behind/#calc"><span>02</span>시간 절감 계산기</a>
+          <a href="33-receipt-tax-behind/#behind"><span>03</span>개발 비하인드</a>
         </div>
       </div>
     </div>
