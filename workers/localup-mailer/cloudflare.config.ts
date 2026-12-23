@@ -20,6 +20,7 @@ export default defineConfig({
 			}),
 			NOTIFY_TO: bindings.text("mashiaro@gmail.com"),
 			NOTIFY_FROM: bindings.text("noreply@localup.kr"),
+			SLACK_WEBHOOK_URL: bindings.secret(),
 		},
 	},
 });
