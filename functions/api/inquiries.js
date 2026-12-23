@@ -14,6 +14,25 @@ function generateReferenceCode() {
   return `LU-${yy}${rand}`;
 }
 
+async function sendInquiryNotification(mailer, payload) {
+  if (!mailer) return { sent: false, reason: "missing_binding" };
+  try {
+    const res = await mailer.fetch("https://localup-mailer.internal/send-inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    return {
+      sent: Boolean(res.ok && data?.ok),
+      messageId: data?.messageId ?? null,
+      error: res.ok ? null : data?.error || `HTTP ${res.status}`,
+    };
+  } catch (err) {
+    return { sent: false, error: String(err?.message || err) };
+  }
+}
+
 export async function onRequestPost(context) {
   const db = context.env?.DB;
   if (!db) {
@@ -81,11 +100,26 @@ export async function onRequestPost(context) {
         )
         .run();
 
+      const notification = await sendInquiryNotification(context.env?.MAILER, {
+        referenceCode,
+        industry,
+        goals,
+        existingUrl,
+        budget,
+        timeline,
+        nameOrCompany,
+        phone,
+        email,
+        message,
+        submittedAt,
+      });
+
       return jsonResponse(
         {
           ok: true,
           referenceCode,
           id: result?.meta?.last_row_id ?? null,
+          emailSent: notification.sent,
         },
         201
       );
