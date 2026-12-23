@@ -117,8 +117,10 @@ export default {
 			const result = await env.EMAIL.send(messageOptions);
 			return Response.json({ ok: true, messageId: result.messageId });
 		} catch (err) {
+			const code = typeof err === "object" && err && "code" in err ? String((err as { code?: unknown }).code) : undefined;
 			const detail = err instanceof Error ? err.message : String(err);
-			return Response.json({ ok: false, error: detail }, { status: 500 });
+			console.error("EMAIL.send failed:", { code, detail });
+			return Response.json({ ok: false, code, error: detail }, { status: 500 });
 		}
 	},
 } satisfies ExportedHandler<Env>;
