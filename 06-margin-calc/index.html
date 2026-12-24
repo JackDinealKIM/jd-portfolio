@@ -10,8 +10,39 @@
 <meta property="og:title" content="마진·정산 계산기 · 19,900원에 팔면 얼마가 남는가">
 <meta property="og:description" content="수수료·부가세·배송비·원가를 빼고 실제로 손에 쥐는 돈과 마진율, 목표 마진 권장가까지. 채널 3종.">
 <meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/06-margin-calc/assets/img/packing-desk.webp">
+<meta property="og:url" content="https://jackdinealkim.github.io/jd-portfolio/06-margin-calc/">
+<meta property="og:site_name" content="LONGSNAKE">
+<meta property="og:image:width" content="1448">
+<meta property="og:image:height" content="1086">
+<meta property="og:image:alt" content="마진·정산 계산기 · 19,900원에 팔면 얼마가 남는가">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/jd-portfolio/06-margin-calc/">
 <link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "마진·정산 계산기",
+  "url": "https://jackdinealkim.github.io/jd-portfolio/06-margin-calc/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "웹 브라우저",
+  "inLanguage": "ko",
+  "description": "스마트스토어·배달앱·공방 세 채널의 수수료·부가세·배송비·원가를 넣으면 한 개당 순이익과 실질 마진율, 목표 마진 권장 판매가, 손익분기 가격이 바로 나오는 계산기입니다.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com"
+  },
+  "image": "https://jackdinealkim.github.io/jd-portfolio/06-margin-calc/assets/img/packing-desk.webp"
+}
+</script>
 <style>
 @font-face{font-family:"Editorial Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/serif-regular.woff2") format("woff2")}
 @font-face{font-family:"UI Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/sans-regular.woff2") format("woff2")}
@@ -376,7 +407,7 @@ button{font:inherit;color:inherit}
   .print-only{display:block}
   .print-head{padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid #000}
   .print-head .p-k{font-size:7pt;letter-spacing:.16em;text-transform:uppercase}
-  .print-head h1{font-family:var(--serif);font-weight:400;font-size:13.5pt;letter-spacing:-.02em;margin-top:2px}
+  .print-head h2{font-family:var(--serif);font-weight:400;font-size:13.5pt;letter-spacing:-.02em;margin-top:2px}
   .print-head .p-m{font-size:7pt;margin-top:1px}
   .sheet__head,.block,.res,.status,.sheet__foot{border-color:rgba(0,0,0,.22)!important}
   .sheet__head{display:none!important}
@@ -409,7 +440,7 @@ button{font:inherit;color:inherit}
 }
 </style>
 <link rel="stylesheet" href="../assets/motion.css">
-<script src="../assets/motion.js"></script>
+<script src="../assets/motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -550,7 +581,7 @@ button{font:inherit;color:inherit}
       <div class="sheet">
         <div class="print-only print-head">
           <p class="p-k">LONGSNAKE &middot; SETTLEMENT SHEET</p>
-          <h1>정산 계산서 — <span id="printChan">스마트스토어 · G마켓</span></h1>
+          <h2>정산 계산서 — <span id="printChan">스마트스토어 · G마켓</span></h2>
           <p class="p-m">출력 <span id="printDate">2026-11-27</span> &middot; 요율은 입력값 기준, 반품·광고비 제외</p>
         </div>
 

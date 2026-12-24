@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사진 두 장과 말 한마디로 접수 끝 — 현장직 원터치 등록 · 대행 대기열 | 롱스네이크</title>
-<meta name="description" content="줄눈·에어컨청소·누수탐지·하수구를 혼자 하는 사장님을 위한 원터치 블로그 등록 화면. 시공 전·후 사진과 현장에서 남긴 말, 원터치 예약 등록이면 대행사 대기열에 쌓이고, 전문가 시공 후기 톤의 원고가 제목 3안·본문 4단·태그 10개로 만들어집니다. 등록한 건은 이 브라우저에 남습니다.">
+<meta name="description" content="줄눈·에어컨청소·누수탐지·하수구를 혼자 하는 사장님용 원터치 블로그 등록 화면. 시공 전·후 사진과 현장 메모, 예약 등록 한 번이면 대행사 대기열에 쌓이고 제목 3안·본문 4단·태그 10개 원고가 만들어집니다. 등록한 건은 이 브라우저에만 남습니다.">
 <meta name="theme-color" content="#EDEAE2">
 <link rel="canonical" href="https://jackdinealkim.github.io/jd-portfolio/22-field-blog-partner/">
 <meta property="og:type" content="article">
@@ -14,6 +14,10 @@
 <meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/22-field-blog-partner/assets/og-22.jpg">
 <meta property="og:site_name" content="LONGSNAKE">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사진 두 장, 말 한마디, 버튼 하나. 접수는 현장에서 끝납니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../01-store-landing/assets/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -26,18 +30,6 @@
   "description": "줄눈 시공·에어컨 청소·누수 탐지·하수구를 혼자 하는 1인 현장직 사장님이 시공 전·후 사진과 음성 메모, 현장명·공간만 넣고 예약 등록을 한 번 누르면 대행사 대기열에 쌓이고, 전문가 시공 후기 톤의 원고가 만들어지는 데모. 브라우저에서만 동작합니다.",
   "author": {"@type": "Organization", "name": "롱스네이크 LONGSNAKE", "email": "longsnake.kr@gmail.com", "sameAs": ["https://open.kakao.com/o/sjAtvLKh"]},
   "image": "https://jackdinealkim.github.io/jd-portfolio/22-field-blog-partner/assets/og-22.jpg"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "사장님은 무엇을 하면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "시공 전·후 사진을 올리고, 현장에서 한 말을 눌러 남기고, 예약 등록을 한 번 누르면 끝입니다. 블로그 에디터를 열거나 글을 쓰지 않습니다."}},
-    {"@type": "Question", "name": "원고는 누가 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진과 현장 메모, 체크한 작업으로 대행사 화면에서 제목 3안·본문 4단·태그 10개가 만들어집니다. 대행사가 문장을 다듬어 화·금 오전 10시에 발행합니다. 이 데모에서는 실제 발행까지 가지 않고, 완성본을 복사해 쓰도록 만들었습니다."}},
-    {"@type": "Question", "name": "등록한 건은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 브라우저의 저장 공간에만 남습니다. 서버로 보내지 않고, 새로고침해도 유지되며, 브라우저 기록을 지우면 함께 사라집니다. 사진은 올릴 때 한 번 줄여서 저장합니다."}},
-    {"@type": "Question", "name": "말로 입력하는 건 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저의 음성 인식 기능(크롬·엣지 등)이 한국어로 받아 적습니다. 말한 소리는 그 브라우저의 인식 서버로 전달되므로, 마이크를 켜지 않으면 전송되지 않습니다. 인식이 안 되는 브라우저에서는 직접 입력하거나 예시로 채워 확인하시면 됩니다."}}
-  ]
 }
 </script>
 <style>
@@ -586,17 +578,17 @@ section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
               <div class="photos">
                 <div class="ph" id="phBefore" data-role="before">
                   <input class="sr" type="file" accept="image/*" id="fileBefore">
-                  <label class="ph__box" for="fileBefore"><span class="ph__empty"><i>+</i><b>시공 전 사진</b>눌러서 고르기</span><img alt="시공 전으로 올린 사진"></label>
+                  <label class="ph__box" for="fileBefore"><span class="ph__empty"><i>+</i><b>시공 전 사진</b>눌러서 고르기</span><img width="800" height="600" alt="시공 전으로 올린 사진"></label>
                   <span class="ph__foot"><span class="ph__label">사진 1 · 시공 전</span><button type="button" class="ph__clear" data-clear="before" hidden>지우기</button></span>
                 </div>
                 <div class="ph" id="phAfter" data-role="after">
                   <input class="sr" type="file" accept="image/*" id="fileAfter">
-                  <label class="ph__box" for="fileAfter"><span class="ph__empty"><i>+</i><b>시공 후 사진</b>눌러서 고르기</span><img alt="시공 후로 올린 사진"></label>
+                  <label class="ph__box" for="fileAfter"><span class="ph__empty"><i>+</i><b>시공 후 사진</b>눌러서 고르기</span><img width="800" height="600" alt="시공 후로 올린 사진"></label>
                   <span class="ph__foot"><span class="ph__label">사진 2 · 시공 후</span><button type="button" class="ph__clear" data-clear="after" hidden>지우기</button></span>
                 </div>
                 <div class="ph ph--wide" id="phDetail" data-role="detail">
                   <input class="sr" type="file" accept="image/*" id="fileDetail">
-                  <label class="ph__box" for="fileDetail"><span class="ph__empty"><i>+</i><b>마무리 디테일 (선택)</b>가까이 찍은 한 장</span><img alt="마무리 디테일로 올린 사진"></label>
+                  <label class="ph__box" for="fileDetail"><span class="ph__empty"><i>+</i><b>마무리 디테일 (선택)</b>가까이 찍은 한 장</span><img width="800" height="600" alt="마무리 디테일로 올린 사진"></label>
                   <span class="ph__foot"><span class="ph__label">사진 3 · 시공 후 디테일</span><button type="button" class="ph__clear" data-clear="detail" hidden>지우기</button></span>
                 </div>
               </div>

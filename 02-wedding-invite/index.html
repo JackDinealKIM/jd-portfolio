@@ -12,12 +12,42 @@
 <meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/02-wedding-invite/assets/og-cover.jpg">
 <meta property="og:url" content="https://jackdinealkim.github.io/jd-portfolio/02-wedding-invite/">
 <link rel="canonical" href="https://jackdinealkim.github.io/jd-portfolio/02-wedding-invite/">
+<meta property="og:site_name" content="LONGSNAKE">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="모바일 청첩장 3종 · 1만 원 맞춤 제작">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="../01-store-landing/assets/favicon-32.png" sizes="32x32">
 <link rel="preload" href="assets/fonts/serif-kr-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sans-kr-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/invite.css">
 <link rel="stylesheet" href="../assets/motion.css">
-<script src="../assets/motion.js"></script>
+<script src="../assets/motion.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "모바일 청첩장 3종 · 클래식 레터 / 필름 에디토리얼 / 가든 보태니컬",
+  "url": "https://jackdinealkim.github.io/jd-portfolio/02-wedding-invite/",
+  "inLanguage": "ko",
+  "description": "1만 원에 맞춤 제작하고 호스팅까지 하는 모바일 청첩장. 클래식 레터, 필름 에디토리얼, 가든 보태니컬 세 가지 무드를 실제 페이지로 열어 볼 수 있습니다.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "LONGSNAKE",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "롱스네이크 LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "sameAs": [
+      "https://open.kakao.com/o/sjAtvLKh"
+    ]
+  },
+  "image": "https://jackdinealkim.github.io/jd-portfolio/02-wedding-invite/assets/og-cover.jpg"
+}
+</script>
 </head>
 <body data-tpl="classic">
 
@@ -42,7 +72,7 @@
     <p class="side__foot"><b style="font-weight:400;opacity:.9">1만 원 맞춤 제작</b><br>사진·이름·계좌·오시는 길 수정<br>호스팅 1년 포함<br><a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a></p>
     <a class="side__kakao" href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅 <span aria-hidden="true">→</span></a>
     <div class="side__qr">
-      <img src="../assets/kakao-openchat-qr.jpg" alt="카카오톡 오픈채팅 QR 코드" width="800" height="800" loading="lazy">
+      <img src="../assets/kakao-openchat-qr.jpg" alt="카카오톡 오픈채팅 QR 코드" width="800" height="800">
       <span>카메라로 스캔<br>open.kakao.com/o/<br>sjAtvLKh</span>
     </div>
     <p class="side__note">Sample · 430px · 예시 청첩장</p>
@@ -223,7 +253,7 @@
     <p class="vlabel">The Wedding · Seoul · 2027</p>
     <div class="hero__inner">
       <p class="hero__eyebrow">The Wedding of</p>
-      <h1 class="hero__names"><span>Kim Dohyun</span><span><em>&amp;</em>Lee Seoyeon</span></h1>
+      <h2 class="hero__names"><span>Kim Dohyun</span><span><em>&amp;</em>Lee Seoyeon</span></h2>
       <p class="hero__ko">김도현 · 이서연</p>
       <div class="hero__meta">
         <span>2027.05.22</span><i></i><span>12:30 PM</span><i></i><span>Seoul</span>
@@ -379,7 +409,7 @@
       </div>
     </div>
     <div class="hero__text">
-      <h1 class="names"><span>김도현</span><span class="amp">&amp;</span><span>이서연</span></h1>
+      <h2 class="names"><span>김도현</span><span class="amp">&amp;</span><span>이서연</span></h2>
       <p class="hero__en">Dohyun &amp; Seoyeon</p>
       <p class="hero__date">2027년 5월 22일 토요일 · 오후 12시 30분</p>
       <p class="hero__venue">메종 드 가든 · 3층 그랜드홀</p>
@@ -519,7 +549,7 @@
   <span class="lb__count" id="lbCount"></span>
   <button class="lb__close" type="button" id="lbClose" aria-label="닫기">×</button>
   <div class="lb__stage">
-    <img id="lbImg" alt="">
+    <img width="800" height="600" id="lbImg" alt="">
     <p class="lb__cap" id="lbCap"></p>
   </div>
   <button class="lb__nav lb__prev" type="button" id="lbPrev" aria-label="이전 사진">←</button>

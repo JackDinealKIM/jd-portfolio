@@ -15,6 +15,10 @@
 <meta property="og:url" content="https://jackdinealkim.github.io/jd-portfolio/04-quote-pdf/">
 <meta property="og:image" content="https://jackdinealkim.github.io/jd-portfolio/04-quote-pdf/assets/img/desk.webp">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta property="og:image:alt" content="1초 견적서 · 사장님을 위한 A4 견적서 PDF 발급기">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/favicon-128.png">
 <link rel="preload" href="assets/fonts/sans-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -172,7 +176,7 @@ textarea.in{resize:vertical;min-height:58px;padding:8px 0;line-height:1.6}
 .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12mm;padding-bottom:5mm;border-bottom:1.4pt solid #141413}
 .doc-head__title{flex:none}
 .doc-head__en{font-family:var(--mono);font-size:6.6pt;letter-spacing:.34em;color:#767268;text-transform:uppercase}
-.doc-head h1{font-family:var(--serif);font-weight:400;font-size:27pt;line-height:1;letter-spacing:.24em;margin-top:3mm}
+.doc-head h2{font-family:var(--serif);font-weight:400;font-size:27pt;line-height:1;letter-spacing:.24em;margin-top:3mm}
 .doc-meta{font-size:8.1pt;border-collapse:collapse;min-width:64mm}
 .doc-meta th{font-weight:400;color:#767268;text-align:left;padding:1.1mm 0 1.1mm 0;width:18mm;white-space:nowrap}
 .doc-meta td{text-align:right;padding:1.1mm 0;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -310,7 +314,7 @@ textarea.in{resize:vertical;min-height:58px;padding:8px 0;line-height:1.6}
 }
 </style>
 <link rel="stylesheet" href="../assets/motion.css">
-<script src="../assets/motion.js"></script>
+<script src="../assets/motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#panel">입력란으로 건너뛰기</a>
@@ -424,7 +428,7 @@ textarea.in{resize:vertical;min-height:58px;padding:8px 0;line-height:1.6}
             <header class="doc-head">
               <div class="doc-head__title">
                 <p class="doc-head__en">Quotation</p>
-                <h1>견적서</h1>
+                <h2>견적서</h2>
               </div>
               <table class="doc-meta">
                 <tr><th>견적번호</th><td data-out="quoteNo">—</td></tr>
